@@ -1,0 +1,563 @@
+/* kit.css: styles for kit.js (lab shell, lab box, stations, glossary, poster zoom, lab buttons). Generic. */
+#knav{position:absolute;top:10px;left:10px;display:flex;gap:6px;z-index:19;opacity:.5;direction:rtl}
+#knav:hover{opacity:1}
+#knav button{width:40px;height:40px;border-radius:50%;border:1px solid #cbd5e1;background:#fff;font-size:19px;cursor:pointer;box-shadow:0 2px 6px rgba(15,23,42,.12)}
+#stage.edit #knav{display:none}
+.kpanel{position:absolute;inset:16px;background:#fff;z-index:31;border-radius:18px;box-shadow:0 0 0 2000px rgba(10,25,50,.55);padding:14px 22px;display:none;direction:rtl;font-family:"Segoe UI",Calibri,Arial,sans-serif;color:#0f172a;overflow:hidden}
+.kpanel.show{display:block}
+.kpanel h2{margin:0 0 4px;font-size:30px;color:#0b3a63}
+.kpanel .nx{font:700 19px "Segoe UI",Calibri,Arial;border:none;background:#e2e8f0;border-radius:18px;padding:7px 16px;cursor:pointer}
+.kpanel>.nx{position:absolute;top:14px;left:18px}
+.kpanel .sub{font-size:19px;color:#475569}
+
+/* lab */
+#klab{padding:12px 20px}
+#klab .lhead{position:relative;padding-left:300px;min-height:64px}
+#klab .lhead h2{font-size:30px}
+#klab .lbtns{position:absolute;left:0;top:0;display:flex;gap:8px}
+#klab .enr{font-size:18px;color:#b45309;background:#fef3c7;border-radius:12px;padding:2px 10px;vertical-align:middle}
+#klab .tabs{display:flex;gap:6px;margin:4px 0 2px;flex-wrap:wrap}
+#klab .tabs button{font:700 19px "Segoe UI",Calibri,Arial;border:2px solid #0b4a7a;background:#fff;color:#0b4a7a;border-radius:14px 14px 4px 4px;padding:5px 16px;cursor:pointer}
+#klab .tabs button.on{background:#0b4a7a;color:#fff}
+#klab .how{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:6px 0 4px}
+#klab .how span{font-size:19px;background:#f1f5f9;border-radius:12px;padding:3px 12px 3px 8px;display:flex;align-items:center;gap:6px}
+#klab .how i{font-style:normal;font-weight:800;background:#0b4a7a;color:#fff;border-radius:50%;width:24px;height:24px;line-height:24px;text-align:center;font-size:15px;flex:none}
+#klab .takeb{margin-right:auto;font:700 18px "Segoe UI",Calibri,Arial;border:2px solid #ca8a04;background:#fefce8;border-radius:14px;padding:3px 12px;cursor:pointer}
+#klab .take{position:absolute;left:22px;right:22px;bottom:12px;z-index:5;background:#fef9c3;border:2px solid #eab308;border-radius:14px;padding:8px 16px;font-size:24px;font-weight:700;display:none}
+#klab .take.in{display:block}
+/* the body takes the room left under the title, tabs and steps, so it can never slide under them */
+#klab.show{display:flex;flex-direction:column}
+#klab .lhead,#klab .tabs,#klab .how{flex:none}
+#klab .body{position:relative;flex:1;display:flex;gap:16px;direction:rtl;min-height:0;margin-top:4px}
+
+#klab .side{flex:0 0 410px;font-size:22px;line-height:1.38;overflow:auto;padding-left:4px}
+#klab .main{flex:1;min-width:0;min-height:0;position:relative;overflow:hidden}
+#klab .main>svg{width:100%;height:100%}
+#klab .b{font:700 21px "Segoe UI",Calibri,Arial;border:2px solid #0b4a7a;background:#fff;color:#0b4a7a;border-radius:14px;padding:6px 14px;cursor:pointer;margin:3px}
+#klab .b:disabled{cursor:default}
+#klab .b.on{background:#0b4a7a;color:#fff}
+#klab .b.ok{background:#16a34a;border-color:#16a34a;color:#fff}
+#klab .b.no{background:#fee2e2;border-color:#dc2626;color:#991b1b}
+#klab .b.go{background:#0b4a7a;color:#fff}
+#klab .box{background:#f1f5f9;border-radius:14px;padding:9px 14px;margin:7px 0}
+#klab .box.y{background:#fef9c3}#klab .box.g{background:#dcfce7}#klab .box.r{background:#fee2e2}#klab .box.v{background:#f3e8ff}#klab .box.b2{background:#e0f2fe}
+#klab label.sl{display:block;margin:6px 0}
+#klab label.sl input{width:100%;accent-color:#0b4a7a;height:26px;direction:ltr}
+#klab table{border-collapse:collapse;width:100%;font-size:21px}
+#klab td,#klab th{border:1px solid #cbd5e1;padding:5px 8px;text-align:center}
+#klab th{background:#e0f2fe}
+#klab text{font-family:"Segoe UI",Calibri,Arial}
+#klab bdi,#klab .ltr{direction:ltr;unicode-bidi:isolate}
+#klab .pred{background:#eef2ff;border:2px solid #6366f1;border-radius:14px;padding:8px 12px;margin:7px 0}
+#klab .pred .pq{font-weight:700}
+#klab .pred .popts{display:flex;flex-wrap:wrap;gap:2px}
+#klab .pred .pfb{display:none;margin-top:4px;font-weight:600}
+#klab .pred .pfb.in{display:block}
+#klab .sim{font-size:18px;color:#64748b}
+
+/* lab box */
+#kbox .cols{display:grid;gap:9px;height:calc(100% - 92px);margin-top:8px}
+#kbox .col{display:flex;flex-direction:column;min-height:0;border-radius:14px;background:#fff;border:2px solid #e2e8f0;overflow:hidden}
+#kbox .col.here{border-color:#f59e0b;box-shadow:0 0 0 3px #fde68a}
+#kbox .col h3{margin:0;padding:7px 8px;color:#fff;background:var(--c);font-size:17px;line-height:1.25;text-align:center;min-height:58px;display:flex;flex-direction:column;justify-content:center}
+#kbox .col h3 small{font-size:13px;font-weight:600;opacity:.92}
+#kbox .list{flex:1;overflow:auto;padding:5px;display:flex;flex-direction:column;gap:5px}
+#kbox .t{display:flex;gap:6px;align-items:center;text-align:right;direction:rtl;font:600 16px/1.22 "Segoe UI",Calibri,Arial;color:#0f172a;background:#f8fafc;border:1px solid #dbe3ee;border-radius:10px;padding:5px 6px;cursor:pointer;flex:0 0 auto}
+#kbox .t:hover{background:#e0f2fe;border-color:#38bdf8}
+#kbox .t i{font-style:normal;font-size:20px;flex:0 0 24px;text-align:center}
+#kbox .t small{display:block;font-weight:500;font-size:13px;color:#64748b}
+#kbox .t .st{color:#b45309}
+
+/* stations */
+#ktoc .st{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:22px}
+#ktoc button.s{border:none;border-radius:18px;padding:18px 12px;font-family:"Segoe UI",Calibri,Arial;color:#fff;cursor:pointer;background:linear-gradient(160deg,var(--c),color-mix(in srgb,var(--c) 70%,#000));display:flex;flex-direction:column;align-items:center;gap:4px;min-height:150px;justify-content:center;box-shadow:0 6px 16px rgba(15,23,42,.18)}
+#ktoc button.s i{font-style:normal;font-size:44px}
+#ktoc button.s small{font-size:17px;opacity:.9}
+#ktoc button.s b{font-size:25px;line-height:1.2}
+#ktoc button.s.here{outline:5px solid #fde047}
+
+/* glossary */
+#kdic{overflow:auto}
+#kdic .g{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:8px}
+#kdic .d{border:1px solid #cbd5e1;border-radius:12px;padding:7px 11px;font:400 18px/1.32 "Segoe UI",Calibri,Arial;text-align:right;background:#fff;cursor:pointer;color:#0f172a}
+#kdic .d:disabled{cursor:default;opacity:.6}
+#kdic .d b{color:#0b4a7a;font-size:20px}
+#kdic .d i{color:#7c3aed;font-style:normal;direction:ltr;unicode-bidi:isolate}
+#kdic .d span{display:block}
+#kdic .d em{display:block;font-style:normal;color:#0369a1;font-size:15px}
+#kdic .d.here{background:#fef9c3;border-color:#eab308}
+#kdic input{font-size:20px;padding:5px 12px;border-radius:10px;border:2px solid #94a3b8;width:330px}
+#kdic .dnote{font-size:16px;color:#64748b}
+#kjump{position:absolute;top:10px;left:50%;transform:translateX(-50%);z-index:29;display:none;gap:8px;align-items:center;background:#0b3a63;color:#fff;border-radius:22px;padding:6px 14px;font:700 18px "Segoe UI",Calibri,Arial;direction:rtl;box-shadow:0 4px 14px rgba(0,0,0,.3)}
+#kjump.show{display:flex}
+#kjump button{border:none;border-radius:14px;background:#fff;color:#0b3a63;font:700 16px "Segoe UI",Calibri,Arial;padding:3px 11px;cursor:pointer}
+
+/* lab buttons on slides */
+.labbtn{position:absolute;z-index:12;border:none;border-radius:26px;padding:9px 20px;font:800 22px "Segoe UI",Calibri,Arial,sans-serif;cursor:pointer;background:#0b4a7a;color:#fff;box-shadow:0 4px 12px rgba(0,0,0,.25);white-space:nowrap;direction:rtl}
+.labbtn:hover{filter:brightness(1.12)}
+.labbtn.main{font-size:27px;padding:14px 28px;background:linear-gradient(135deg,#0e7490,#0b4a7a);box-shadow:0 6px 20px rgba(14,116,144,.45)}
+.labbtn.enr{background:#b45309}
+#stage.edit .labbtn{pointer-events:none}
+#stage:has(#ctl.open) :is(#knav,.labbtn,.kgo){display:none!important}
+
+/* poster zoom */
+.pz{position:absolute;overflow:hidden;border-radius:14px;background:#fff;box-shadow:0 6px 18px rgba(15,23,42,.14)}
+.pz .pzi{position:absolute;inset:0;transform-origin:0 0;transition:transform .7s cubic-bezier(.4,.1,.2,1)}
+.pz .pzi img{width:100%;height:100%;object-fit:contain;display:block}
+.pz .pzfull{position:absolute;bottom:8px;left:8px;z-index:3;border:none;border-radius:14px;background:rgba(15,23,42,.75);color:#fff;font:700 16px "Segoe UI",Calibri,Arial;padding:4px 12px;cursor:pointer;display:none}
+.pz.zoomed .pzfull{display:block}.pz.full .pzfull{display:none}
+.pz.peek .pzi{transform:none!important}
+.pz .pzcap{position:absolute;right:10px;top:10px;z-index:3;max-width:70%;background:rgba(255,255,255,.95);border:2px solid #0b4a7a;border-radius:12px;padding:4px 12px;font:700 24px "Segoe UI",Calibri,Arial;color:#0b3a63;display:none}
+.pz .pzcap.in{display:block}
+.pzs{display:none}
+.pz .pzmask{position:absolute;z-index:2;pointer-events:none;border-radius:10px;box-shadow:0 0 0 3000px #fff;opacity:0;transition:opacity .5s,left .7s,top .7s,width .7s,height .7s}
+.pz.zoomed:not(.peek) .pzmask{opacity:1}
+.pz .pzp{position:absolute;background:#fff;color:#0f2a4a;font-family:"Segoe UI",Calibri,Arial,sans-serif;font-weight:800;display:flex;align-items:center;justify-content:center;line-height:1;white-space:nowrap;border-radius:4px}
+.kcover{position:absolute;z-index:6;display:flex;align-items:center;justify-content:center;background:repeating-linear-gradient(45deg,#cbd5e1,#cbd5e1 12px,#e2e8f0 12px,#e2e8f0 24px);border-radius:14px;cursor:pointer;font:800 24px "Segoe UI",Calibri,Arial;color:#334155;transition:opacity .4s}
+.kcover.gone{opacity:0;pointer-events:none}
+
+/* clicker pressed while a prediction is still open: it asks for an answer */
+#klab .pred.wait{animation:kwait .5s 2}
+@keyframes kwait{50%{box-shadow:0 0 0 6px #facc15;transform:scale(1.01)}}
+/* an answered side prediction gives its room back: only the pick and the right answer stay */
+#klab .side .pred .popts .b:disabled:not(.ok):not(.no){display:none}
+
+/* big QR of the phone page of a lab */
+#kqr{position:absolute;inset:0;z-index:40;background:rgba(255,255,255,.98);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;cursor:pointer;text-align:center}
+#kqr h3{margin:0;font-size:34px;color:#0b3a63}
+#kqr svg{width:430px;height:430px}
+#kqr bdi{direction:ltr;font-size:24px;color:#334155}
+#kqr p{margin:0;font-size:24px;color:#475569}
+
+/* nephrology pathology: slide styles. Stage 1280x720; content 28px and up (CLAUDE.md 19) */
+#stage{background:#fff}
+.slide{background:linear-gradient(180deg,#fff 0%,#fff 70%,#f4f8fc 100%);font-family:"Segoe UI",Calibri,Arial,sans-serif;color:#0f172a}
+.slide :is(.hd,.cd,.tb,.chain,.flag,.phys,.op,.opq,.opl,.opp,.tk1,.tk2,.tkl,.pt,.pmap,.tbl,.cmp,.qhead,.close,.vs){position:absolute;box-sizing:border-box;direction:rtl}
+bdi,.ltr{direction:ltr;unicode-bidi:isolate}
+/* header */
+.hd{left:40px;right:40px;top:16px;display:flex;align-items:center;gap:16px;border-bottom:4px solid var(--c);padding-bottom:6px;flex-wrap:wrap}
+.hd h1{margin:0;font-size:40px;line-height:1.15;color:#0f2a4a;font-weight:800}
+.hd .chip{font-size:20px;font-weight:700;color:#fff;background:var(--c);border-radius:16px;padding:3px 12px;white-space:nowrap}
+.hd .hsub{flex-basis:100%;font-size:26px;color:#475569;margin-top:-2px}
+/* cards */
+.cd{display:flex;gap:14px;align-items:flex-start;background:#fff;border:2.5px solid color-mix(in srgb,var(--c) 45%,#fff);border-right:12px solid var(--c);border-radius:18px;padding:10px 16px;box-shadow:0 6px 16px rgba(15,23,42,.09);line-height:1.28}
+.cd .ic{font-size:1.45em;line-height:1.15;flex:none;font-family:"Segoe UI Emoji","Segoe UI",Calibri,sans-serif}
+.cd .tx{flex:1;min-width:0}
+.cd b{display:block;color:var(--c);font-size:1.05em;margin-bottom:2px}
+.cd p{margin:0}
+.cd.soft{background:linear-gradient(270deg,color-mix(in srgb,var(--c) 9%,#fff),#fff 70%)}
+.cd.ctr{flex-direction:column;align-items:center;text-align:center;border-right-width:2.5px;border-top:12px solid var(--c)}
+.cd.ctr .ic{font-size:1.7em}
+.cd small,.tb small{font-size:24px;color:#475569}
+.tb{line-height:1.3}
+.tb.big{font-weight:700}
+.tb.box{background:#f8fafc;border:2px solid #cbd5e1;border-radius:16px;padding:10px 16px}
+.tb.note{background:#fef9c3;border:2px solid #eab308;border-radius:16px;padding:8px 16px}
+.tb.ctr{text-align:center}
+.tb ul{margin:0;padding-right:30px}.tb li{margin:3px 0}
+mark{background:#fef08a;padding:0 4px;border-radius:4px;color:inherit}
+.em{color:#b91c1c;font-weight:800}
+.pic{position:absolute;border-radius:12px}
+.pic.sh{box-shadow:0 6px 18px rgba(15,23,42,.16)}
+.pic.rnd{border-radius:50%}
+.cap{position:absolute;font-size:24px;color:#334155;text-align:center}
+/* chain right to left */
+.chain{display:flex;flex-wrap:wrap;align-items:stretch;gap:10px 0;row-gap:12px}
+.chain .ln{display:flex;align-items:center}
+.chain .lk{background:color-mix(in srgb,var(--c) 10%,#fff);border:2.5px solid var(--c);border-radius:14px;padding:6px 12px;line-height:1.22;font-weight:600;text-align:center;max-width:260px}
+.chain .arr{width:34px;height:20px;margin:0 6px;flex:none;background:var(--c);clip-path:polygon(100% 35%,40% 35%,40% 0,0 50%,40% 100%,40% 65%,100% 65%)}
+/* red flag */
+.flag{display:flex;gap:12px;align-items:center;background:#fef2f2;border:3px solid #dc2626;border-radius:16px;padding:8px 16px;line-height:1.28;font-weight:600;box-shadow:0 6px 16px rgba(220,38,38,.15)}
+.flag>span{font-size:1.4em}
+/* back to physiology */
+.phys{background:#f5f3ff;border:2.5px dashed #7c3aed;border-radius:16px;padding:8px 14px;cursor:pointer;z-index:8;font-size:24px}
+.phys .fr{font-weight:800;color:#5b21b6}
+.phys .fr small{font-weight:500;font-size:18px;color:#7c3aed}
+.phys .bk{display:none;margin-top:6px;font-size:26px;line-height:1.3}
+.phys.open{background:#fff;border-style:solid;box-shadow:0 10px 30px rgba(91,33,182,.3)}
+.phys.open .bk{display:block}
+/* station opener */
+.op{right:60px;top:40px;display:flex;align-items:center;gap:22px}
+.op .opn{width:120px;height:120px;border-radius:50%;background:var(--c);display:flex;align-items:center;justify-content:center;font-size:64px;box-shadow:0 8px 22px color-mix(in srgb,var(--c) 45%,transparent)}
+.op small{display:block;font-size:28px;color:var(--c);font-weight:800}
+.op h1{margin:0;font-size:58px;line-height:1.1;color:#0f2a4a}
+.opq{left:60px;right:60px;top:200px;font-size:36px;font-weight:700;color:#0f2a4a;background:color-mix(in srgb,var(--c) 9%,#fff);border-right:12px solid var(--c);border-radius:18px;padding:12px 22px}
+.opl{left:520px;right:60px;top:310px;margin:0;padding:0;list-style:none;font-size:28px;line-height:1.3}
+.opl li{margin:8px 0;padding-right:34px;position:relative}
+.opl li:before{content:"";position:absolute;right:4px;top:12px;width:14px;height:14px;border-radius:50%;background:#94a3b8}
+.opp{left:60px;top:300px;width:430px;display:flex;flex-direction:column;align-items:center;gap:8px;background:#fff;border:3px solid var(--c);border-radius:20px;padding:12px;box-shadow:0 8px 22px rgba(15,23,42,.12);text-align:center}
+.opp img{height:230px;max-width:100%;border-radius:12px;object-fit:contain}
+.opp b{font-size:27px;color:var(--c)}.opp p{margin:2px 0 0;font-size:26px;line-height:1.25}
+/* takeaway */
+.tk1{left:60px;right:60px;top:110px;font-size:34px;font-weight:700;background:#fef9c3;border:3px solid #eab308;border-radius:18px;padding:12px 22px}
+.tk2{right:60px;top:200px;font-size:30px;font-weight:800;color:var(--c)}
+.tkl{left:60px;right:60px;top:250px;margin:0;padding:0;list-style:none}
+.tkl li{display:flex;gap:14px;align-items:flex-start;font-size:28px;line-height:1.28;margin:0 0 10px;background:#fff;border:2px solid #e2e8f0;border-right:10px solid var(--c);border-radius:14px;padding:7px 14px}
+.tkl .n{flex:none;width:38px;height:38px;border-radius:50%;background:var(--c);color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;font-size:24px}
+/* patients */
+.pt{background:#fff;border:3px solid var(--c);border-radius:20px;padding:10px;box-shadow:0 8px 22px rgba(15,23,42,.12);text-align:center}
+.pt img{width:100%;height:205px;object-fit:contain;border-radius:12px;background:#fff}
+.pt b{display:block;font-size:28px;color:var(--c)}
+.pt p{margin:4px 0 0;font-size:24px;line-height:1.25}
+.pt .labbtn{position:static;margin-top:6px;font-size:20px;padding:5px 14px}
+/* table */
+.tbl{border-collapse:separate;border-spacing:0;font-size:26px;line-height:1.25}
+.tbl th{background:var(--c,#0b4a7a);color:#fff;padding:8px 10px;font-size:26px}
+.tbl td{background:#fff;border-bottom:2px solid #e2e8f0;padding:7px 10px;vertical-align:top}
+.tbl tr:nth-child(even) td{background:#f8fafc}
+.tbl th:first-child{border-radius:0 12px 0 0}.tbl th:last-child{border-radius:12px 0 0 0}
+.tbl td.k{font-weight:800;color:var(--c,#0b4a7a)}
+/* quiz head */
+.qhead{left:44px;top:18px;font-size:28px;font-weight:800;color:#fff;background:var(--c);border-radius:18px;padding:4px 16px}
+/* closing a case */
+.close{background:#fff;border:3px solid var(--c);border-radius:20px;padding:10px 16px;box-shadow:0 8px 22px rgba(15,23,42,.1)}
+.dx{font-size:30px;font-weight:800;color:#fff;background:var(--c);border-radius:16px;padding:8px 18px;text-align:center}
+/* video links */
+.vlinks a{font-size:20px}
+/* generic big statement */
+.big1{font-size:34px;font-weight:800;color:#0f2a4a}
+.kcover{font-size:26px}
+/* cycle boxes */
+#klab .main{overflow-y:auto}
+#klab .dres{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+#klab .dres .box{margin:0}
+.slide .cyc{position:absolute;box-sizing:border-box;width:250px;min-height:90px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:26px;font-weight:700;line-height:1.2;background:color-mix(in srgb,var(--c) 10%,#fff);border:3px solid var(--c);border-radius:20px;padding:8px 12px;direction:rtl;box-shadow:0 6px 16px rgba(15,23,42,.1)}
+/* pathology map */
+.pmap{left:0;top:96px;width:1280px;height:624px}
+.pmap .mapsvg{position:absolute;left:0;top:-96px;width:1280px;height:720px;pointer-events:none}
+.pmap .mn{position:absolute;width:210px;height:88px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:4px 8px;box-sizing:border-box;border-radius:18px;border:3px solid var(--c);background:color-mix(in srgb,var(--c) 10%,#fff);color:#0f172a;font:800 25px/1.15 "Segoe UI",Calibri,Arial,sans-serif;cursor:pointer;box-shadow:0 6px 14px rgba(15,23,42,.12);margin-top:-96px}
+.pmap .mn small{display:block;font-size:17px;font-weight:700;color:#4d7c0f;margin-top:2px}
+.pmap.sum .mn{cursor:default}
+.pmap .mn:hover{background:color-mix(in srgb,var(--c) 22%,#fff)}
+.pmap .mq{position:absolute;width:38px;height:38px;border-radius:50%;border:2px solid #64748b;background:#fff;font-size:19px;cursor:pointer;padding:0;margin-top:-96px;z-index:2}
+.pmap .mq.seen{background:#fef9c3;border-color:#ca8a04}
+.pmap .mxs{display:none}
+.pmap .mpop{position:absolute;left:340px;top:0;width:600px;margin-top:-96px;display:none;background:#fff;border:3px solid #0b3a63;border-radius:16px;padding:10px 16px;font-size:26px;line-height:1.3;box-shadow:0 10px 26px rgba(15,23,42,.25);z-index:5}
+.pmap .mpop.in{display:block}
+/* labs: reading size (CLAUDE.md 19) */
+#klab .side{font-size:24px;flex-basis:440px}
+#klab .box{font-size:24px;line-height:1.32}
+#klab .b{font-size:22px}
+#klab .pred{font-size:24px}
+#klab .main{font-size:24px}
+#klab .sim{font-size:18px}
+#klab .sgr{display:flex;flex-wrap:wrap;gap:2px;margin-top:4px}
+#klab .sgl{font-weight:700;margin-top:6px}
+#klab .pbar{margin:8px 0}
+#klab .pbl{display:flex;justify-content:space-between;gap:10px;font-size:23px}
+#klab .pbt{position:relative;height:20px;background:#e2e8f0;border-radius:10px;overflow:hidden;direction:ltr}
+#klab .pbt i{position:absolute;left:0;top:0;bottom:0;border-radius:10px;transition:width .4s}
+#klab .pbt s{position:absolute;top:-2px;bottom:-2px;width:4px;background:#f59e0b;transform:translateX(-50%)}
+#klab .sysg{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;height:100%;align-content:start}
+#klab .sysc{display:flex;flex-direction:column;gap:2px;border:2px solid #e2e8f0;border-radius:14px;padding:8px 12px;background:#f8fafc;transition:background .4s}
+#klab .sysc i{font-style:normal;font-size:30px}
+#klab .sysc b{font-size:24px}
+#klab .sysc span{font-size:22px;color:#64748b}
+#klab .sysc.hit{background:#fee2e2;border-color:#dc2626}
+#klab .sysc.hit span{color:#7f1d1d}
+
+/* Uri 3.12: no tools bar in this deck (phones, QR, timer are not used); reveal works by click or arrow */
+#ctl{display:none!important}
+
+/* back to physiology: a clear button on the slide, and the physiology deck's slide full size in the lab window */
+.slide .labbtn.physb{background:#f5f3ff;color:#5b21b6;border:3px solid #7c3aed;font-size:24px;font-weight:800;padding:8px 18px;border-radius:16px;box-shadow:0 4px 12px rgba(91,33,182,.18)}
+.physimgs{display:none}
+#klab[data-k="phys"] .how,#klab[data-k="phys"] .sub{display:none}
+#klab .physv{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;min-height:0;cursor:pointer}
+#klab .physv .ptx{font-size:24px;line-height:1.3;color:#3b0764;background:#f5f3ff;border-right:5px solid #7c3aed;border-radius:10px;padding:6px 14px;align-self:stretch}
+#klab .physv img{flex:1;min-height:0;max-width:100%;object-fit:contain;border-radius:10px;box-shadow:0 4px 14px rgba(15,23,42,.18)}
+#klab .physv .pnav{display:flex;gap:6px;align-items:center;font-size:16px;color:#64748b}
+#klab .physv .pnav i{width:12px;height:12px;border-radius:50%;background:#ddd6fe}
+#klab .physv .pnav i.on{background:#7c3aed}
+
+/* quiz picture: under the answers, fades when the explanation opens */
+.slide .qimg{transition:opacity .4s}
+.slide.revealed .qimg{opacity:0;pointer-events:none}
+
+/* urine lab: who gave the sample, and a strip that reads left to right like the real bottle scale */
+#klab .uside{flex-basis:400px}
+#klab .uwho{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+#klab .uwho .b{display:flex;flex-direction:column;align-items:center;padding:4px;font-size:18px;gap:2px}
+#klab .uwho .b img{width:100%;height:76px;object-fit:cover;object-position:top;border-radius:8px}
+#klab .ucard{display:flex;gap:12px;align-items:center;background:#f0f9ff;border-radius:14px;padding:10px;margin-top:10px}
+#klab .ucard img{width:150px;height:190px;object-fit:cover;object-position:top;border-radius:12px}
+#klab .ucard b{font-size:28px}#klab .ucard p{font-size:26px;margin:6px 0 0;line-height:1.3}
+#klab .ustrip{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;direction:rtl;background:#f8fafc;border:2px solid #cbd5e1;border-radius:14px;padding:10px 8px}
+#klab .upad{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;border-radius:10px;padding:4px 2px;transition:background .3s}
+#klab .upad b{font-size:20px;line-height:1.1;min-height:44px;display:flex;align-items:center}
+#klab .upad .sq{width:62px;height:62px;border-radius:8px;border:2px solid #64748b;transition:background 1.2s}
+#klab .upad .res{font-size:22px;font-weight:800;color:#0f172a}
+#klab .upad .scale{display:flex;gap:3px}#klab .upad .scale u{width:13px;height:13px;border-radius:3px;border:1px solid #94a3b8}
+#klab .upad .scale u.on{outline:3px solid #0f172a;outline-offset:1px}
+#klab .upad.hot{background:#fef08a;box-shadow:0 0 0 3px #ca8a04}
+#klab .uarea{margin-top:10px}
+
+/* budget, radiologist and creatinine labs */
+#klab .bwho{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+#klab .bwho .b{display:flex;flex-direction:column;align-items:center;gap:2px;padding:4px;font-size:19px;line-height:1.15}
+#klab .bwho .b img{width:100%;height:110px;object-fit:cover;object-position:top;border-radius:8px}
+#klab .bhint{font-size:24px;color:#475569;margin-bottom:6px}
+#klab .bmenu{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+#klab .bmenu .b{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:22px;padding:8px 4px}
+#klab .bmenu .b small{font-size:18px;color:#64748b}
+#klab .bres{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:8px 0}
+#klab .bres .box{margin:0;font-size:22px}
+#klab .rad .rcase,#klab .crt .rcase{display:flex;gap:14px;align-items:center;font-size:28px;font-weight:700;background:#f0f9ff;border-radius:14px;padding:10px 14px}
+#klab .rcase i{font-size:54px;font-style:normal}#klab .rcase small{display:block;font-size:18px;color:#64748b;font-weight:600}
+#klab .rq{font-size:28px;font-weight:800;margin:10px 0 8px;color:#0f2a4a}
+#klab .rgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+#klab .rgrid .b{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:21px;padding:6px;min-height:170px}
+#klab .rgrid .b img{width:100%;height:120px;object-fit:cover;border-radius:8px}
+#klab .rgrid .b em{font-size:70px;font-style:normal;height:120px;display:flex;align-items:center}
+#klab .cgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+#klab .cp{background:#f8fafc;border:2px solid #cbd5e1;border-radius:14px;padding:8px;text-align:center;font-size:22px}
+#klab .cp img{width:100%;height:190px;object-fit:contain}
+#klab .cp .cv{font-size:24px;margin:4px 0}#klab .cp .box{font-size:20px;text-align:right}
+#klab .rgrid .b.ok{background:#dcfce7;border-color:#16a34a;opacity:1}#klab .rgrid .b.no{background:#fee2e2;border-color:#dc2626;opacity:1}
+
+/* info pop-ups opened from a card */
+.slide [data-pop]{cursor:pointer}
+.slide [data-pop] .tx b:after{content:" 🔍";font-size:.8em}
+.slide [data-pop].seen{outline:3px solid #facc15;outline-offset:-3px}
+.kpop{position:absolute;left:90px;top:96px;width:1100px;height:590px;box-sizing:border-box;background:#fff;border:4px solid #0e7490;border-radius:22px;box-shadow:0 18px 50px rgba(15,23,42,.35);z-index:30;padding:18px 26px;direction:rtl;display:flex;flex-direction:column;gap:10px;animation:kpin .25s ease-out;cursor:pointer;overflow:hidden}
+@keyframes kpin{from{transform:scale(.94);opacity:0}}
+.kpop .kx{position:absolute;left:14px;top:12px;border:none;background:#e2e8f0;border-radius:50%;width:40px;height:40px;font-size:20px;cursor:pointer}
+.kpop h2{margin:0;font-size:36px;color:#0e7490}
+.kpop p,.kpop li{font-size:28px;line-height:1.35;margin:0}
+.kpop ul{margin:0;padding-right:28px}
+.kpop .row{display:flex;gap:18px;align-items:center}
+.kpop .lbl{display:grid;grid-template-columns:repeat(4,1fr);text-align:center;font-size:24px;font-weight:800}
+.kpop .sw{display:flex;gap:10px;justify-content:center}.kpop .sw div{text-align:center;font-size:22px;width:140px}.kpop .sw i{display:block;height:70px;border-radius:12px;border:2px solid #94a3b8;margin-bottom:4px}
+.kpop .vol{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;text-align:center;font-size:24px}
+.kpop .vol div{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:280px}.kpop .vol i{width:110px;border-radius:0 0 14px 14px;background:#facc15;border:3px solid #a16207;border-top:none}
+.kpop .tag{font-size:20px;color:#64748b}
+
+.slide .imgbox{position:absolute;background:#0b1220;border-radius:14px;overflow:hidden;box-shadow:0 6px 16px rgba(15,23,42,.18);display:flex;align-items:center;justify-content:center}
+.slide .imgbox img{width:100%;height:100%;object-fit:contain}
+.pt .labbtn{margin-top:auto}
+/* slide 23: the pain chain, drawn (Uri 3.12) */
+.slide .colic{position:absolute}
+.colic svg{width:100%;height:100%;overflow:visible;direction:ltr}
+.colic text{direction:rtl;unicode-bidi:plaintext}
+.colic .f{transition:opacity .6s}
+.colic:has(.g0.on) .fl0{opacity:0}
+.colic .cap{transform-box:view-box;transform-origin:175px 135px;animation:capS 2s ease-in-out infinite}
+@keyframes capS{0%,100%{transform:scale(1.02)}50%{transform:scale(1.09)}}
+.colic .bolt{transform-box:fill-box;transform-origin:center;animation:boltS 2s ease-in-out infinite}
+@keyframes boltS{0%,100%{opacity:.2;transform:scale(.8)}50%{opacity:1;transform:scale(1.25)}}
+.colic .needle{transform-box:view-box;transform-origin:560px 250px;animation:ndl 1.2s ease-in-out infinite alternate}
+@keyframes ndl{from{transform:rotate(30deg)}to{transform:rotate(58deg)}}
+.colic .pw{stroke-dasharray:400;animation:pwS 2s linear infinite}
+@keyframes pwS{from{stroke-dashoffset:400}to{stroke-dashoffset:0}}
+/* stones treatment by size, with a CT for each (Uri 3.12) */
+.slide .txc{position:absolute;background:#fff;border:3px solid #b45309;border-radius:18px;padding:10px;box-sizing:border-box;direction:rtl;text-align:center;box-shadow:0 8px 22px rgba(15,23,42,.12);height:482px}
+.txc img{width:100%;height:230px;object-fit:cover;border-radius:12px;background:#000}
+.txc b{display:block;font-size:28px;color:#92400e;margin-top:6px;line-height:1.15}
+.txc i{display:block;font-style:normal;font-size:24px;color:#64748b}
+.txc p{font-size:26px;line-height:1.3;margin:8px 0 0;text-align:right}
+.txc.red{border-color:#dc2626;background:#fef2f2}.txc.red b{color:#b91c1c}
+/* a picture beside a quiz explanation, after the reveal */
+.slide .aimg2{position:absolute;left:24px;top:456px;width:300px;height:214px;margin:0;opacity:0;transition:opacity .4s;background:#0f172a;border-radius:16px;overflow:hidden;pointer-events:none}
+.slide.revealed .aimg2{opacity:1}
+.aimg2 img{width:100%;height:150px;object-fit:cover;display:block}
+.aimg2 figcaption{font-size:22px;line-height:1.2;color:#fff;padding:3px 8px;direction:rtl}
+#stage .slide:has(.aimg2).revealed .xp.qx:not(.min){left:336px}
+/* white masks over a picture, removed click by click */
+.slide .msk{position:absolute;background:#fff;border:2px dashed #cbd5e1;border-radius:12px;box-sizing:border-box;display:flex;align-items:center;justify-content:center;font-style:normal;z-index:2}
+.slide .msk::after{content:"?";font:900 44px "Segoe UI",Calibri,Arial;color:#cbd5e1}
+/* case after case (P.cases) */
+#klab .cs{display:flex;flex-direction:column;gap:12px;max-width:1150px;margin:0 auto;height:100%;overflow-y:auto}
+#klab .cstop{display:flex;gap:20px;align-items:flex-start;background:#f8fafc;border:2px solid #e2e8f0;border-radius:18px;padding:12px}
+#klab .cstop img{width:200px;height:230px;object-fit:cover;object-position:top;border-radius:14px;flex:none;background:#fff}
+#klab .cst{flex:1;font-size:28px;line-height:1.35}
+#klab .cst .csn{font-size:22px;color:#64748b}
+#klab .cst b{font-size:30px;color:#0f2a4a}
+#klab .cst p{margin:4px 0 0}
+#klab .cst .b.aud{font-size:22px;margin-top:8px}
+#klab .csq{font-size:30px;font-weight:800;color:#0f2a4a}
+#klab .csopts{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+#klab .csopts .b{font-size:26px;padding:14px 12px;white-space:normal;line-height:1.25;margin:0}
+#klab .csopts .b.ok{background:#dcfce7;border-color:#16a34a;color:#14532d;opacity:1}
+#klab .csopts .b.no{background:#fee2e2;border-color:#dc2626;color:#991b1b;text-decoration:line-through}
+#klab .csopts.wait{animation:kwait .6s 2}
+#klab .csfb .box{font-size:26px;line-height:1.35}
+#klab .csfb .b.go{font-size:26px}
+/* ER lab */
+#klab .er{display:flex;flex-direction:column;gap:10px;height:100%;overflow-y:auto}
+#klab .ergrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#klab .ercard{font-size:26px;line-height:1.3;margin:0}
+#klab .ercard .et{font-weight:800}
+#klab .ercard .erb{display:flex;gap:10px;margin-top:6px}
+#klab .ercard .erb .b{font-size:24px;margin:0}
+#klab .ercard .ew{font-size:23px;margin-top:4px}
+/* vicious cycle (Uri 3.12) */
+.slide .cyc{display:flex;align-items:center;gap:10px;justify-content:center;text-align:center;box-sizing:border-box;padding:6px 10px}
+.slide .cyc .ci{font-size:40px;line-height:1}
+.slide .cycmid{position:absolute;left:430px;top:330px;width:420px;background:#fef9c3;border:3px solid #eab308;border-radius:18px;padding:12px 16px;font-size:26px;line-height:1.3;text-align:center;direction:rtl;box-sizing:border-box}
+.slide .cycmid b{display:block;font-size:28px;margin-bottom:4px}
+/* acute vs chronic table (Uri 3.12: one big clear picture) */
+.slide .vsx{position:absolute;border-collapse:separate;border-spacing:0 4px;direction:rtl;font-size:24px;line-height:1.2}
+.vsx th{font-size:27px;padding:3px 10px;border-radius:14px;color:#fff}
+.vsx th small{display:inline;font-size:24px;font-weight:600;opacity:.9}
+.vsx th.a{background:#ea580c}.vsx th.c{background:#0f766e}.vsx th.m{background:none;width:230px}
+.vsx td{padding:3px 12px;height:46px;vertical-align:middle;line-height:1.12}
+.vsx td.a{background:#fff7ed;border:2px solid #fdba74;border-left:none;border-radius:0 14px 14px 0;color:#9a3412;width:490px}
+.vsx td.c{background:#f0fdfa;border:2px solid #5eead4;border-right:none;border-radius:14px 0 0 14px;color:#115e59;width:490px}
+.vsx td.m{background:#fff;border:2px solid #cbd5e1;font-weight:800;text-align:center;color:#0f2a4a;white-space:nowrap}
+.vsx td.m span{margin-left:8px}
+/* labs: readable feedback colours (Uri 3.12: no green on green) */
+#klab .box.g{color:#14532d}#klab .box.y{color:#713f12}#klab .box.r{color:#7f1d1d}
+#klab .sysc.hit{color:#0f172a}
+#klab .silctl{display:flex;gap:16px;align-items:center;margin-bottom:6px}
+#klab .silctl .sl{flex:1;font-size:22px}
+/* dialysis machine lab (Uri 3.12) */
+#klab .dl{display:flex;flex-direction:column;gap:10px;height:100%;overflow-y:auto;max-width:1150px;margin:0 auto}
+#klab .dlh{font-size:25px}
+#klab .dlq{background:#f8fafc;border:2px solid #e2e8f0;border-radius:16px;padding:12px 16px}
+#klab .dln{font-size:22px;color:#64748b}
+#klab .dlt{font-size:28px;line-height:1.35}
+#klab .dlo{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:10px}
+#klab .dlo .b{font-size:26px;padding:14px 10px;margin:0;white-space:normal}
+#klab .dlsum{display:flex;flex-wrap:wrap;gap:8px}
+#klab .dlsum span{background:#e0f2fe;border-radius:10px;padding:3px 10px;font-size:22px}
+#klab .dlm svg{width:100%;height:260px}
+#klab .dl .dres .box{font-size:23px}
+/* Uri 3.12: patient voice button on the shift slides */
+.slide .labbtn.audb{background:#ecfeff;color:#155e75;border:3px solid #0891b2;font-size:26px;font-weight:800;padding:8px 18px;border-radius:16px}
+#klab .cs>.box{font-size:28px;line-height:1.5}
+#klab .cultsteps{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px;font-size:24px;margin:4px 0 8px}
+#klab .cultsteps span{background:#f8fafc;border:2px solid #cbd5e1;border-radius:12px;padding:4px 10px}
+#klab .cultsteps b{display:inline-block;background:#0b4a7a;color:#fff;border-radius:50%;width:28px;height:28px;text-align:center;line-height:28px;margin-left:6px;font-size:18px}
+#klab .cultsteps i{font-style:normal;color:#64748b}
+#klab .cultrow{display:flex;gap:14px;align-items:center}
+#klab .cultplate{flex:0 0 46%}
+#klab .cultplate svg{width:100%;height:auto;max-height:430px}
+#klab .cultleg{flex:1}
+#klab .cultleg table{border-collapse:collapse;width:100%;font-size:24px}
+#klab .cultleg th{background:#0b4a7a;color:#fff;padding:6px 8px;font-size:22px}
+#klab .cultleg td{border-bottom:2px solid #e2e8f0;padding:8px;text-align:center}
+
+/* round 3 (Uri 4.12) */
+.pt p{font-size:26px}
+.pt img{height:270px;flex:none}
+.slide .cd.mid{align-items:center}
+.slide .saidbox{position:absolute;box-sizing:border-box;direction:rtl;font-size:30px;line-height:1.35;background:#ecfeff;border:3px solid #0891b2;border-radius:16px;padding:12px 20px;display:none}
+.slide .saidbox.in{display:block}
+.vsx td>span.f,.vs3 td>span.f{display:block}
+.slide .vs3 td{height:92px;vertical-align:middle;border-left:2px solid #e2e8f0}
+.slide .vs3 td.k{width:190px;white-space:nowrap}
+/* labs: rows keep their natural height and the column scrolls, so nothing can slide over anything */
+#klab .dl>*,#klab .cs>*,#klab .er>*,#klab .ps>*{flex:0 0 auto}
+#klab .said{display:none}
+#klab .said.in{display:block;font-size:26px;line-height:1.35;background:#ecfeff;border:2px solid #0891b2;border-radius:12px;padding:8px 14px;margin-top:8px}
+#klab .cst .b.aud{margin-left:10px}
+#klab .erintro{display:flex;gap:18px;align-items:center;background:#fef2f2;border:2px solid #fca5a5;border-radius:16px;padding:10px 16px}
+#klab .erintro img{width:150px;height:160px;object-fit:cover;object-position:top;border-radius:12px;flex:none;background:#fff}
+#klab .erintro p,#klab .erintro div{font-size:30px;line-height:1.35;margin:0}
+#klab .bmenu{grid-template-columns:repeat(4,minmax(0,1fr))}
+#klab .bmenu .b{margin:0;min-width:0;white-space:normal}
+#klab .bwhy{font-size:21px;line-height:1.3;margin:4px 0}
+#klab .erintro span{display:block;font-size:26px;margin-top:6px}
+.colic>svg .f:not(.on){pointer-events:none}
+.chain.fit{flex-wrap:nowrap}
+.chain.fit .lk{max-width:158px;padding:6px 8px}
+.chain.fit .arr{width:20px;margin:0 4px}
+.chain.fit .ln{align-items:center}
+.slide .tbl.tall td{padding:16px 14px;font-size:30px}
+.slide .pt img,.slide .opp img,.slide .portrait{mix-blend-mode:multiply;background:transparent}
+/* free simulators: the drawing takes the room that is left, and the side column is tighter, so nothing is cut off */
+#klab[data-k="stone"] .main,#klab[data-k="silent"] .main,#klab[data-k="bug"] .main,#klab[data-k="nephrons"] .main{display:flex;flex-direction:column;min-height:0;overflow:hidden}
+#klab[data-k="stone"] .main>svg,#klab[data-k="silent"] .main>svg,#klab[data-k="bug"] .main>svg,#klab[data-k="nephrons"] .main>svg{flex:1 1 0;min-height:0;width:100%;height:0}
+#klab[data-k="stone"] .side .b{font-size:19px;padding:3px 10px;margin:2px}
+#klab[data-k="stone"] .side .box{font-size:20px;line-height:1.25;margin:4px 0;padding:6px 10px}
+#klab[data-k="stone"] .side .sl{margin:0}
+#klab .side{overflow-y:auto}
+#klab .side .pred{font-size:21px}
+#klab .side .pred .b{font-size:19px}
+#klab[data-k="stonefac"] .side .sl{margin:2px 0;font-size:20px}
+#klab[data-k="bugcult"] .side .box{font-size:20px;line-height:1.25;padding:6px 10px}
+#klab[data-k="bugcult"] .side .pred{font-size:19px;line-height:1.25}
+#klab[data-k="stonefac"] .side .b{font-size:19px;padding:3px 10px;margin:2px}
+#klab[data-k="bug"] .side .b{font-size:19px;padding:3px 10px;margin:2px}
+#klab[data-k="bug"] .side .box{font-size:20px;padding:6px 10px;margin:4px 0}
+/* one-question-at-a-time labs: the question fills the box instead of sitting small above empty space (Uri 3.12) */
+#klab .ps{font-size:30px}
+#klab .ps .box{font-size:30px}
+#klab .ps .pred{font-size:32px}
+#klab .ps .pred .popts .b{font-size:28px;padding:14px 22px;margin:6px}
+#klab .ps>.b{font-size:28px;padding:10px 26px}
+#klab .ps .sim{font-size:20px}
+#klab .ps{padding-top:36px}
+#klab[data-k="er"] .erintro{padding:8px 14px;margin-bottom:4px}
+#klab[data-k="er"] .erintro img{height:88px}
+#klab[data-k="er"] .sim{margin:2px 0;font-size:16px}
+/* captions under a picture strip run in the picture order (left to right), each caption itself stays Hebrew */
+.kpop .lbl{direction:ltr}.kpop .lbl>div{direction:rtl}
+
+/* labphone.css: a lab on a student's phone (rules 39-40). Loaded last, only in the exported pages. Generic. */
+html,body.labphone{margin:0;padding:0;background:#fff;-webkit-text-size-adjust:100%}
+body.labphone #stage{position:static;width:auto;height:auto;transform:none;overflow:visible}
+body.labphone #knav,body.labphone #kjump,body.labphone #kbox,body.labphone #ktoc,body.labphone #kdic{display:none}
+body.labphone #klab.show{position:static;display:flex;flex-direction:column;box-shadow:none;border-radius:0;overflow:visible;padding:10px 12px 40px;min-height:100vh;box-sizing:border-box}
+body.labphone #klab *{box-sizing:border-box}
+body.labphone #klab .lhead{padding-left:0;min-height:0}
+body.labphone #klab .lhead h2{font-size:23px;margin:0}
+body.labphone #klab .sub{font-size:16px;line-height:1.4}
+body.labphone #klab .lbtns{position:static;margin-top:6px}
+body.labphone #klab .nc,body.labphone #klab .nqr{display:none}
+body.labphone #klab .how span{font-size:15px}
+body.labphone #klab .tabs button{font-size:16px}
+body.labphone #klab .takeb{font-size:16px;margin-right:0}
+body.labphone #klab .take{position:fixed;left:10px;right:10px;font-size:18px}
+body.labphone #klab .body{flex:none;flex-direction:column;gap:10px;min-height:0}
+body.labphone #klab .side,body.labphone #klab .main{flex:none;width:100%;overflow:visible;font-size:18px;padding:0;height:auto}
+body.labphone #klab .main>svg{width:100%;height:auto;max-height:75vh}
+body.labphone #klab .b{font-size:18px;min-height:46px;padding:8px 12px}
+body.labphone #klab .box,body.labphone #klab .pred{font-size:18px}
+body.labphone #klab table{font-size:16px}
+body.labphone #klab img{max-width:100%}
+body.labphone #klab .sim{font-size:14px}
+body.labphone #klab .pred .popts .b{flex:1 1 140px}
+
+/* landscape phone: two columns again, each scrolls with the page */
+@media (orientation:landscape) and (min-width:640px){
+  body.labphone #klab .body{flex-direction:row;align-items:flex-start}
+  body.labphone #klab .side{width:42%}
+  body.labphone #klab .main{width:58%}
+}
+
+/* this topic's lab layouts on a phone (the generic rules are in the engine, labphone.css) */
+body.labphone #klab .ustrip{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+body.labphone #klab .upad b{font-size:15px;min-height:34px}
+body.labphone #klab .upad .res{font-size:17px}
+body.labphone #klab .upad .sq{width:48px;height:48px}
+body.labphone #klab .uwho .b{font-size:13px;padding:3px;margin:0}
+body.labphone #klab .uwho .b img{height:56px}
+body.labphone #klab .ucard img{width:96px;height:124px}
+body.labphone #klab .ucard b{font-size:21px}
+body.labphone #klab .ucard p{font-size:18px}
+body.labphone #klab .rgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+body.labphone #klab .rgrid .b{font-size:17px;min-height:130px;margin:0}
+body.labphone #klab .rad .rcase,body.labphone #klab .crt .rcase,body.labphone #klab .rq{font-size:20px}
+body.labphone #klab .rcase i{font-size:36px}
+body.labphone #klab .bmenu,body.labphone #klab .bres,body.labphone #klab .dres,body.labphone #klab .sysg{grid-template-columns:repeat(2,minmax(0,1fr))}
+body.labphone #klab .cstop{flex-wrap:wrap}
+body.labphone #klab .cst{min-width:0;flex:1 1 200px}
+body.labphone #klab .csn,body.labphone #klab .cst b,body.labphone #klab .cst p{font-size:18px}
+body.labphone #klab .ercard{flex-wrap:wrap;min-width:0}
+body.labphone #klab .ercard *{white-space:normal;min-width:0}
+body.labphone #klab table,body.labphone #klab .cultleg{width:100%;max-width:100%;font-size:14px}
+body.labphone #klab td,body.labphone #klab th{padding:3px;white-space:normal}
+body.labphone #klab .cgrid{grid-template-columns:minmax(0,1fr)}
+body.labphone #klab .cp img{height:130px}
+body.labphone #klab .crt .main svg,body.labphone #klab .crt svg{height:auto!important;max-width:100%}
+body.labphone #klab .cstop img{width:110px;height:140px}
+body.labphone #klab :has(>.cultleg){flex-wrap:wrap}
+body.labphone #klab .cultleg{flex:1 1 100%}
+body.labphone #klab .cultleg th,body.labphone #klab .cultleg td{font-size:14px;padding:4px 3px}
+body.labphone #klab .ercard,body.labphone #klab :has(>.ercard){grid-template-columns:minmax(0,1fr);width:auto;max-width:100%}
+body.labphone #klab .ercard .erb{flex-wrap:wrap}
+body.labphone #klab .ercard .erb .b{font-size:16px}
+body.labphone #klab .erintro{flex-direction:column;align-items:center;text-align:right}
+body.labphone #klab .erintro img{width:130px;height:auto}
+body.labphone #klab .erintro,body.labphone #klab .erintro *{font-size:19px;line-height:1.35}
