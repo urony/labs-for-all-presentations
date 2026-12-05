@@ -2,7 +2,7 @@
 <html lang="he" dir="rtl"><head><meta name="robots" content="noindex"><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>נפרולוגיה - אנטומיה ופיזיולוגיה</title><style>:root{--blue:#0070C0;--navy:#002060;--purple:#7030A0;--red:#C00000;--green:#00A846;--hl:#FFF200}
 *{box-sizing:border-box;margin:0;padding:0}
-html,body{height:100%;background:#2b2b2b;overflow:hidden;font-family:Calibri,"Segoe UI",Arial,sans-serif;color:#111}
+html,body{height:100%;background:#2b2b2b;overflow:hidden;font-family:Calibri,"Segoe UI",Calibri,Arial,sans-serif;color:#111}
 #viewport{position:fixed;inset:0;display:flex;align-items:center;justify-content:center}
 #stage{flex:none;width:1280px;height:960px;position:relative;background:#F8CBAD;transform-origin:center center;overflow:hidden;box-shadow:0 10px 40px rgba(0,0,0,.4)}
 #stage.r169{height:720px}
@@ -27,7 +27,7 @@ html,body{height:100%;background:#2b2b2b;overflow:hidden;font-family:Calibri,"Se
 .slide.revealed .qbox .opt.no{opacity:.45}
 .srcTag{position:absolute;bottom:78px;left:22px;background:#fff;border:2px solid var(--navy);color:var(--navy);border-radius:20px;padding:4px 16px;font-size:20px;font-weight:700;opacity:0;transform:scale(.7);transition:.4s;z-index:8}
 .slide.revealed .srcTag{opacity:1;transform:none}
-.xp{position:absolute;left:24px;right:24px;bottom:76px;max-height:560px;overflow:auto;background:rgba(255,255,255,.97);border:3px solid var(--blue);border-radius:18px;padding:12px 18px;z-index:9;display:flex;gap:16px;align-items:flex-start;box-shadow:0 10px 30px rgba(0,0,0,.3);font-family:"Segoe UI",Arial,sans-serif}
+.xp{position:absolute;left:24px;right:24px;bottom:76px;max-height:560px;overflow:auto;background:rgba(255,255,255,.97);border:3px solid var(--blue);border-radius:18px;padding:12px 18px;z-index:9;display:flex;gap:16px;align-items:flex-start;box-shadow:0 10px 30px rgba(0,0,0,.3);font-family:"Segoe UI",Calibri,Arial,sans-serif}
 .xp .xt{flex:1;font-size:22px;line-height:1.45}
 .xp .xt b.lb{color:var(--blue)}
 .xp .why{margin-top:8px;font-size:18px;color:#333}
@@ -44,7 +44,7 @@ html,body{height:100%;background:#2b2b2b;overflow:hidden;font-family:Calibri,"Se
 .f.on{opacity:1;transform:none}
 i.t{display:none}
 /* control bar */
-#ctl{position:absolute;bottom:12px;left:50%;transform:translateX(-50%);display:flex;gap:8px;align-items:center;background:rgba(255,255,255,.93);border-radius:40px;padding:6px 12px;box-shadow:0 4px 14px rgba(0,0,0,.18);z-index:20;direction:rtl;font-family:"Segoe UI",Arial,sans-serif}
+#ctl{position:absolute;bottom:12px;left:50%;transform:translateX(-50%);display:flex;gap:8px;align-items:center;background:rgba(255,255,255,.93);border-radius:40px;padding:6px 12px;box-shadow:0 4px 14px rgba(0,0,0,.18);z-index:20;direction:rtl;font-family:"Segoe UI",Calibri,Arial,sans-serif}
 #ctl button{white-space:nowrap;border:none;border-radius:22px;padding:8px 16px;font-size:18px;font-weight:700;cursor:pointer;background:#e9edf3;color:var(--navy);font-family:inherit}
 #ctl button.main{background:var(--navy);color:#fff}
 #ctl.noquiz .qonly{display:none}
@@ -54,7 +54,7 @@ i.t{display:none}
 #count{position:absolute;bottom:18px;left:18px;font-size:15px;color:#7a5a45;z-index:19}
 #bar{position:absolute;bottom:0;right:0;height:6px;background:var(--navy);transition:width .4s;z-index:19}
 /* board */
-#board{position:absolute;inset:0;background:rgba(43,30,20,.93);z-index:30;display:none;padding:30px 50px;color:#fff;direction:rtl;font-family:"Segoe UI",Arial,sans-serif}
+#board{position:absolute;inset:0;background:rgba(43,30,20,.93);z-index:30;display:none;padding:30px 50px;color:#fff;direction:rtl;font-family:"Segoe UI",Calibri,Arial,sans-serif}
 #board.show{display:block}
 #board h2{font-size:36px;margin-bottom:6px}#board .sub{font-size:19px;color:#e8cbb5;margin-bottom:18px}
 #board .clues{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
@@ -64,7 +64,7 @@ i.t{display:none}
 #board .clue.locked{background:#6d5546;color:#cdb9aa;box-shadow:none}
 #board .close{position:absolute;top:20px;left:30px;font-size:22px;background:#fff;color:#222;border:none;border-radius:20px;padding:6px 16px;cursor:pointer}
 /* phone panel */
-#phone{position:absolute;inset:0;background:rgba(0,20,60,.94);z-index:32;display:none;color:#fff;direction:rtl;padding:24px 40px;font-family:"Segoe UI",Arial,sans-serif;overflow:auto}
+#phone{position:absolute;inset:0;background:rgba(0,20,60,.94);z-index:32;display:none;color:#fff;direction:rtl;padding:24px 40px;font-family:"Segoe UI",Calibri,Arial,sans-serif;overflow:auto}
 #phone.show{display:block}
 #phone h2{font-size:34px;margin-bottom:4px}#phone .sub{color:#bcd;font-size:18px;margin-bottom:14px}
 #phone .cols{display:flex;gap:30px}
@@ -81,18 +81,18 @@ i.t{display:none}
 #phone table{width:100%;border-collapse:collapse;margin-top:14px;font-size:19px;background:#fff;color:#111;border-radius:10px;overflow:hidden}
 #phone td,#phone th{padding:6px 10px;border-bottom:1px solid #ddd;text-align:right}
 #phone th{background:#e7eef8}
-#bigqr{position:absolute;inset:0;z-index:34;background:rgba(255,255,255,.97);display:none;flex-direction:column;align-items:center;justify-content:center;direction:rtl;font-family:"Segoe UI",Arial,sans-serif}
+#bigqr{position:absolute;inset:0;z-index:34;background:rgba(255,255,255,.97);display:none;flex-direction:column;align-items:center;justify-content:center;direction:rtl;font-family:"Segoe UI",Calibri,Arial,sans-serif}
 #bigqr.show{display:flex}
 #bigqr h2{font-size:44px;color:var(--navy);margin-bottom:16px}
 #bigqr canvas,#bigqr img{width:620px;height:620px;image-rendering:pixelated}
 #bigqr p{font-size:22px;color:#444;margin-top:12px}
-#dist{position:absolute;bottom:130px;left:22px;z-index:8;background:#fff;border-radius:14px;padding:8px 12px;box-shadow:0 3px 10px rgba(0,0,0,.2);display:none;font-family:"Segoe UI",Arial,sans-serif;direction:rtl}
+#dist{position:absolute;bottom:130px;left:22px;z-index:8;background:#fff;border-radius:14px;padding:8px 12px;box-shadow:0 3px 10px rgba(0,0,0,.2);display:none;font-family:"Segoe UI",Calibri,Arial,sans-serif;direction:rtl}
 #dist.show{display:block}
 #dist .row{display:flex;align-items:center;gap:6px;font-size:18px;margin:3px 0}
 #dist .row i{display:block;height:18px;background:var(--navy);border-radius:4px;min-width:2px}
 #dist .row.ok i{background:var(--green)}
 /* toast, timer */
-#toast{position:absolute;top:90px;left:50%;transform:translateX(-50%) translateY(-30px);background:#fff9e6;border:3px solid #c0392b;border-radius:14px;padding:10px 22px;font-size:22px;font-weight:700;z-index:40;opacity:0;transition:.4s;pointer-events:none;direction:rtl;font-family:"Segoe UI",Arial,sans-serif}
+#toast{position:absolute;top:90px;left:50%;transform:translateX(-50%) translateY(-30px);background:#fff9e6;border:3px solid #c0392b;border-radius:14px;padding:10px 22px;font-size:22px;font-weight:700;z-index:40;opacity:0;transition:.4s;pointer-events:none;direction:rtl;font-family:"Segoe UI",Calibri,Arial,sans-serif}
 #toast.show{opacity:1;transform:translateX(-50%)}
 #timer{position:absolute;bottom:80px;left:24px;width:150px;height:150px;z-index:35;display:none;cursor:pointer}
 #timer.show{display:block}#timer svg{width:150px;height:150px}
@@ -137,17 +137,17 @@ i.t{display:none}
 #ctl.open #bTools{background:#e9edf3}
 
 #stage{background:#fff}
-.labbar{position:absolute;bottom:14px;right:130px;display:flex;gap:8px;z-index:12;direction:rtl;font-family:"Segoe UI",Arial,sans-serif}
-.labbar button,.labbar a{border:none;border-radius:20px;padding:6px 14px;font:700 16px "Segoe UI",Arial;background:#0b4a7a;color:#fff;cursor:pointer;box-shadow:0 2px 6px rgba(0,0,0,.35);text-decoration:none;white-space:nowrap}
+.labbar{position:absolute;bottom:14px;right:130px;display:flex;gap:8px;z-index:12;direction:rtl;font-family:"Segoe UI",Calibri,Arial,sans-serif}
+.labbar button,.labbar a{border:none;border-radius:20px;padding:6px 14px;font:700 16px "Segoe UI",Calibri,Arial;background:#0b4a7a;color:#fff;cursor:pointer;box-shadow:0 2px 6px rgba(0,0,0,.35);text-decoration:none;white-space:nowrap}
 .labbar .pr{background:#b45309}.labbar .tr{background:#5b21b6}
 .picgo{position:absolute;z-index:11;width:46px;height:46px;border-radius:50%;border:3px solid #fff;background:#0b4a7a;color:#fff;font-size:20px;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.5);padding:0 0 0 4px}
-#mini{position:absolute;bottom:12px;left:80px;width:118px;height:80px;background:rgba(255,255,255,.93);border:2px solid #cbd5e1;border-radius:12px;z-index:13;cursor:pointer;display:none;direction:rtl;font-family:"Segoe UI",Arial}
+#mini{position:absolute;bottom:12px;left:80px;width:118px;height:80px;background:rgba(255,255,255,.93);border:2px solid #cbd5e1;border-radius:12px;z-index:13;cursor:pointer;display:none;direction:rtl;font-family:"Segoe UI",Calibri,Arial}
 #mini.show{display:block}#mini svg{width:100%;height:100%}
 #mini .cap{display:none}
 #mini.big{width:520px;height:430px;bottom:20px;z-index:29}#mini.big svg{height:330px}#mini.big .cap{display:block;text-align:center;font-size:19px;font-weight:700;padding:0 8px}
 #nepnav{position:absolute;top:10px;left:10px;display:flex;gap:6px;z-index:19;opacity:.55;direction:rtl}#nepnav:hover{opacity:1}
 #nepnav button{width:38px;height:38px;border-radius:50%;border:1px solid #cbd5e1;background:#fff;font-size:18px;cursor:pointer}
-.npanel{position:absolute;inset:20px;background:#fff;z-index:31;border-radius:18px;box-shadow:0 0 0 2000px rgba(10,25,50,.55);padding:18px 26px;display:none;direction:rtl;font-family:"Segoe UI",Arial;overflow:auto}
+.npanel{position:absolute;inset:20px;background:#fff;z-index:31;border-radius:18px;box-shadow:0 0 0 2000px rgba(10,25,50,.55);padding:18px 26px;display:none;direction:rtl;font-family:"Segoe UI",Calibri,Arial;overflow:auto}
 .npanel.show{display:block}
 .npanel h2{font-size:30px;color:#0b3a63;margin-bottom:8px}
 .npanel .nx{position:absolute;top:14px;left:18px;font:700 17px "Segoe UI";border:none;background:#e2e8f0;border-radius:18px;padding:7px 16px;cursor:pointer}
@@ -156,7 +156,7 @@ i.t{display:none}
 #dic .d.here{background:#fef9c3;border-color:#eab308}
 #dic input{font-size:18px;padding:5px 12px;border-radius:10px;border:2px solid #94a3b8;width:320px;margin-bottom:10px}
 #toc .st{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:20px}#toc button.s{border:none;border-radius:16px;padding:24px 14px;font:700 24px "Segoe UI";color:#fff;cursor:pointer}
-#trn{position:absolute;top:70px;right:20px;width:430px;max-height:570px;overflow:auto;background:#fff;border:3px solid #5b21b6;border-radius:16px;z-index:28;display:none;padding:8px 12px;direction:rtl;font-family:"Segoe UI",Arial}
+#trn{position:absolute;top:70px;right:20px;width:430px;max-height:570px;overflow:auto;background:#fff;border:3px solid #5b21b6;border-radius:16px;z-index:28;display:none;padding:8px 12px;direction:rtl;font-family:"Segoe UI",Calibri,Arial}
 #trn.show{display:block}#trn .hd{cursor:move;font-weight:800;color:#5b21b6;font-size:18px;margin-bottom:6px;display:flex;gap:6px;align-items:center}
 #trn .hd button{font:700 14px "Segoe UI";border:none;border-radius:12px;padding:4px 10px;background:#ede9fe;cursor:pointer}
 #trn .rw{display:grid;grid-template-columns:1fr 1fr;gap:6px;font-size:17px;margin:3px 0}#trn .rw span{background:#f1f5f9;border-radius:8px;padding:3px 8px;cursor:pointer}#trn .rw .en{direction:ltr;text-align:left}
@@ -168,18 +168,18 @@ i.t{display:none}
 #lab .side{flex:0 0 400px;font-size:19px;line-height:1.4;overflow:auto}#lab .main{flex:1;min-width:0;min-height:0;position:relative;overflow:hidden}
 #lab .main>svg{width:100%;height:100%}
 #lab iframe{width:100%;height:100%;border:1px solid #cbd5e1;border-radius:10px}
-#lab .b{font:700 18px "Segoe UI",Arial;border:2px solid #0b4a7a;background:#fff;color:#0b4a7a;border-radius:14px;padding:7px 14px;cursor:pointer;margin:3px}
+#lab .b{font:700 18px "Segoe UI",Calibri,Arial;border:2px solid #0b4a7a;background:#fff;color:#0b4a7a;border-radius:14px;padding:7px 14px;cursor:pointer;margin:3px}
 #lab .b.on{background:#0b4a7a;color:#fff}#lab .b.ok{background:#16a34a;border-color:#16a34a;color:#fff}#lab .b.no{background:#fee2e2;border-color:#dc2626;color:#991b1b}
 #lab .box{background:#f1f5f9;border-radius:14px;padding:10px 14px;margin:8px 0}#lab .box.y{background:#fef9c3}#lab .box.g{background:#dcfce7}#lab .box.r{background:#fee2e2}#lab .box.v{background:#f3e8ff}
 #lab label.sl{display:block;margin:8px 0}#lab label.sl input{width:100%;accent-color:#0b4a7a;height:26px;direction:ltr}#lab label.sl b{direction:ltr;unicode-bidi:isolate}
 #lab .big{font-size:34px;font-weight:800;color:#0b4a7a;direction:ltr;unicode-bidi:isolate}
 #lab table{border-collapse:collapse;width:100%;font-size:18px}#lab td,#lab th{border:1px solid #cbd5e1;padding:5px 8px;text-align:center}#lab th{background:#e0f2fe}
-#lab text{font-family:"Segoe UI",Arial}
+#lab text{font-family:"Segoe UI",Calibri,Arial}
 /* station slides */
-.stn{position:absolute;inset:0;padding:34px 70px;direction:rtl;font-family:"Segoe UI",Arial,sans-serif;background:linear-gradient(#fff,#eef6ff)}
+.stn{position:absolute;inset:0;padding:34px 70px;direction:rtl;font-family:"Segoe UI",Calibri,Arial,sans-serif;background:linear-gradient(#fff,#eef6ff)}
 .stn h1{font-size:40px;margin-bottom:4px}.stn .pl{font-size:20px;color:#475569;margin-bottom:18px}
 .stn li{font-size:27px;line-height:1.35;margin:11px 0;list-style:none;padding:8px 18px;background:#fff;border-radius:14px;border-right:10px solid var(--c)}
-.nq{font-family:"Segoe UI",Arial,sans-serif}
+.nq{font-family:"Segoe UI",Calibri,Arial,sans-serif}
 .nq .qh{font-size:22px;font-weight:700;color:#0b4a7a}
 .nq .qt{font-size:30px;font-weight:700;line-height:1.35;margin:6px 0 16px}
 .nq .qbox{font-size:27px;line-height:1.3}.nq .qbox .opt{padding:9px 16px;margin:8px 0;background:#f1f5f9;border-radius:12px}
@@ -192,20 +192,20 @@ i.t{display:none}
 
 /* ===== version 2 design system ===== */
 :root{--ink:#0b2540;--ink2:#47607a;--navy:#06142d;--accent:#0b6bcb;--card:#fff;--line:#d9e4f0}
-.v2{font-family:"Segoe UI",Rubik,Arial,sans-serif;direction:rtl}
-.cta{font:800 24px "Segoe UI",Arial;border:none;border-radius:40px;padding:14px 34px;cursor:pointer;color:#fff;background:linear-gradient(135deg,#1f8fff,#0b4a9e);box-shadow:0 8px 22px rgba(11,74,158,.38);transition:transform .15s}
+.v2{font-family:"Segoe UI",Calibri,Rubik,Arial,sans-serif;direction:rtl}
+.cta{font:800 24px "Segoe UI",Calibri,Arial;border:none;border-radius:40px;padding:14px 34px;cursor:pointer;color:#fff;background:linear-gradient(135deg,#1f8fff,#0b4a9e);box-shadow:0 8px 22px rgba(11,74,158,.38);transition:transform .15s}
 .cta:hover{transform:translateY(-2px)}
 /* slide buttons */
 .labbar{bottom:14px;gap:10px;direction:rtl}
-.labbar button,.labbar a{padding:9px 18px;font:700 17px "Segoe UI",Arial;background:linear-gradient(135deg,#1272c8,#0b3f73);box-shadow:0 4px 12px rgba(6,20,45,.32);border:2px solid #fff;transition:transform .15s}
+.labbar button,.labbar a{padding:9px 18px;font:700 17px "Segoe UI",Calibri,Arial;background:linear-gradient(135deg,#1272c8,#0b3f73);box-shadow:0 4px 12px rgba(6,20,45,.32);border:2px solid #fff;transition:transform .15s}
 .labbar button:hover,.labbar a:hover{transform:translateY(-2px)}
 .labbar button.en{background:linear-gradient(135deg,#0f8a7e,#0b4f56)}
 .labbar .tr{background:linear-gradient(135deg,#7c3aed,#4c1d95)}
 .labbar a{background:linear-gradient(135deg,#d97706,#92400e)}
 .rico{display:inline-block;font-size:.95em!important;margin-left:.3em;filter:drop-shadow(0 2px 2px rgba(0,0,0,.22))}
-.xcard{background:#f0f7ff;border:2px solid #bcd8f5;border-radius:14px;padding:9px 16px;font:400 18px/1.45 "Segoe UI",Arial;color:var(--ink);direction:rtl;z-index:4;box-sizing:border-box}
+.xcard{background:#f0f7ff;border:2px solid #bcd8f5;border-radius:14px;padding:9px 16px;font:400 18px/1.45 "Segoe UI",Calibri,Arial;color:var(--ink);direction:rtl;z-index:4;box-sizing:border-box}
 /* guess-first cover on the source table */
-.cover{z-index:9;background:linear-gradient(150deg,#f4f9ff,#dcebfb);border:3px solid #9cc3ee;border-radius:22px;display:flex;align-items:center;justify-content:center;direction:rtl;font-family:"Segoe UI",Arial;box-shadow:0 10px 34px rgba(11,45,80,.2);transition:opacity .5s,transform .5s}
+.cover{z-index:9;background:linear-gradient(150deg,#f4f9ff,#dcebfb);border:3px solid #9cc3ee;border-radius:22px;display:flex;align-items:center;justify-content:center;direction:rtl;font-family:"Segoe UI",Calibri,Arial;box-shadow:0 10px 34px rgba(11,45,80,.2);transition:opacity .5s,transform .5s}
 .cover.gone{opacity:0;transform:scale(1.04);pointer-events:none}
 .cover .cv{text-align:center;color:var(--ink)}.cover .big{font-size:74px}.cover h3{font-size:36px;margin:6px 0}.cover p{font-size:23px;line-height:1.5;margin:0 0 20px}
 .cover button:not(.cta){display:block;margin:18px auto 0;font:700 17px "Segoe UI";background:none;border:2px solid #6b93bd;color:#234e7a;border-radius:24px;padding:7px 18px;cursor:pointer}
@@ -218,7 +218,7 @@ i.t{display:none}
 #mini.big{width:640px;height:520px;left:20px;bottom:20px}#mini.big svg{height:440px!important}#mini.big .here{font-size:22px;height:46px}#mini .cap{display:none}#mini.big .cap{display:block;font-size:15px;color:#64748b;text-align:center}
 @keyframes miniin{from{transform:scale(.6);opacity:0}to{transform:none;opacity:1}}
 /* floating "term 2 of 7" chip */
-#jump{position:absolute;top:10px;left:50%;transform:translateX(-50%);z-index:27;display:none;direction:rtl;gap:8px;align-items:center;background:var(--navy);color:#fff;border-radius:40px;padding:7px 14px;font:600 17px "Segoe UI",Arial;box-shadow:0 8px 24px rgba(0,0,0,.35);white-space:nowrap}
+#jump{position:absolute;top:10px;left:50%;transform:translateX(-50%);z-index:27;display:none;direction:rtl;gap:8px;align-items:center;background:var(--navy);color:#fff;border-radius:40px;padding:7px 14px;font:600 17px "Segoe UI",Calibri,Arial;box-shadow:0 8px 24px rgba(0,0,0,.35);white-space:nowrap}
 #jump.show{display:flex}#jump button{font:700 16px "Segoe UI";border:none;border-radius:18px;padding:5px 13px;cursor:pointer;background:#fff;color:var(--navy)}
 /* ===== lab shell ===== */
 #lab{inset:0;border-radius:0;padding:0;background:linear-gradient(180deg,#f7fbff,#eef4fb);overflow:hidden;box-shadow:none}
@@ -239,7 +239,7 @@ i.t{display:none}
 #lab .main{background:#fff;border:1px solid var(--line);border-radius:20px;box-shadow:0 6px 22px rgba(11,45,80,.09);padding:6px;overflow:hidden}
 #lab .main>svg{width:100%;height:100%;display:block}#lab .main>div>svg{max-height:100%}
 #lab canvas.fit{width:100%;height:100%;object-fit:contain;display:block}
-#lab .b{font:700 17px "Segoe UI",Arial;border:2px solid #c4d7ec;background:#fff;color:#0b3f73;border-radius:13px;padding:7px 13px;box-shadow:0 2px 5px rgba(11,45,80,.08);transition:transform .12s,border-color .12s}
+#lab .b{font:700 17px "Segoe UI",Calibri,Arial;border:2px solid #c4d7ec;background:#fff;color:#0b3f73;border-radius:13px;padding:7px 13px;box-shadow:0 2px 5px rgba(11,45,80,.08);transition:transform .12s,border-color .12s}
 #lab .b:hover:not(:disabled){transform:translateY(-1px);border-color:var(--accent)}
 #lab .b.on{background:linear-gradient(135deg,#1272c8,#0b3f73);color:#fff;border-color:transparent}
 #lab .b.ok{background:#16a34a;border-color:#16a34a;color:#fff}#lab .b.no{background:#fee2e2;border-color:#dc2626;color:#991b1b}
@@ -275,7 +275,7 @@ i.t{display:none}
 /* ===== dictionary and station menu ===== */
 .npanel h2{color:var(--ink)}
 #dic .g{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
-#dic .d{text-align:right;font:400 15px/1.35 "Segoe UI",Arial;color:#111;background:#fff;border:1px solid var(--line);border-radius:12px;padding:7px 11px;cursor:pointer;box-shadow:0 2px 6px rgba(11,45,80,.07)}
+#dic .d{text-align:right;font:400 15px/1.35 "Segoe UI",Calibri,Arial;color:#111;background:#fff;border:1px solid var(--line);border-radius:12px;padding:7px 11px;cursor:pointer;box-shadow:0 2px 6px rgba(11,45,80,.07)}
 #dic .d:hover:not(:disabled){border-color:var(--accent);transform:translateY(-1px)}#dic .d:disabled{cursor:default}
 #dic .d span{display:block}#dic .d em{display:block;font-style:normal;font-size:13px;color:var(--accent);font-weight:700}#dic .d.here{background:#fef9c3;border-color:#eab308}
 #dic .dnote{color:#64748b;font-size:15px}
@@ -288,7 +288,7 @@ i.t{display:none}
 .hero .knum{display:inline-block;font:700 18px "Segoe UI";background:var(--c);border-radius:20px;padding:4px 16px}
 .hero h1{font-size:52px;line-height:1.12;margin:14px 0 6px;color:#fff}.hero .hline{font-size:24px;color:#bfe0ff;margin:0 0 30px}
 .hero .rt{font-size:21px;font-weight:700;color:#fde68a;margin-bottom:10px}
-.flip{display:block;width:100%;text-align:right;direction:rtl;font-family:"Segoe UI",Arial;color:#fff;background:rgba(255,255,255,.10);border:1.5px solid rgba(255,255,255,.35);border-radius:18px;padding:13px 20px;margin-bottom:13px;cursor:pointer;min-height:96px;transition:background .25s}
+.flip{display:block;width:100%;text-align:right;direction:rtl;font-family:"Segoe UI",Calibri,Arial;color:#fff;background:rgba(255,255,255,.10);border:1.5px solid rgba(255,255,255,.35);border-radius:18px;padding:13px 20px;margin-bottom:13px;cursor:pointer;min-height:96px;transition:background .25s}
 .flip:hover{background:rgba(255,255,255,.17)}.flip .q{font-size:23px;line-height:1.35}.flip .q b{display:block;font-size:14px;color:#93c5fd}.flip .a{display:none;font-size:21px;line-height:1.35;margin-top:8px;color:#bbf7d0;font-weight:700;animation:zin .35s}.flip small{display:block;font-size:13px;color:#9fb8d6;margin-top:4px}.flip.open .a{display:block}.flip.open small{display:none}
 .stn2{position:absolute;inset:0;display:flex;direction:rtl;background:linear-gradient(180deg,#fff,#eef5fd)}
 .stn2 .side{flex:0 0 330px;background-size:cover;background-position:18% center;position:relative;order:2}
@@ -313,11 +313,11 @@ i.t{display:none}
 .tool .em{font-size:74px;line-height:1}.tool h1{font-size:50px;line-height:1.15;margin:10px 0;color:#fff}.tool p{font-size:26px;line-height:1.45;color:#dbeafe}.tool ul{font-size:22px;line-height:1.8;padding-right:22px;color:#bfdbfe}.tool .cta{margin-top:14px}
 .clinic{position:absolute;inset:0;direction:rtl;text-align:center;background:linear-gradient(180deg,#eaf6ff,#fff 60%,#e8f7f1);color:var(--ink)}.clinic h1{font-size:44px;margin:34px 0 4px}.clinic p{font-size:23px;margin:0 0 24px;color:var(--ink2)}
 .pgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;padding:0 48px}
-.pcard{font-family:"Segoe UI",Arial;border:none;background:#fff;border-radius:24px;padding:0 0 16px;cursor:pointer;overflow:hidden;box-shadow:0 12px 30px rgba(11,45,80,.16);transition:transform .2s}.pcard:hover{transform:translateY(-8px)}.pcard img{width:100%;aspect-ratio:1;object-fit:cover;display:block}.pcard b{display:block;font-size:27px;margin:12px 0 4px;color:var(--ink)}.pcard span{display:block;font-size:19px;color:var(--ink2);padding:0 10px;min-height:52px}
+.pcard{font-family:"Segoe UI",Calibri,Arial;border:none;background:#fff;border-radius:24px;padding:0 0 16px;cursor:pointer;overflow:hidden;box-shadow:0 12px 30px rgba(11,45,80,.16);transition:transform .2s}.pcard:hover{transform:translateY(-8px)}.pcard img{width:100%;aspect-ratio:1;object-fit:cover;display:block}.pcard b{display:block;font-size:27px;margin:12px 0 4px;color:var(--ink)}.pcard span{display:block;font-size:19px;color:var(--ink2);padding:0 10px;min-height:52px}
 .clinic .fine{position:absolute;bottom:22px;left:0;right:0;font-size:14px;color:#64748b}
 .finale{position:absolute;inset:0;background-size:cover;background-color:#06142d;direction:rtl;color:#fff;text-align:center}.finale .veil{position:absolute;inset:0;background:rgba(4,12,30,.78);padding:34px 36px}.finale h1{font-size:46px;margin:0;color:#fff}.finale p{font-size:23px;color:#bfe0ff;margin:6px 0 24px}
 .fgrid{display:grid;grid-template-columns:repeat(5,1fr);gap:16px}
-.fcard{font-family:"Segoe UI",Arial;border:none;border-radius:20px;background:#fff;color:var(--ink);padding:10px 8px 12px;cursor:pointer;display:flex;flex-direction:column;align-items:center;min-height:380px;box-shadow:0 12px 28px rgba(0,0,0,.4)}.fcard img{width:100%;height:210px;object-fit:contain}.fcard b{font-size:23px;margin:8px 0 4px}.fcard span{font-size:17px;line-height:1.35;flex:1}.fcard em{font-style:normal;font-weight:800;color:#166534;border:3px double #16a34a;border-radius:10px;padding:2px 12px;transform:rotate(-5deg)}
+.fcard{font-family:"Segoe UI",Calibri,Arial;border:none;border-radius:20px;background:#fff;color:var(--ink);padding:10px 8px 12px;cursor:pointer;display:flex;flex-direction:column;align-items:center;min-height:380px;box-shadow:0 12px 28px rgba(0,0,0,.4)}.fcard img{width:100%;height:210px;object-fit:contain}.fcard b{font-size:23px;margin:8px 0 4px}.fcard span{font-size:17px;line-height:1.35;flex:1}.fcard em{font-style:normal;font-weight:800;color:#166534;border:3px double #16a34a;border-radius:10px;padding:2px 12px;transform:rotate(-5deg)}
 .fcard.f:not(.on){pointer-events:none}
 .finale .bye{font-size:28px;font-weight:700;margin-top:26px;color:#fde68a}
 /* quiz slides */
@@ -354,7 +354,7 @@ i.t{display:none}
 .nephsvg{pointer-events:none}.nephsvg line{stroke:#334155;stroke-width:1.5}.nephsvg circle{fill:#334155}
 .nephsvg .flowar{stroke:#111827;stroke-width:3.5;fill:none}
 .nlayer{position:absolute;inset:0;pointer-events:none}
-.nl{position:absolute;display:flex;align-items:center;justify-content:center;height:34px;direction:rtl;font:700 17.5px/1 "Segoe UI",Arial;color:#0f172a;background:#fff;border:1.5px solid #94a3b8;border-radius:10px;white-space:nowrap}
+.nl{position:absolute;display:flex;align-items:center;justify-content:center;height:34px;direction:rtl;font:700 17.5px/1 "Segoe UI",Calibri,Arial;color:#0f172a;background:#fff;border:1.5px solid #94a3b8;border-radius:10px;white-space:nowrap}
 .ncard{background:#f1f6fd;border-right:7px solid #1d4ed8;border-radius:14px}
 .ncard .ln{line-height:1.3!important}
 
@@ -364,7 +364,7 @@ i.t{display:none}
 .ln.sub:before{content:"• ";color:#0070C0;font-size:27px}
 
 /* roles: slides 7 and 8 */
-.roles{position:absolute;inset:0;direction:rtl;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto 1fr auto;gap:12px 22px;padding:14px 30px 72px;box-sizing:border-box;font-family:"Segoe UI",Arial}
+.roles{position:absolute;inset:0;direction:rtl;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto 1fr auto;gap:12px 22px;padding:14px 30px 72px;box-sizing:border-box;font-family:"Segoe UI",Calibri,Arial}
 .rhead{grid-column:1/3;margin:0;text-align:center;font-size:40px;text-decoration:underline;color:#111}
 .rcol{border-radius:22px;padding:14px 20px;box-shadow:0 8px 26px rgba(15,45,74,.10)}
 .rcol.home{background:linear-gradient(180deg,#eff6ff,#fff);border:2px solid #bfdbfe;color:#0b4f8a}
@@ -392,14 +392,14 @@ i.t{display:none}
 .stn2.s3 li.f:not(.on):after{content:"🔍 השוו: מה כתבתם?"}
 
 /* clearance definition */
-.cleardef{direction:rtl;font-family:"Segoe UI",Arial;background:linear-gradient(180deg,#eff6ff,#fff);border:2.5px solid #93c5fd;border-radius:24px;padding:20px 28px;box-sizing:border-box;box-shadow:0 12px 34px rgba(15,45,74,.14)}
+.cleardef{direction:rtl;font-family:"Segoe UI",Calibri,Arial;background:linear-gradient(180deg,#eff6ff,#fff);border:2.5px solid #93c5fd;border-radius:24px;padding:20px 28px;box-sizing:border-box;box-shadow:0 12px 34px rgba(15,45,74,.14)}
 .cleardef h2{margin:0 0 8px;font-size:38px;color:#002060;text-align:center}.cleardef p{font-size:22px;line-height:1.45;margin:10px 0;color:#1f2937}
 .cleardef .def{font-size:27px}.cleardef .frm{display:flex;align-items:center;justify-content:center;gap:14px;font-size:24px;font-weight:800;background:#fff;border:2px dashed #60a5fa;border-radius:16px;padding:12px;margin:14px 0}
 .cleardef .frm>div{display:flex;flex-direction:column;text-align:center}.cleardef .frm>div b:first-child{border-bottom:3px solid #111;padding:0 8px 4px}.cleardef .frm>div b:last-child{padding-top:4px}
 .cleardef .q{color:#1d4ed8;font-weight:700}
 
 /* five cases, one system */
-.casemap{position:absolute;inset:0;direction:rtl;font-family:"Segoe UI",Arial;background:linear-gradient(180deg,#f8fbff,#e8f1fc);text-align:center;padding:12px 22px;box-sizing:border-box}
+.casemap{position:absolute;inset:0;direction:rtl;font-family:"Segoe UI",Calibri,Arial;background:linear-gradient(180deg,#f8fbff,#e8f1fc);text-align:center;padding:12px 22px;box-sizing:border-box}
 .casemap h1{margin:0;font-size:38px;color:#002060}.casemap>p{margin:2px 0 8px;font-size:19px;color:#475569}
 .cmgrid{display:flex;gap:14px;align-items:center;height:526px}
 .cmgrid .side{flex:0 0 380px;display:flex;flex-direction:column;gap:12px;justify-content:center}
@@ -474,18 +474,117 @@ section[data-src="24"] .labbar{right:20px;bottom:64px}
 #tbx .col h3{margin:0;padding:7px 8px;color:#fff;background:var(--c);font-size:15px;line-height:1.25;text-align:center;min-height:54px;display:flex;flex-direction:column;justify-content:center}
 #tbx .col h3 small{font-size:12px;font-weight:600;opacity:.9}
 #tbx .list{flex:1;overflow:auto;padding:5px;display:flex;flex-direction:column;gap:4px}
-#tbx .t{display:flex;gap:6px;align-items:center;text-align:right;direction:rtl;font:600 13.5px/1.2 "Segoe UI",Arial;color:#0f172a;background:#f8fafc;border:1px solid #dbe3ee;border-radius:10px;padding:4px 6px;cursor:pointer;flex:0 0 auto}
+#tbx .t{display:flex;gap:6px;align-items:center;text-align:right;direction:rtl;font:600 13.5px/1.2 "Segoe UI",Calibri,Arial;color:#0f172a;background:#f8fafc;border:1px solid #dbe3ee;border-radius:10px;padding:4px 6px;cursor:pointer;flex:0 0 auto}
 #tbx .t:hover{background:#e0f2fe;border-color:#38bdf8}
 #tbx .t i{font-style:normal;font-size:18px;flex:0 0 22px;text-align:center}
 #tbx .t small{display:block;font-weight:500;font-size:12px;color:#64748b}
 #tbx .t .st{color:#b45309}
 
+/* QR overlay and the clicker hint inside a lab (labqr.js) */
+#lqr{position:absolute;inset:0;z-index:60;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;cursor:pointer;text-align:center;color:#111}
+#lqr h3{margin:0;font-size:34px;color:#0b3a63}#lqr svg{width:430px;height:430px}#lqr bdi{direction:ltr;font-size:22px}#lqr p{margin:0;font-size:24px}
+#ltoast{position:absolute;bottom:14px;left:50%;transform:translateX(-50%);z-index:61;background:#0b3a63;color:#fff;font-size:24px;border-radius:20px;padding:8px 20px;white-space:nowrap}
+
 /* version 5, 4.12.2026: alignment to the cross-deck rules */
 #lab .takeb,#lab .take{display:none!important}          /* rule 27 */
 .labbar button{font-size:20px!important}
-#lqr{position:absolute;inset:0;z-index:60;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;cursor:pointer;text-align:center}
-#lqr h3{margin:0;font-size:34px;color:#0b3a63}#lqr svg{width:430px;height:430px}#lqr bdi{direction:ltr;font-size:22px}#lqr p{margin:0;font-size:24px}
-#ltoast{position:absolute;bottom:14px;left:50%;transform:translateX(-50%);z-index:61;background:#0b3a63;color:#fff;font-size:24px;border-radius:20px;padding:8px 20px}
+
+/* version 6, 5.12.2026: nothing students read below 24px (rules 19-20), quiz layout, transparent bubbles (rule 48) */
+/* questions: before the reveal 34 / 31; after it the question may shrink to make room for the explanation under it */
+#stage section[data-kind=quiz] .nq{top:66px!important;left:60px!important;width:1160px!important}
+#stage .nq .qh{font-size:24px}
+#stage .nq .qt{font-size:36px;margin:8px 0 18px}
+#stage .nq .qbox{font-size:32px}
+#stage section.revealed[data-kind=quiz] .nq{top:8px!important;left:150px!important;width:1070px!important}
+#stage section.revealed .nq .qh{display:none}
+#stage section.revealed .nq .qt{font-size:28px;margin:4px 0 8px;line-height:1.25}
+#stage section.revealed .nq .qbox{font-size:26px;line-height:1.2}
+#stage section.revealed .nq .qbox .opt{padding-top:3px!important;padding-bottom:3px!important;margin-top:5px!important;margin-bottom:0!important}
+#stage section[data-kind=quiz] .xp{top:292px;bottom:auto;left:90px;right:90px;width:auto;max-height:340px;padding:8px 18px}
+#stage section[data-kind=quiz] .xp.min{left:auto;width:230px}
+#stage section[data-kind=quiz] .xp .xt{font-size:24px;line-height:1.28}
+#stage section[data-kind=quiz] .xp .lb{font-size:26px}
+#stage section[data-kind=quiz] .xp .why{font-size:24px;margin-top:2px;line-height:1.25}
+#stage section[data-kind=quiz] .xp .why .wn{font-size:22px;width:30px;height:30px;line-height:30px}
+/* station summaries and openers */
+#stage .stn2 .task{font-size:24px;margin-bottom:10px}
+#stage .stn2.s3 li{font-size:28px;min-height:76px;margin:8px 0;line-height:1.25;padding:5px 18px}
+#stage .stn2.s3 li.f:not(.on):after{font-size:24px}
+#stage .stn2 .side small{font-size:24px}
+#stage .stn2.s3 .write p{font-size:26px}
+#stage .stn2.s3 .write small{font-size:24px}
+#stage .hero .hin{padding-top:30px}
+#stage .hero .knum{font-size:24px}
+#stage .hero .hline{font-size:28px;margin-bottom:18px}
+#stage .hero .rt{font-size:26px}
+#stage .flip .q{font-size:28px}
+#stage .flip .q b{font-size:24px}
+#stage .flip .a{font-size:26px}
+#stage .flip small{font-size:24px}
+#stage .tool ul{font-size:26px}
+/* five cases, one system */
+#stage .casemap>p{font-size:24px}
+#stage .cmgrid .side{flex:0 0 438px;width:438px}
+#stage .cmc{padding:7px 10px}
+#stage .cmc img{width:78px;height:100px}
+#stage .cmc .q{font-size:24px;line-height:1.22}
+#stage .cmc .q b{font-size:26px}
+#stage .cmc.open{min-height:0;column-gap:10px;row-gap:2px}
+#stage .cmc.open img{width:44px;height:48px}
+#stage .cmc.open .q{font-size:0}
+#stage .cmc.open .q b{font-size:26px}
+#stage .cmc.open .a b{font-size:24px}
+#stage .cmc.open .a em{font-size:24px;line-height:1.2}
+#stage .cmfoot .cta{font-size:24px}
+#stage .cmlink{font-size:24px;line-height:1.25;max-width:900px}
+/* closing a case */
+#stage .casep .stamp{font-size:24px}
+#stage .casep .work{top:96px;left:30px;width:766px}
+#stage .casep .photo{right:30px;width:430px;top:100px}
+#stage .casep .photo img{width:430px;height:420px}
+#stage .casep .photo p{font-size:24px;line-height:1.35;margin-top:8px}
+#stage .casep .ask{font-size:25px;line-height:1.35;padding:8px 16px}
+#stage .casep .cta{position:absolute;left:0;top:-76px;left:190px;font-size:24px;margin:0;padding:8px 20px;white-space:nowrap}
+#stage .casep .dx{margin:9px 0 0;padding:2px 20px}
+#stage .casep .ask+.cta+.dx{margin-top:10px}
+#stage .casep h2{font-size:30px;margin:7px 0}
+#stage .casep ol{font-size:25px;line-height:1.35;margin:8px 0}
+#stage .casep .tk{font-size:25px;line-height:1.3;margin-top:9px;padding:9px 18px}
+/* clinic */
+#stage .clinic p{font-size:26px}
+#stage .pcard span{font-size:24px;line-height:1.25;min-height:62px}
+#stage .clinic .fine{font-size:18px}
+/* the two role columns (slides 7-8) */
+#stage .roles{grid-template-columns:1.34fr 1fr;gap:6px 18px;padding-left:18px;padding-right:18px;padding-top:8px}
+#stage .rcol{padding:8px 16px}
+#stage .rcol h2{font-size:28px}
+#stage .rcol li{font-size:28px;line-height:1.24;padding:6px 0}
+#stage .rcol .ic{flex-basis:40px;height:40px}
+#stage .rcol small{font-size:25px;line-height:1.2;margin-top:2px}
+#stage .roles.two .horm li{font-size:30px;padding:22px 0;line-height:1.32}
+#stage .roles.sum .horm li{font-size:28px;padding:18px 0}
+/* cross-section explanation, clearance definition, nephron labels, term table */
+#stage .xcard{font-size:24px;line-height:1.3;padding:7px 14px}
+#stage .cleardef p{font-size:24px;line-height:1.35;margin:7px 0}
+#stage .cleardef .def{font-size:28px}
+#stage .nl{font-size:24px;line-height:1.1;text-align:center}
+#stage .nl.two{height:62px}
+#stage table.terms{table-layout:fixed;direction:ltr}
+#stage table.terms td{font-size:24px;line-height:1.12;padding:2px 8px;height:40px}
+#stage table.terms td *{font-size:24px!important;line-height:1.12}
+#stage table.terms .ln{margin:0!important}
+#stage .fbl{box-sizing:border-box;background:#fff;border:3px solid #0b3f86;border-radius:14px;padding:5px 2px;text-align:center;font:800 26px/1.15 "Segoe UI",Calibri,Arial;color:#0b3f86;direction:rtl;z-index:3}
+#stage .tight .el.tb .ln{line-height:1.2}
+/* rule 48: speech bubbles let the picture show through */
+#stage .bub svg.bs rect,#stage .bub svg.bs polygon,#stage .bub svg.bs path,#stage .bub svg.bs ellipse{fill-opacity:.72}
+#stage .bub svg.bs line{stroke-opacity:.72}
+
+/* casemap: the reveal button stays above the toolbox icon */
+#stage .cmgrid{height:478px}
+#stage .cmgrid svg{max-height:478px}
+
+/* the close button of the explanation stays clear of the first line */
+#stage section[data-kind=quiz] .xp:not(.min){padding-left:58px}
 </style></head><body>
 <div id="viewport"><div id="stage" data-speed="1" data-ratio="169" data-api="">
 <section class="slide" data-src="phone" data-st="1"></section>
@@ -3378,7 +3477,7 @@ LABS.bladder=LAB('מעבדת השלפוחית','ממלאים, בוחרים מה 
      (prost?`<path d="M338 ${bot+26} C338 ${bot-2} 392 ${bot-6} 398 ${bot+24} C402 ${bot+54} 340 ${bot+60} 338 ${bot+26}Z M482 ${bot+26} C482 ${bot-2} 428 ${bot-6} 422 ${bot+24} C418 ${bot+54} 480 ${bot+60} 482 ${bot+26}Z" fill="#a78bfa" stroke="#6d28d9" stroke-width="3"/>`+NL.lbl(580,bot+34,'ערמונית לוחצת',18,'#6d28d9'):'')+
      (stone?'<path d="M592 186 l14 -6 l12 9 l-3 15 l-16 5 l-10 -11z" fill="#78716c" stroke="#292524" stroke-width="3"/>'+NL.lbl(700,200,'אבן',19):'')+(ref?NL.lbl(520,150,'⬆ ריפלוקס',22,'#dc2626')+NL.flow(`M${410+R*.5} ${cy-ry*.3} C560 215 624 205 638 125`,'#eab308',5,2,7):'')+
      (flowing&&!ext&&v>=0?NL.flow(`M410 ${bot} L410 596`,'#eab308',7,1.1,6):'')+
-     `<rect x="${ext?374:350}" y="546" width="26" height="22" rx="9" fill="${ext?'#dc2626':'#4ade80'}"/><rect x="${ext?420:444}" y="546" width="26" height="22" rx="9" fill="${ext?'#dc2626':'#4ade80'}"/>`+NL.lbl(594,562,ext?'סוגר חיצוני מכווץ':'סוגר חיצוני רפוי',18,ext?'#b91c1c':'#15803d')+NL.lbl(236,bot+16,'סוגר פנימי (לא רצוני)',17)+NL.lbl(410,cy+6,v+' מ"ל',26)+NL.lbl(410,34,'שופכנים',17)+NL.lbl(232,cy-ry-6,'שלפוחית',17));
+     `<rect x="${ext?374:350}" y="546" width="26" height="22" rx="9" fill="${ext?'#dc2626':'#4ade80'}"/><rect x="${ext?420:444}" y="546" width="26" height="22" rx="9" fill="${ext?'#dc2626':'#4ade80'}"/>`+NL.lbl(594,562,ext?'סוגר חיצוני מכווץ':'סוגר חיצוני רפוי',18,ext?'#b91c1c':'#15803d')+NL.lbl(214,bot+16,'סוגר פנימי (לא רצוני)',17)+NL.lbl(410,cy+6,v+' מ"ל',26)+NL.lbl(410,34,'שופכנים',17)+NL.lbl(410,cy-ry-17,'שלפוחית',17));
     f.innerHTML=msg||(stone?'האבן חוסמת: השופכן והכליה שמעליה מתרחבים, והלחץ בהם עולה.':ref?'המסתם שנוצר מהכניסה האלכסונית של השופכן לא נסגר, ושתן חוזר כלפי הכליות.':v<150?'קפלי הרירית נפתחים והשריר נמתח, ולכן הלחץ נשאר נמוך.':v<300?'אין עדיין דחף ברור.':v<450?'כ-300 מ"ל: מופיע דחף ראשוני.':'דחף חזק. הסוגר הרצוני מחזיק.');};d();});
 
 /* ---------- ultrasound: simulated sector image that responds to the volume ---------- */
@@ -3611,7 +3710,7 @@ LABS.uvj=LAB('כניסת השופכן: למה השתן לא חוזר?','ממלא
   const lab=NL.el('label','uvlab');s.appendChild(lab);const rng=NL.el('input');rng.type='range';rng.min=20;rng.max=500;rng.value=v;rng.oninput=()=>{v=+rng.value;back=0;draw();};const rl=NL.el('div');lab.appendChild(rl);lab.appendChild(rng);
   NL.btn(s,'↩️ שתן מנסה לחזור אל הכליה',()=>{back=performance.now();draw();});
   const f=NL.box(s,'y');NL.box(s,'v','<b>שימו לב:</b> זהו שסתום בלי "דלת": אותו לחץ שדוחף את השתן אחורה הוא גם הלחץ שמוחץ את המעבר.');
-  m.innerHTML='<svg class="uvsvg" viewBox="0 0 860 600" font-family="Segoe UI,Arial"></svg>';const svg=m.querySelector('svg');
+  m.innerHTML='<svg class="uvsvg" viewBox="0 0 860 600" font-family="Segoe UI,Calibri,Arial"></svg>';const svg=m.querySelector('svg');
   const lerp=(a,b,t)=>a+(b-a)*t,pt=(P,u)=>{const n=P.length-1,i=Math.min(n-1,Math.floor(u*n)),k=u*n-i;return [lerp(P[i][0],P[i+1][0],k),lerp(P[i][1],P[i+1][1],k)];};
   let parts;
   const draw=()=>{
@@ -3683,7 +3782,7 @@ LABS.mict=LAB('משוב חיובי בהתרוקנות השלפוחית','כל ס
       +`<rect x="300" y="296" width="200" height="20" rx="10" fill="#e2e8f0"/><rect x="300" y="296" width="${k<0?0:200*gain}" height="20" rx="10" fill="#dc2626"/>`
       +`<text x="400" y="348" text-anchor="middle" font-size="19" font-weight="800" fill="#92400e" direction="rtl">בשלפוחית: ${vol} מ"ל</text><rect x="300" y="360" width="200" height="20" rx="10" fill="#e2e8f0"/><rect x="300" y="360" width="${200*vol/420}" height="20" rx="10" fill="#f59e0b"/>`
       +`<text x="400" y="578" text-anchor="middle" font-size="20" font-weight="800" direction="rtl" fill="${mode==='go'?'#15803d':'#b91c1c'}">🧠 בקרה רצונית על הסוגר החיצוני: ${mode==='go'?'פתוח':'סגור'}</text>`;
-    m.innerHTML=`<svg viewBox="0 0 800 600" class="mictsvg" font-family="Segoe UI,Arial">${g}</svg>`;
+    m.innerHTML=`<svg viewBox="0 0 800 600" class="mictsvg" font-family="Segoe UI,Calibri,Arial">${g}</svg>`;
     f.className='box '+(vol<=0?'g':'y');
     f.innerHTML=msg||(vol<=0?'<b>השלפוחית התרוקנה.</b> אין מתיחה, הקולטנים שותקים, והלולאה נעצרת מעצמה.':k<0?'השלפוחית מלאה (כ-420 מ"ל). בחרו: מתאפקים, או מצב נוח להשתנה.':`<b>${N[k][1]}.</b> ${N[k][2]}.${loop?` זה כבר סבב ${loop+1}, והגל חזק יותר.`:''}`);};
   d();});
@@ -3836,7 +3935,7 @@ function openPresenter(){pw=window.open('','presenter','width=1400,height=860');
   pnRestore();pvKey='';
   pw.document.open();
   pw.document.write(`<!DOCTYPE html><html lang="he" dir="rtl"><head><meta charset="utf-8"><title>תצוגת מציג</title><style id="pst">
-  html,body{height:100%;overflow:hidden;background:#1f2937;color:#fff;font-family:Segoe UI,Arial,sans-serif;margin:0}
+  html,body{height:100%;overflow:hidden;background:#1f2937;color:#fff;font-family:Segoe UI,Calibri,Arial,sans-serif;margin:0}
   body{display:grid;grid-template-columns:var(--nw,30%) 10px minmax(0,1fr);grid-template-rows:auto 1fr auto auto;height:100vh}
   #hd{grid-column:1/4;display:flex;gap:18px;align-items:center;padding:8px 18px;background:#111827;font-size:19px}#hd .sp{flex:1}#clock{font-weight:900}
   #notes{padding:12px 16px;font-size:20px;line-height:1.5;white-space:pre-wrap;overflow:auto;background:#fff;color:#111;outline:none}
@@ -4169,7 +4268,7 @@ const SHEET=[
  ['סמנו באיור היכן פועל ADH והיכן פועל אלדוסטרון.','ציירו לולאת משוב שלילי של ADH בחמש חוליות לפחות.','רץ איבד מים ומלח. אילו שתי מערכות יפעלו, ומה תעשה כל אחת?'],
  ['סמנו באיור היכן מסונן קריאטינין והיכן מעט ממנו מופרש.','פינוי של חומר הוא 60 מ"ל לדקה, וה-GFR הוא 125. מה אפשר להסיק?','הסבירו מדוע חולה כליה עלול לסבול מאנמיה ומפגיעה בעצמות.']];
 function sheetsHTML(){const blank=NL.nephron([],false,[['G',92,90],['P',205,70],['D',270,250],['A',330,250],['T',405,70],['C',500,320]].map(([k,x,y],i)=>`<circle cx="${x}" cy="${y}" r="17" fill="#fff" stroke="#111" stroke-width="2.5"/>${NL.tx(x,y+7,i+1,19)}`).join(''));
-  return '<!DOCTYPE html><html lang="he" dir="rtl"><head><meta charset="utf-8"><title>נפרולוגיה: דפי תחנה</title><style>body{font-family:"Segoe UI",Arial,sans-serif;margin:0;color:#111}section{page-break-after:always;padding:14mm 16mm;box-sizing:border-box}h1{margin:0;font-size:22px;border-bottom:4px solid var(--c);padding-bottom:6px}.nm{font-size:14px;margin:10px 0}svg{width:100%;max-height:95mm}ol{font-size:16px;line-height:1.5;padding-right:20px}li{margin-bottom:6px}.ln{border-bottom:1px solid #999;height:9mm}.blanks{columns:2;font-size:15px;line-height:2.4}.bar{padding:10px 16mm;background:#eef2f7}@media print{.bar{display:none}}</style></head><body><div class="bar"><button onclick="print()">🖨️ הדפסה</button> דף אחד לכל תחנה.</div>'+NEPST.map((s,i)=>`<section style="--c:${s[1]}"><h1>תחנה ${i+1}: ${s[0]}</h1><div class="nm">שם: ______________ &nbsp; כיתה: ______ &nbsp; תאריך: ______</div>${blank}<div class="blanks">${[1,2,3,4,5,6].map(n=>n+'. ______________________').join('<br>')}</div><ol>${SHEET[i].map(q=>`<li>${q}<div class="ln"></div><div class="ln"></div></li>`).join('')}</ol></section>`).join('')+'</body></html>';}
+  return '<!DOCTYPE html><html lang="he" dir="rtl"><head><meta charset="utf-8"><title>נפרולוגיה: דפי תחנה</title><style>body{font-family:"Segoe UI",Calibri,Arial,sans-serif;margin:0;color:#111}section{page-break-after:always;padding:14mm 16mm;box-sizing:border-box}h1{margin:0;font-size:22px;border-bottom:4px solid var(--c);padding-bottom:6px}.nm{font-size:14px;margin:10px 0}svg{width:100%;max-height:95mm}ol{font-size:16px;line-height:1.5;padding-right:20px}li{margin-bottom:6px}.ln{border-bottom:1px solid #999;height:9mm}.blanks{columns:2;font-size:15px;line-height:2.4}.bar{padding:10px 16mm;background:#eef2f7}@media print{.bar{display:none}}</style></head><body><div class="bar"><button onclick="print()">🖨️ הדפסה</button> דף אחד לכל תחנה.</div>'+NEPST.map((s,i)=>`<section style="--c:${s[1]}"><h1>תחנה ${i+1}: ${s[0]}</h1><div class="nm">שם: ______________ &nbsp; כיתה: ______ &nbsp; תאריך: ______</div>${blank}<div class="blanks">${[1,2,3,4,5,6].map(n=>n+'. ______________________').join('<br>')}</div><ol>${SHEET[i].map(q=>`<li>${q}<div class="ln"></div><div class="ln"></div></li>`).join('')}</ol></section>`).join('')+'</body></html>';}
 function printPages(){const w=window.open('','_blank');if(!w){return;}w.document.write(sheetsHTML());w.document.close();}
 $('#bDic').onclick=e=>{e.stopPropagation();dic();};$('#bToc').onclick=e=>{e.stopPropagation();toc();};
 
@@ -4282,25 +4381,53 @@ window.__tbx={open,close,collect};
 })();
 </script>
 <script>window.LABQR={"url": "https://urony.github.io/labs-for-all-presentations/nephrology-anatomy", "live": "all", "keys": ["closing-s10", "closing-s11", "closing-s12", "closing-s13", "closing-s14", "patient-p0", "patient-p1", "patient-p2", "patient-p3", "suspect-s10", "suspect-s11", "suspect-s12", "suspect-s13", "suspect-s14"]};</script>
-<script>/* version 5: lab QR for phones (rules 39-40) and the clicker inside labs (rules 25, 32) */
-(function(){
-const stage=document.getElementById('stage'),lab=document.getElementById('lab'),D=window.__deck;
-const url=()=>{const L=window.LABQR||{};if(L.live!=='all'||!L.url)return '';const c=lab.dataset.c||'';return L.url+'/'+lab.dataset.k+(c&&(L.keys||[]).includes(lab.dataset.k+'-'+c)?'-'+c:'')+'.html';};
-const close=()=>{const o=document.getElementById('lqr');if(o)o.remove();return !!o;};
-function show(){const u=url();if(!u)return;const q=qrcode(0,'M');q.addData(u);q.make();const o=document.createElement('div');o.id='lqr';o.dataset.runtime='1';
-  o.innerHTML='<h3>📱 סרקו ופתחו את המעבדה בטלפון</h3>'+q.createSvgTag({cellSize:4,margin:8,scalable:true})+'<bdi>'+u+'</bdi><p>לחיצה בכל מקום, או הקליקר, סוגרים.</p>';
-  o.onclick=e=>{e.stopPropagation();o.remove();};lab.appendChild(o);}
-new MutationObserver(()=>{const bar=lab.querySelector('.lbtns');if(bar&&!bar.querySelector('.nqr')&&url()){const b=document.createElement('button');b.className='nqr nx nr';b.textContent='📱 QR';b.onclick=e=>{e.stopPropagation();b.blur();show();};bar.prepend(b);}}).observe(lab,{childList:true,subtree:true});
-let armed=0;
-/* next: press the lab's own "next" button; when there is none, a first press asks and a second one closes and moves on */
-window.labKey=function(e){if(!lab.classList.contains('show'))return false;const nx=['ArrowLeft','ArrowDown',' ','PageDown','Enter'].includes(e.key),pv=['ArrowRight','ArrowUp','PageUp','Backspace'].includes(e.key);
+<script>/* lab QR for phones (rules 39-40) and the clicker inside a lab (rules 25, 32), for a deck with its own lab shell
+   (decks on kit.js have this built in). Needs qrcode.js. Use:
+     window.labKey = labShell({lab, bar:'.lbtns', body:'.body', url:()=>'', close:()=>{}, next:()=>{}});
+   and let the deck's key handler call it first: if(window.labKey&&window.labKey(e))return; */
+window.labShell=function(o){
+const lab=o.lab;
+const close=()=>{const q=document.getElementById('lqr');if(q)q.remove();return !!q;};
+function show(){const u=o.url();if(!u)return;const q=qrcode(0,'M');q.addData(u);q.make();const d=document.createElement('div');d.id='lqr';d.dataset.runtime='1';
+  d.innerHTML='<h3>📱 סרקו ופתחו את המעבדה בטלפון</h3>'+q.createSvgTag({cellSize:4,margin:8,scalable:true})+'<bdi>'+u+'</bdi><p>לחיצה בכל מקום, או הקליקר, סוגרים.</p>';
+  d.onclick=e=>{e.stopPropagation();d.remove();};lab.appendChild(d);}
+function button(){const bar=lab.querySelector(o.bar);if(!bar)return;const b=bar.querySelector('.nqr'),u=o.url();
+  if(!u){if(b)b.remove();return;}if(b)return;const n=document.createElement('button');n.className='nqr nx nr';n.textContent='📱 QR';n.onclick=e=>{e.stopPropagation();n.blur();show();};
+  bar.insertBefore(n,o.before?bar.querySelector(o.before):bar.firstChild);}
+new MutationObserver(()=>{if(!lab.classList.contains('show')){seenFor=null;armed=0;}button();}).observe(lab,{childList:true,subtree:true,attributes:true,attributeFilter:['class','data-k','data-c']});
+let armed=0,seen=new Set(),seenFor=null;
+/* next: press the lab's own "next" button. When there is none, or it only returns to a screen already shown,
+   a first press asks and a second one closes the lab and moves on */
+return function(e){if(!lab.classList.contains('show'))return false;const nx=['ArrowLeft','ArrowDown',' ','PageDown','Enter'].includes(e.key),pv=['ArrowRight','ArrowUp','PageUp','Backspace'].includes(e.key);
   if(!nx&&!pv)return false;if(/INPUT|TEXTAREA/.test(e.target.tagName)&&!/^Page/.test(e.key))return false;if(/BUTTON/.test(e.target.tagName)&&(e.key===' '||e.key==='Enter'))return false;
   e.preventDefault();e.stopImmediatePropagation();if(close())return true;
-  if(pv){window.__nep.closeAll();return true;}
-  const b=[...lab.querySelectorAll('.body button')].find(x=>x.offsetParent&&!x.disabled&&!x.dataset.used&&/←|הבא|הצעד/.test(x.textContent));
-  if(b){b.dataset.used=1;b.click();return true;}
-  if(Date.now()-armed<6000){armed=0;window.__nep.closeAll();D.next();return true;}
+  if(pv){o.close();return true;}
+  const body=lab.querySelector(o.body),id=lab.dataset.k+'|'+(lab.dataset.c||'');if(seenFor!==id){seen=new Set();seenFor=id;}
+  const b=body&&[...body.querySelectorAll('button')].find(x=>x.offsetParent&&!x.disabled&&!x.dataset.end&&/←|הבא|הצעד/.test(x.textContent));
+  if(b){const was=body.innerText;seen.add(was);b.click();const now=body.innerText;if(now===was)b.dataset.end=1;else if(!seen.has(now))return true;}
+  if(Date.now()-armed<6000){armed=0;seen=new Set();o.close();o.next();return true;}
   armed=Date.now();const t=document.createElement('div');t.id='ltoast';t.textContent='לחיצה נוספת סוגרת את המעבדה וממשיכה.';lab.appendChild(t);setTimeout(()=>t.remove(),2500);return true;};
+};
+</script>
+<script>/* version 5: lab QR for phones and the clicker inside labs: the shared _tools/engine/labqr.js */
+(function(){
+const lab=document.getElementById('lab'),D=window.__deck;
+window.labKey=window.labShell({lab,bar:'.lbtns',body:'.body',
+  url:()=>{const L=window.LABQR||{};if(L.live!=='all'||!L.url)return '';const c=lab.dataset.c||'';return L.url+'/'+lab.dataset.k+(c&&(L.keys||[]).includes(lab.dataset.k+'-'+c)?'-'+c:'')+'.html';},
+  close:()=>window.__nep.closeAll(),next:()=>D.next()});
+})();
+</script>
+<script>/* version 6, 5.12.2026: mouse-only teaching. The on-screen arrows behave like the clicker while a lab or a panel is open,
+   and never move the slide behind it (same behaviour as ae4b06a in the shared engine, for this deck's own lab shell). */
+(function(){
+const $=id=>document.getElementById(id);
+window.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('#nextB,#prevB');if(!b)return;
+  const lab=$('lab'),other=['dic','toc','tbx'].some(id=>$(id).classList.contains('show'));
+  if(!lab.classList.contains('show')&&!other)return;
+  e.preventDefault();e.stopImmediatePropagation();b.blur();
+  if(lab.classList.contains('show')){window.labKey({key:b.id==='nextB'?'ArrowLeft':'ArrowRight',target:document.body,preventDefault(){},stopImmediatePropagation(){}});}
+  else{window.__nep.closeAll();window.__tbx.close();}
+},true);
 })();
 </script>
 <style>/* phone page made from a deck with its own lab shell (labphone.export_deck): only the open lab is shown */
