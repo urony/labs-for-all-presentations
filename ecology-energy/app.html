@@ -2,7 +2,7 @@
 <html lang="he" dir="rtl"><head><meta name="robots" content="noindex"><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>מעברי אנרגיה</title><style>:root{--blue:#0070C0;--navy:#002060;--purple:#7030A0;--red:#C00000;--green:#00A846;--hl:#FFF200}
 *{box-sizing:border-box;margin:0;padding:0}
-html,body{height:100%;background:#2b2b2b;overflow:hidden;font-family:Calibri,"Segoe UI",Arial,sans-serif;color:#111}
+html,body{height:100%;background:#2b2b2b;overflow:hidden;font-family:Calibri,"Segoe UI",Calibri,Arial,sans-serif;color:#111}
 #viewport{position:fixed;inset:0;display:flex;align-items:center;justify-content:center}
 #stage{flex:none;width:1280px;height:960px;position:relative;background:#F8CBAD;transform-origin:center center;overflow:hidden;box-shadow:0 10px 40px rgba(0,0,0,.4)}
 #stage.r169{height:720px}
@@ -27,7 +27,7 @@ html,body{height:100%;background:#2b2b2b;overflow:hidden;font-family:Calibri,"Se
 .slide.revealed .qbox .opt.no{opacity:.45}
 .srcTag{position:absolute;bottom:78px;left:22px;background:#fff;border:2px solid var(--navy);color:var(--navy);border-radius:20px;padding:4px 16px;font-size:20px;font-weight:700;opacity:0;transform:scale(.7);transition:.4s;z-index:8}
 .slide.revealed .srcTag{opacity:1;transform:none}
-.xp{position:absolute;left:24px;right:24px;bottom:76px;max-height:560px;overflow:auto;background:rgba(255,255,255,.97);border:3px solid var(--blue);border-radius:18px;padding:12px 18px;z-index:9;display:flex;gap:16px;align-items:flex-start;box-shadow:0 10px 30px rgba(0,0,0,.3);font-family:"Segoe UI",Arial,sans-serif}
+.xp{position:absolute;left:24px;right:24px;bottom:76px;max-height:560px;overflow:auto;background:rgba(255,255,255,.97);border:3px solid var(--blue);border-radius:18px;padding:12px 18px;z-index:9;display:flex;gap:16px;align-items:flex-start;box-shadow:0 10px 30px rgba(0,0,0,.3);font-family:"Segoe UI",Calibri,Arial,sans-serif}
 .xp .xt{flex:1;font-size:22px;line-height:1.45}
 .xp .xt b.lb{color:var(--blue)}
 .xp .why{margin-top:8px;font-size:18px;color:#333}
@@ -44,7 +44,7 @@ html,body{height:100%;background:#2b2b2b;overflow:hidden;font-family:Calibri,"Se
 .f.on{opacity:1;transform:none}
 i.t{display:none}
 /* control bar */
-#ctl{position:absolute;bottom:12px;left:50%;transform:translateX(-50%);display:flex;gap:8px;align-items:center;background:rgba(255,255,255,.93);border-radius:40px;padding:6px 12px;box-shadow:0 4px 14px rgba(0,0,0,.18);z-index:20;direction:rtl;font-family:"Segoe UI",Arial,sans-serif}
+#ctl{position:absolute;bottom:12px;left:50%;transform:translateX(-50%);display:flex;gap:8px;align-items:center;background:rgba(255,255,255,.93);border-radius:40px;padding:6px 12px;box-shadow:0 4px 14px rgba(0,0,0,.18);z-index:20;direction:rtl;font-family:"Segoe UI",Calibri,Arial,sans-serif}
 #ctl button{white-space:nowrap;border:none;border-radius:22px;padding:8px 16px;font-size:18px;font-weight:700;cursor:pointer;background:#e9edf3;color:var(--navy);font-family:inherit}
 #ctl button.main{background:var(--navy);color:#fff}
 #ctl.noquiz .qonly{display:none}
@@ -54,7 +54,7 @@ i.t{display:none}
 #count{position:absolute;bottom:18px;left:18px;font-size:15px;color:#7a5a45;z-index:19}
 #bar{position:absolute;bottom:0;right:0;height:6px;background:var(--navy);transition:width .4s;z-index:19}
 /* board */
-#board{position:absolute;inset:0;background:rgba(43,30,20,.93);z-index:30;display:none;padding:30px 50px;color:#fff;direction:rtl;font-family:"Segoe UI",Arial,sans-serif}
+#board{position:absolute;inset:0;background:rgba(43,30,20,.93);z-index:30;display:none;padding:30px 50px;color:#fff;direction:rtl;font-family:"Segoe UI",Calibri,Arial,sans-serif}
 #board.show{display:block}
 #board h2{font-size:36px;margin-bottom:6px}#board .sub{font-size:19px;color:#e8cbb5;margin-bottom:18px}
 #board .clues{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
@@ -64,7 +64,7 @@ i.t{display:none}
 #board .clue.locked{background:#6d5546;color:#cdb9aa;box-shadow:none}
 #board .close{position:absolute;top:20px;left:30px;font-size:22px;background:#fff;color:#222;border:none;border-radius:20px;padding:6px 16px;cursor:pointer}
 /* phone panel */
-#phone{position:absolute;inset:0;background:rgba(0,20,60,.94);z-index:32;display:none;color:#fff;direction:rtl;padding:24px 40px;font-family:"Segoe UI",Arial,sans-serif;overflow:auto}
+#phone{position:absolute;inset:0;background:rgba(0,20,60,.94);z-index:32;display:none;color:#fff;direction:rtl;padding:24px 40px;font-family:"Segoe UI",Calibri,Arial,sans-serif;overflow:auto}
 #phone.show{display:block}
 #phone h2{font-size:34px;margin-bottom:4px}#phone .sub{color:#bcd;font-size:18px;margin-bottom:14px}
 #phone .cols{display:flex;gap:30px}
@@ -81,18 +81,18 @@ i.t{display:none}
 #phone table{width:100%;border-collapse:collapse;margin-top:14px;font-size:19px;background:#fff;color:#111;border-radius:10px;overflow:hidden}
 #phone td,#phone th{padding:6px 10px;border-bottom:1px solid #ddd;text-align:right}
 #phone th{background:#e7eef8}
-#bigqr{position:absolute;inset:0;z-index:34;background:rgba(255,255,255,.97);display:none;flex-direction:column;align-items:center;justify-content:center;direction:rtl;font-family:"Segoe UI",Arial,sans-serif}
+#bigqr{position:absolute;inset:0;z-index:34;background:rgba(255,255,255,.97);display:none;flex-direction:column;align-items:center;justify-content:center;direction:rtl;font-family:"Segoe UI",Calibri,Arial,sans-serif}
 #bigqr.show{display:flex}
 #bigqr h2{font-size:44px;color:var(--navy);margin-bottom:16px}
 #bigqr canvas,#bigqr img{width:620px;height:620px;image-rendering:pixelated}
 #bigqr p{font-size:22px;color:#444;margin-top:12px}
-#dist{position:absolute;bottom:130px;left:22px;z-index:8;background:#fff;border-radius:14px;padding:8px 12px;box-shadow:0 3px 10px rgba(0,0,0,.2);display:none;font-family:"Segoe UI",Arial,sans-serif;direction:rtl}
+#dist{position:absolute;bottom:130px;left:22px;z-index:8;background:#fff;border-radius:14px;padding:8px 12px;box-shadow:0 3px 10px rgba(0,0,0,.2);display:none;font-family:"Segoe UI",Calibri,Arial,sans-serif;direction:rtl}
 #dist.show{display:block}
 #dist .row{display:flex;align-items:center;gap:6px;font-size:18px;margin:3px 0}
 #dist .row i{display:block;height:18px;background:var(--navy);border-radius:4px;min-width:2px}
 #dist .row.ok i{background:var(--green)}
 /* toast, timer */
-#toast{position:absolute;top:90px;left:50%;transform:translateX(-50%) translateY(-30px);background:#fff9e6;border:3px solid #c0392b;border-radius:14px;padding:10px 22px;font-size:22px;font-weight:700;z-index:40;opacity:0;transition:.4s;pointer-events:none;direction:rtl;font-family:"Segoe UI",Arial,sans-serif}
+#toast{position:absolute;top:90px;left:50%;transform:translateX(-50%) translateY(-30px);background:#fff9e6;border:3px solid #c0392b;border-radius:14px;padding:10px 22px;font-size:22px;font-weight:700;z-index:40;opacity:0;transition:.4s;pointer-events:none;direction:rtl;font-family:"Segoe UI",Calibri,Arial,sans-serif}
 #toast.show{opacity:1;transform:translateX(-50%)}
 #timer{position:absolute;bottom:80px;left:24px;width:150px;height:150px;z-index:35;display:none;cursor:pointer}
 #timer.show{display:block}#timer svg{width:150px;height:150px}
@@ -137,7 +137,7 @@ i.t{display:none}
 #ctl.open #bTools{background:#e9edf3}
 
 /* ---------- new slides ---------- */
-.nh{position:absolute;top:14px;left:0;right:0;text-align:center;font-family:Calibri,"Segoe UI",sans-serif}
+.nh{position:absolute;top:14px;left:0;right:0;text-align:center;font-family:Calibri,"Segoe UI",Calibri,sans-serif}
 .nh .nt{display:inline-block;color:var(--navy);font-size:46px;font-weight:700;text-decoration:underline}
 .nh .ns{display:block;font-size:24px;color:#475569}
 .nb{position:absolute;background:#fff;border:2px solid #222;border-radius:20px;padding:14px 20px;font-size:25px;line-height:1.3;text-align:center;z-index:3}
@@ -172,12 +172,12 @@ i.t{display:none}
 .finc{position:absolute;top:170px;left:0;right:0;text-align:center;font-size:110px;direction:ltr}
 .finimg{position:absolute;right:90px;top:370px;width:200px;height:210px;object-fit:cover;border-radius:16px}
 /* lists on source summary slides (display layer, same wording) */
-.sumlist{position:absolute;right:34px;left:34px;list-style:none;font-family:Calibri,"Segoe UI",sans-serif}
+.sumlist{position:absolute;right:34px;left:34px;list-style:none;font-family:Calibri,"Segoe UI",Calibri,sans-serif}
 .sumlist li{position:relative;padding:7px 52px 7px 16px;margin-bottom:8px;background:#f8fafc;border:1.5px solid #e2e8f0;border-radius:12px;line-height:1.25}
 .sumlist li:before{content:attr(data-i);position:absolute;right:12px;top:6px;font-size:1.05em}
 
 /* ---------- slide buttons ---------- */
-.labbtn{position:absolute;z-index:7;direction:rtl;font:700 19px "Segoe UI",Arial,sans-serif;padding:8px 16px;border-radius:30px;border:2px solid #002060;background:#fff;color:#002060;cursor:pointer;box-shadow:0 4px 14px rgba(0,32,96,.25);white-space:nowrap}
+.labbtn{position:absolute;z-index:7;direction:rtl;font:700 19px "Segoe UI",Calibri,Arial,sans-serif;padding:8px 16px;border-radius:30px;border:2px solid #002060;background:#fff;color:#002060;cursor:pointer;box-shadow:0 4px 14px rgba(0,32,96,.25);white-space:nowrap}
 .labbtn.big{font-size:23px;padding:11px 24px;background:linear-gradient(135deg,#0b3d91,#7c3aed);color:#fff;border-color:#fff}
 .labbtn:hover{filter:brightness(1.08);transform:scale(1.03)}
 .sndbtn{position:absolute;z-index:7;font-size:20px;width:42px;height:42px;border-radius:50%;border:2px solid #f59e0b;background:#fffbeb;cursor:pointer}
@@ -186,11 +186,11 @@ i.t{display:none}
 #dock{position:absolute;bottom:12px;right:66px;z-index:21;display:flex;gap:4px}
 #dock button{font-size:18px;width:38px;height:34px;border-radius:10px;border:1px solid #cbd5e1;background:rgba(255,255,255,.65);cursor:pointer;opacity:.75}
 #dock button:hover{opacity:1;background:#fff}
-#pan{position:absolute;right:20px;bottom:54px;width:520px;max-height:640px;overflow:auto;z-index:36;background:#fff;border:3px solid #002060;border-radius:20px;padding:14px 18px;display:none;box-shadow:0 20px 50px rgba(0,0,0,.35);font-family:"Segoe UI",Arial,sans-serif}
+#pan{position:absolute;right:20px;bottom:54px;width:520px;max-height:640px;overflow:auto;z-index:36;background:#fff;border:3px solid #002060;border-radius:20px;padding:14px 18px;display:none;box-shadow:0 20px 50px rgba(0,0,0,.35);font-family:"Segoe UI",Calibri,Arial,sans-serif}
 #pan.show{display:block}
 #pan h3{color:#002060;font-size:24px;margin-bottom:8px}
 #pan .px{position:absolute;top:10px;left:12px;border:none;background:#eee;border-radius:14px;padding:4px 12px;cursor:pointer}
-#pan .pi{display:block;width:100%;text-align:right;font:600 19px "Segoe UI",sans-serif;padding:7px 14px;margin:4px 0;border-radius:12px;border:1.5px solid #cbd5e1;background:#f8fafc;cursor:pointer;color:#0f172a}
+#pan .pi{display:block;width:100%;text-align:right;font:600 19px "Segoe UI",Calibri,sans-serif;padding:7px 14px;margin:4px 0;border-radius:12px;border:1.5px solid #cbd5e1;background:#f8fafc;cursor:pointer;color:#0f172a}
 #pan .pi:hover{background:#e0ecff}
 #pan .pst{font-weight:800;margin-top:8px;color:#475569}
 #pan em{font-style:normal;background:#f59e0b;color:#000;border-radius:10px;padding:1px 10px;font-size:14px;margin-right:8px}
@@ -199,16 +199,16 @@ i.t{display:none}
 #pan .glg{display:grid;grid-template-columns:1fr 1fr;gap:2px 12px}
 #pan .gl{display:flex;gap:4px;align-items:center}#pan .gl .pi{flex:1;font-size:16px;padding:5px 8px}
 #pan .gl span button{border:none;background:#e2e8f0;border-radius:6px;margin:0 1px;padding:2px 7px;cursor:pointer}
-#gback{position:absolute;bottom:54px;right:66px;z-index:22;display:none;font:700 17px "Segoe UI",sans-serif;padding:7px 16px;border-radius:20px;border:2px solid #002060;background:#fffbeb;cursor:pointer}
+#gback{position:absolute;bottom:54px;right:66px;z-index:22;display:none;font:700 17px "Segoe UI",Calibri,sans-serif;padding:7px 16px;border-radius:20px;border:2px solid #002060;background:#fffbeb;cursor:pointer}
 #gback.show{display:block}
 
 /* ---------- lab shell ---------- */
-#lab{position:absolute;inset:0;z-index:45;display:none;background:rgba(7,18,45,.82);font-family:"Segoe UI",Arial,sans-serif;direction:rtl}
+#lab{position:absolute;inset:0;z-index:45;display:none;background:rgba(7,18,45,.82);font-family:"Segoe UI",Calibri,Arial,sans-serif;direction:rtl}
 #lab.show{display:block}
 .lbox{position:absolute;inset:10px;background:#fff;border-radius:22px;display:flex;flex-direction:column;overflow:hidden}
 .lbox header{display:flex;align-items:center;gap:12px;background:linear-gradient(135deg,#002060,#1e40af);color:#fff;padding:8px 18px}
 .lbox h2{font-size:27px}.lbox .sp{flex:1}
-.lbox header button{font:700 17px "Segoe UI",sans-serif;border:none;border-radius:18px;padding:7px 14px;cursor:pointer;background:#fff;color:#002060}
+.lbox header button{font:700 17px "Segoe UI",Calibri,sans-serif;border:none;border-radius:18px;padding:7px 14px;cursor:pointer;background:#fff;color:#002060}
 .ltabs{display:flex;gap:6px}.ltabs button{background:rgba(255,255,255,.2)!important;color:#fff!important}.ltabs button.on{background:#fde047!important;color:#000!important}
 .lhow{display:flex;gap:22px;justify-content:center;padding:6px;background:#eff6ff;font-size:18px}
 .lhow i{display:inline-block;width:24px;height:24px;border-radius:50%;background:#2563eb;color:#fff;font-style:normal;text-align:center;line-height:24px;font-weight:800;margin-left:6px;font-size:15px}
@@ -217,7 +217,7 @@ i.t{display:none}
 .lsum.on{background:#dcfce7;border-color:#16a34a;color:#052e16}
 .pq{font-size:21px;font-weight:700;margin-bottom:8px;line-height:1.35}
 .po{display:flex;gap:8px;flex-wrap:wrap}.po.center{justify-content:center}
-.po button,.nextq,.zgo,.cyctl button{font:700 21px "Segoe UI",sans-serif;padding:9px 20px;border-radius:14px;border:2.5px solid #002060;background:#fff;color:#002060;cursor:pointer}
+.po button,.nextq,.zgo,.cyctl button{font:700 21px "Segoe UI",Calibri,sans-serif;padding:9px 20px;border-radius:14px;border:2.5px solid #002060;background:#fff;color:#002060;cursor:pointer}
 .po button.pick{background:#002060;color:#fff}.po button:disabled{cursor:default}
 .po button.right{background:#16a34a;border-color:#16a34a;color:#fff}.po button.wrong{background:#dc2626;border-color:#dc2626;color:#fff}
 .nextq,.zgo{background:#f59e0b;border-color:#b45309;color:#111;margin-top:10px}
@@ -240,7 +240,7 @@ i.t{display:none}
 .fb{text-align:center;font-size:25px;margin-top:14px;min-height:40px}.fb .nextq{margin:0 14px 0 0}
 .chs{margin-top:8px}
 .pool{display:flex;gap:16px;justify-content:center;margin-top:24px;min-height:140px}
-.pool button{width:160px;height:135px;border-radius:20px;border:3px solid #002060;background:#fff;font:700 20px "Segoe UI",sans-serif;cursor:pointer}
+.pool button{width:160px;height:135px;border-radius:20px;border:3px solid #002060;background:#fff;font:700 20px "Segoe UI",Calibri,sans-serif;cursor:pointer}
 .pool button span,.lc span{display:block;font-size:58px;line-height:1.2}
 .shake{animation:shake .4s}@keyframes shake{25%{transform:translateX(-12px)}75%{transform:translateX(12px)}}
 .line{display:flex;direction:rtl;justify-content:center;align-items:center;gap:4px;min-height:165px;margin-top:12px}
@@ -254,7 +254,7 @@ i.t{display:none}
 .webw{position:relative;width:1100px;height:515px;margin:0 auto;direction:ltr}
 .webw svg{position:absolute;inset:0;width:1100px;height:515px}
 .webw line{stroke:#475569;stroke-width:3.5;transition:.4s}.webw line.cut{stroke:#cbd5e1;stroke-dasharray:7 7}
-.sp-n{position:absolute;transform:translate(-50%,-50%);width:84px;height:72px;border-radius:18px;border:3px solid #94a3b8;background:#fff;font:700 15px "Segoe UI",sans-serif;cursor:pointer;direction:rtl;transition:.35s}
+.sp-n{position:absolute;transform:translate(-50%,-50%);width:84px;height:72px;border-radius:18px;border:3px solid #94a3b8;background:#fff;font:700 15px "Segoe UI",Calibri,sans-serif;cursor:pointer;direction:rtl;transition:.35s}
 .sp-n span{display:block;font-size:34px;line-height:1.1}
 .sp-n.gone{opacity:.25;filter:grayscale(1);border-style:dashed}
 .sp-n.none{border-color:#dc2626;background:#fecaca;box-shadow:0 0 0 6px rgba(220,38,38,.3)}
@@ -285,7 +285,7 @@ i.t{display:none}
 /* silver */
 .sw{display:flex;gap:10px;height:100%;direction:ltr}
 .sw svg{width:830px;height:100%;flex:none}
-.sw svg text{font:700 16px "Segoe UI",sans-serif;direction:rtl}
+.sw svg text{font:700 16px "Segoe UI",Calibri,sans-serif;direction:rtl}
 .sw svg .wt{fill:#fff}.sw svg .n{font-size:17px}.sw svg .red{fill:#b91c1c;font-size:19px}.sw svg .br{fill:#854d0e;font-size:19px}.sw svg .pu{fill:#6d28d9;font-size:19px}.sw svg .sm{font-size:14px;fill:#475569}
 .lv{transition:opacity .5s}
 .sside{flex:1;direction:rtl}.sinfo{font-size:20px;margin-top:10px;line-height:1.4}.sinfo .nextq{display:block;font-size:19px}
@@ -302,7 +302,7 @@ i.t{display:none}
 /* matter/energy */
 .cyw{height:calc(100% - 86px)}.cyw svg{width:100%;height:100%;direction:ltr}
 .cyw svg path{stroke:#cbd5e1;stroke-width:3}
-.cyw svg text{font:700 18px "Segoe UI",sans-serif;direction:rtl}.cyw svg .cnt{font-size:15px;fill:#7c2d12}
+.cyw svg text{font:700 18px "Segoe UI",Calibri,sans-serif;direction:rtl}.cyw svg .cnt{font-size:15px;fill:#7c2d12}
 .cyw .qm{fill:#7c3aed;stroke:#fff;stroke-width:1.5}.cyw .qe{fill:#facc15;stroke:#a16207;stroke-width:1.5}.cyw .qh{fill:#ef4444;stroke:#fff;stroke-width:1.5}
 .nd{transition:opacity .3s}
 .cyctl{display:flex;gap:10px;justify-content:center}.cyctl button{font-size:19px;padding:6px 16px;opacity:.55}.cyctl button.on,.cyctl button[data-c=sun],.cyctl button[data-c=dec]{opacity:1}.cyctl button.on{background:#e0e7ff}
@@ -319,7 +319,7 @@ i.t{display:none}
 .slide .who{position:absolute;display:block}
 .who.rnd{border-radius:16px;box-shadow:0 6px 18px rgba(15,23,42,.22)}
 .who.frame{border-radius:16px;border:2px solid #e2e8f0;background:#fff;box-shadow:0 8px 22px rgba(15,23,42,.12)}
-.say{position:absolute;box-sizing:border-box;width:max-content;background:#fff;border:2.5px solid #1e293b;border-radius:22px;padding:11px 20px;line-height:1.32;text-align:center;z-index:4;font-family:Calibri,"Segoe UI",sans-serif;color:#0f172a;filter:drop-shadow(0 5px 10px rgba(15,23,42,.13))}
+.say{position:absolute;box-sizing:border-box;width:max-content;background:#fff;border:2.5px solid #1e293b;border-radius:22px;padding:11px 20px;line-height:1.32;text-align:center;z-index:4;font-family:Calibri,"Segoe UI",Calibri,sans-serif;color:#0f172a;filter:drop-shadow(0 5px 10px rgba(15,23,42,.13))}
 .say.big{font-weight:700}
 .say.accent{border-color:#b91c1c}
 .say.hand{color:#1d4ed8;font-weight:700}
@@ -328,7 +328,7 @@ i.t{display:none}
 .say svg.tl path{fill:none;stroke:#1e293b;stroke-width:2.5;stroke-linejoin:round}
 .say.accent svg.tl path{stroke:#b91c1c}
 .say .lead{font-size:1.28em;font-weight:700;margin-bottom:2px}
-.pb{position:absolute;box-sizing:border-box;font-family:Calibri,"Segoe UI",sans-serif;line-height:1.3;color:#0f172a}
+.pb{position:absolute;box-sizing:border-box;font-family:Calibri,"Segoe UI",Calibri,sans-serif;line-height:1.3;color:#0f172a}
 .pb.pc{display:flex;align-items:center;gap:16px;border:2.5px solid var(--c);border-right-width:14px;border-radius:18px;background:linear-gradient(270deg,#fff 70%,#f8fafc);padding:10px 20px;box-shadow:0 6px 16px rgba(15,23,42,.10)}
 .pb .ci{font-size:1.75em;flex:none;line-height:1}
 .pb.pc b{display:block;color:var(--c);font-size:1.12em}
@@ -338,11 +338,11 @@ i.t{display:none}
 .pb.note{background:#faf5ff}
 .pb.col{border:3px solid var(--c);border-top-width:12px;border-radius:20px;background:#fff;text-align:center;padding:6px 16px;box-shadow:0 8px 20px rgba(15,23,42,.12)}
 .pb.col .ci{display:block;font-size:30px}.pb.col b{display:block;color:var(--c);font-size:29px}.pb.col p{font-size:20px}
-.sh{position:absolute;left:40px;right:40px;text-align:center;font:700 28px Calibri,"Segoe UI",sans-serif;color:#002060}
+.sh{position:absolute;left:40px;right:40px;text-align:center;font:700 28px Calibri,"Segoe UI",Calibri,sans-serif;color:#002060}
 .sh2{font-weight:700;color:#002060;text-align:center;background:#eff6ff;border-radius:14px;padding:5px 12px}
 .ask{background:#fff;border:3px dashed #64748b;border-radius:40px;text-align:center;font-weight:700;padding:12px}
 .phh{text-align:center;font-size:58px;font-weight:900;color:#65a30d;text-shadow:0 3px 0 rgba(0,0,0,.08)}
-.eqrow{position:absolute;left:24px;right:24px;display:flex;direction:ltr;align-items:center;justify-content:center;gap:10px;font-family:Calibri,"Segoe UI",sans-serif}
+.eqrow{position:absolute;left:24px;right:24px;display:flex;direction:ltr;align-items:center;justify-content:center;gap:10px;font-family:Calibri,"Segoe UI",Calibri,sans-serif}
 .eqrow .eqc{width:190px;height:170px;border-radius:22px;border:4px solid var(--c);background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;direction:rtl;box-shadow:0 8px 20px rgba(15,23,42,.14)}
 .eqrow .eqc b{font-size:34px;color:var(--c);line-height:1.1;text-align:center}.eqrow .eqc i{font-style:normal;font-size:36px;font-weight:800;direction:ltr;margin-top:10px}
 .eqrow .plus{font-size:34px;font-weight:900;width:44px;height:44px;line-height:40px;border-radius:50%;background:#fde047;text-align:center;flex:none}
@@ -360,7 +360,7 @@ i.t{display:none}
 .lbl{position:absolute;width:140px;text-align:center;font:800 28px Calibri,sans-serif;color:#002060;border:3px solid #002060;border-radius:18px;padding:10px 4px;background:#eff6ff}.lbl span{display:block;font-size:26px}
 .lbl:nth-of-type(odd) span{}
 .lvl{position:absolute;font:800 22px Calibri,sans-serif;background:#f1f5f9;border-radius:10px;padding:3px 14px;color:#002060}
-.sg{position:absolute;left:30px;right:30px;display:grid;grid-template-columns:1fr 1fr;gap:16px;font-family:Calibri,"Segoe UI",sans-serif}
+.sg{position:absolute;left:30px;right:30px;display:grid;grid-template-columns:1fr 1fr;gap:16px;font-family:Calibri,"Segoe UI",Calibri,sans-serif}
 .sg>div{display:flex;flex-direction:column;gap:11px}
 .sc{display:flex;gap:14px;align-items:center;border:2.5px solid var(--c);border-right-width:13px;border-radius:17px;padding:9px 16px;background:#fff;box-shadow:0 5px 14px rgba(15,23,42,.10)}
 .sc>span{font-size:34px;flex:none}.sc p{font-size:21px;line-height:1.28}
@@ -369,7 +369,7 @@ i.t{display:none}
 .decz .dtext{flex:1;display:flex;flex-direction:column;justify-content:center;gap:5px}.dch{font-size:30px;font-weight:900;color:#6d28d9}
 .decz p{font-size:19px}.decz .why2{background:#fff;border:2px solid #a78bfa;border-radius:14px;padding:6px 12px;font-size:17px}
 .dsvg{flex:none;width:540px;height:100%;direction:ltr}
-.dsvg text{font:700 15px Calibri,"Segoe UI",sans-serif;text-anchor:middle;direction:rtl;fill:#0f172a}.dsvg text.s{font-weight:400;font-size:13.5px}
+.dsvg text{font:700 15px Calibri,"Segoe UI",Calibri,sans-serif;text-anchor:middle;direction:rtl;fill:#0f172a}.dsvg text.s{font-weight:400;font-size:13.5px}
 .dsvg .ar path{fill:none;stroke:#334155;stroke-width:2.5;marker-end:url(#m11)}
 .dsvg .lb text{font-size:12px;fill:#475569;font-weight:400}
 .mkz{display:grid;grid-template-columns:1fr 1.12fr;gap:14px}
@@ -384,7 +384,7 @@ i.t{display:none}
 .qz{position:absolute;left:44px;right:44px;top:78px;font-family:"Segoe UI",Calibri,Arial,sans-serif;direction:rtl;--fs:30px}
 .qq{font-size:var(--fs);line-height:1.34;font-weight:600;background:#eff6ff;border-right:12px solid #1d4ed8;border-radius:16px;padding:10px 20px;color:#0f172a}
 .qops{display:grid;gap:8px;margin-top:11px}.qops.g2{grid-template-columns:1fr 1fr}.qops.g4{grid-template-columns:repeat(4,1fr)}
-.qops .opt{display:flex;gap:12px;align-items:center;margin:0;padding:6px 14px;border:2.5px solid #cbd5e1;border-radius:15px;background:#fff;font-size:calc(var(--fs)*.9);line-height:1.28;box-shadow:0 3px 8px rgba(15,23,42,.07)}
+.qops .opt{display:flex;gap:12px;align-items:center;margin:0;padding:6px 14px;border:2.5px solid #cbd5e1;border-radius:15px;background:#fff;font-size:calc(var(--fs)*var(--fo,.9));line-height:1.28;box-shadow:0 3px 8px rgba(15,23,42,.07)}
 .qops .opt i{flex:none;font-style:normal;font-weight:800;width:1.55em;height:1.55em;line-height:1.55em;border-radius:50%;background:#e2e8f0;text-align:center;font-size:.9em}
 .slide.revealed .qops .opt.ok{background:#dcfce7;border-color:#16a34a;box-shadow:0 0 0 4px rgba(22,163,74,.25);animation:okpop .6s}
 .slide.revealed .qops .opt.ok i{background:#16a34a;color:#fff}
@@ -394,15 +394,15 @@ i.t{display:none}
 .qmid{display:block;margin:8px auto 0;max-width:100%;object-fit:contain}
 #stage .xp.qx{left:24px;right:24px;top:456px;bottom:auto;width:auto;height:214px;max-height:214px;display:flex;flex-direction:column;gap:4px;padding:6px 16px 8px;overflow:hidden;border:3px solid #1d4ed8;border-radius:20px;background:linear-gradient(180deg,#fff,#f8fbff);--xf:20px}
 .xp.qx .xhead{display:flex;align-items:center;gap:10px;flex:none}.xp.qx .xhead .lb{font-size:24px;color:#1d4ed8}.xp.qx .sp{flex:1}
-.vizbtn{font:800 18px "Segoe UI",sans-serif;border:none;border-radius:24px;padding:5px 20px;cursor:pointer;color:#fff;background:linear-gradient(135deg,#7c3aed,#db2777);box-shadow:0 4px 12px rgba(124,58,237,.35)}
+.vizbtn{font:800 18px "Segoe UI",Calibri,sans-serif;border:none;border-radius:24px;padding:5px 20px;cursor:pointer;color:#fff;background:linear-gradient(135deg,#7c3aed,#db2777);box-shadow:0 4px 12px rgba(124,58,237,.35)}
 .xp.qx .xt{flex:1;min-height:0;display:grid;grid-template-columns:1fr 1.25fr;gap:16px;font-size:var(--xf);line-height:1.32;overflow:hidden}
 .xp.qx .xwhy{background:#f0fdf4;border:2px solid #86efac;border-radius:14px;padding:6px 14px;align-self:start}
-.xp.qx .why{font-size:.9em;margin:0;align-self:start}.xp.qx .why>b{display:block}
+.xp.qx .why{font-size:1em;margin:0;align-self:start}.xp.qx .why>b{display:block}
 .xp.qx .why .wn{width:1.5em;height:1.5em;line-height:1.5em;font-size:.8em}
 .xp.qx .viz{display:none}.xp.qx.viz-on .xt{display:none}.xp.qx.viz-on .viz{display:block;flex:1;min-height:0}
 .vst{position:relative;width:1200px;height:124px;margin:0 auto;direction:ltr}
 .vn{position:absolute;top:0;width:170px;margin-left:-85px;text-align:center;direction:rtl;transition:opacity .4s,transform .4s}
-.vn em{display:block;height:24px;line-height:22px;font:800 16px "Segoe UI",sans-serif;font-style:normal;white-space:nowrap;width:max-content;margin:0 auto;padding:0 10px;border-radius:12px;background:#e2e8f0}
+.vn em{display:block;height:24px;line-height:22px;font:800 16px "Segoe UI",Calibri,sans-serif;font-style:normal;white-space:nowrap;width:max-content;margin:0 auto;padding:0 10px;border-radius:12px;background:#e2e8f0}
 .vn span{display:block;font-size:44px;line-height:62px;height:64px;width:64px;margin:2px auto 0;border-radius:50%;background:#fff;border:4px solid #cbd5e1;transition:.4s}
 .vn b{display:block;font-size:15px;white-space:nowrap}
 .vn.off{opacity:.45}
@@ -415,8 +415,8 @@ i.t{display:none}
 .va{position:absolute;top:44px;margin-left:-16px;font-style:normal;font-size:28px;color:#94a3b8}
 .vfl{position:absolute;inset:0;pointer-events:none}.vfl span{position:absolute;left:-14px;top:0;font-size:28px;line-height:1}
 .vbar{display:flex;align-items:center;gap:10px;direction:rtl}
-.vbar button{font:700 15px "Segoe UI",sans-serif;border:2px solid #1d4ed8;background:#fff;color:#1d4ed8;border-radius:16px;padding:3px 12px;cursor:pointer;flex:none}
-.vcap{flex:1;text-align:center;font:700 19px "Segoe UI",sans-serif;background:#fef9c3;border-radius:12px;padding:4px 10px;min-height:30px}
+.vbar button{font:700 15px "Segoe UI",Calibri,sans-serif;border:2px solid #1d4ed8;background:#fff;color:#1d4ed8;border-radius:16px;padding:3px 12px;cursor:pointer;flex:none}
+.vcap{flex:1;text-align:center;font:700 19px "Segoe UI",Calibri,sans-serif;background:#fef9c3;border-radius:12px;padding:4px 10px;min-height:30px}
 .vdots{display:flex;gap:5px}.vdots i{width:10px;height:10px;border-radius:50%;background:#cbd5e1}.vdots i.on{background:#1d4ed8}
 
 /* ===== מצב חידון: כשפס הכלים פתוח, שאר הכפתורים מוסתרים ולא לחיצים ===== */
@@ -433,7 +433,7 @@ i.t{display:none}
 
 /* ===== מעבדת הזברה: בחירת כמות ===== */
 .zamt{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-bottom:8px;font-size:18px;font-weight:700}
-.zamt button{font:700 17px "Segoe UI",sans-serif;border:2px solid #16a34a;background:#fff;color:#166534;border-radius:14px;padding:3px 12px;cursor:pointer}
+.zamt button{font:700 17px "Segoe UI",Calibri,sans-serif;border:2px solid #16a34a;background:#fff;color:#166534;border-radius:14px;padding:3px 12px;cursor:pointer}
 .zamt button.on{background:#16a34a;color:#fff}
 .zleg{position:absolute;left:866px;top:262px;width:270px;text-align:center;font-size:16px;color:#166534;direction:rtl;font-weight:700}
 .zres{margin-top:10px;border-radius:14px;padding:8px 12px;font-size:20px;font-weight:700}
@@ -447,6 +447,111 @@ i.t{display:none}
 /* version 5, 4.12.2026: alignment to the cross-deck rules */
 #lab .lsum{display:none!important}                    /* rule 27 */
 .lbox header .nqr{font:700 17px "Segoe UI",Calibri,sans-serif}
+
+/* גרסה 6, 5.12.2026: גודל כתב (כללים 19-20), בועות שקופות (48), ניגודיות (53) */
+/* בועות דיבור: רקע לבן עם שקיפות, הטקסט כהה */
+.say{background:rgba(255,255,255,.72)}
+.say svg.tl polygon{fill:rgba(255,255,255,.72)}
+.nb,.nb:after{background:rgba(255,255,255,.74)}
+.nb:after{background:#fff}
+
+/* שקף 4: הגדרות */
+.pb.defs .dh{font-size:26px;margin-bottom:3px}
+.pb.defs .dg{grid-template-columns:1fr 1.12fr;gap:10px}
+.pb.defs .dc{gap:6px;padding:4px 10px;line-height:1.2}.pb.defs .dc>span{display:none}
+.earrow span{font-size:28px}
+
+.pb.over .warn{padding:6px 22px;line-height:1.22}
+
+/* שקף 11: צרכנים ומפרקים */
+.pb.col{padding:2px 10px}.pb.col b{font-size:30px}.pb.col p{font-size:24px;line-height:1.18}
+.decz{gap:8px;padding:2px 12px}.decz .dtext{gap:3px}.dch{font-size:28px;line-height:1.05}
+.decz p{font-size:21.5px;line-height:1.17}.decz .why2{font-size:20.5px;line-height:1.17;padding:3px 10px}
+.dsvg{width:450px}
+.dsvg text{font-size:21px}.dsvg text.s{font-size:18px}.dsvg .lb text{font-size:17px}
+
+/* שקפים 17, 21, 25 */
+.pb.pc.s17{padding:5px 14px;gap:12px;line-height:1.2}
+.pb.pc.s21{padding:6px 14px;gap:10px;line-height:1.24}.pb.s21 .ci{font-size:1.4em}
+.pb.pc.s25{padding:4px 14px;gap:12px;line-height:1.2}.pb.pc.s25 b{font-size:1.06em}
+.sh2{padding:2px 12px}
+
+/* שקף 18 (שלושה גורלות) */
+.fc{width:830px;right:30px;gap:14px;padding:5px 16px}.fc p{font-size:24px;line-height:1.2}.fc b{font-size:29px}
+
+/* סיכום ביניים */
+.sg{gap:12px}.sg>div{gap:8px}.sc{padding:5px 12px;gap:10px}.sc>span{font-size:28px}.sc p{font-size:23px;line-height:1.18}
+
+/* מחזור חומרים */
+.intro{line-height:1.2}
+.mkz{gap:10px}.mkcol{gap:7px}.mk{padding:3px 10px;gap:8px}.mk>span{font-size:28px}.mk p{font-size:22px;line-height:1.17}.mk b{font-size:25px}
+.mkh{font-size:25px}
+
+/* נכון או לא נכון */
+.my{height:auto;min-height:82px}.my .mys{flex:0 0 420px;font-size:24px;line-height:1.2;padding:5px 12px}
+.my .mya{min-height:72px;padding:3px 10px;gap:10px}.my .mya p{font-size:22px;line-height:1.18}
+.my .stamp{font-size:20px;min-width:92px}
+
+/* מפה, תחנות וכפתורים */
+.jc{font-size:24px}.jc div:last-child{padding:0 6px}
+.lvl{font-size:25px}
+.slide .labbtn{font-size:24px}
+
+/* הסבר אחרי חשיפה */
+.xp.qx .xt{line-height:1.25}
+
+/* תמונה של שאלה: לחיצה מגדילה */
+.slide img.qside,.slide img.qmid{cursor:zoom-in}
+#qzoom{position:absolute;inset:0;z-index:55;display:flex;align-items:center;justify-content:center;background:rgba(7,18,45,.86);cursor:zoom-out}
+#qzoom img{width:1220px;height:660px;object-fit:contain;background:#fff;border-radius:16px;padding:10px}
+
+/* בזמן מעבדה חץ ההמשך על המסך ברור, למורה שעובד בעכבר */
+body:has(#lab.show) #nav{opacity:1!important;z-index:45}
+body:has(#lab.show) :is(#presB,#fsB,#prevB,#editB){display:none}
+body:has(#lab.show) #nav #nextB{width:auto;height:auto;opacity:1;font:800 21px "Segoe UI",Calibri,Arial,sans-serif;background:#0b4a7a;color:#fff;border:2px solid #fff;border-radius:22px;padding:6px 18px;box-shadow:0 4px 14px rgba(11,74,122,.45);direction:rtl}
+body:has(#lab.show) #nav #nextB::before{content:"המשך "}
+
+/* מעבדת המארג: השפעות עקיפות (כלל 21) */
+#lab .sp-n.ind{outline:3px dashed #7c3aed;outline-offset:3px}
+#lab .webinfo{line-height:1.25;text-align:center}
+#lab .webinfo .tg{font-size:19px;margin:2px 3px;white-space:nowrap;vertical-align:top;padding:2px 10px}
+#lab .webinfo .tg.ind{display:table;margin:3px auto;background:#f5f3ff;border:2px dashed #7c3aed;border-radius:10px;padding:2px 10px;color:#3b0764}
+#lab .webinfo .tg.dep{display:table;margin:2px auto;background:#fef9c3;border-radius:10px;padding:2px 10px;color:#713f12}
+#lab .webw{zoom:.85}
+
+.slide .qz{pointer-events:none}.slide .qz>*{pointer-events:auto}
+.slide .xp.qx:not(.on),.slide .xp.qx:not(.on) *{pointer-events:none!important}
+
+/* סבב 2: שקף 11. כשהמפרקים מופיעים, הצרכנים מתכווצים ומפנים להם מקום */
+.slide:has(.decz.on) .sh{display:none}
+.slide:has(.decz.on) .pb.col{top:182px!important;height:102px!important;padding:0 8px;border-top-width:8px}
+.slide:has(.decz.on) .pb.col b{font-size:23px;line-height:1.15}
+.slide:has(.decz.on) .pb.col p{font-size:16.5px;line-height:1.13}
+.pb.decz{gap:12px;padding:6px 18px}.decz .dtext{gap:8px}.decz .dch{font-size:38px}
+.pb.decz p{font-size:29px;line-height:1.24}
+.pb.decz .dsvg{width:640px}
+.decz .dsvg text{font-size:22px}.decz .dsvg text.s{font-size:19px}.decz .dsvg .lb text{font-size:18px;fill:#1e293b}
+
+/* סבב 2: שקף 45. טבלה גדולה ליד השאלה והתשובות */
+.slide .qtbl{position:absolute;left:18px;top:78px;width:454px;border-collapse:collapse;table-layout:fixed;direction:rtl;font-family:Calibri,"Segoe UI",Calibri,sans-serif;color:#0f172a;background:#fff;text-align:center;font-size:26px}
+.qtbl th,.qtbl td{border:1.5px solid #475569;padding:0 4px;height:43px;line-height:1.1}
+.qtbl thead th{background:#0e7490;color:#fff;font-size:24px}
+.qtbl thead tr:first-child th[colspan]{font-size:21px}
+.qtbl tbody th{background:#e2e8f0}.qtbl td{font-weight:700}
+.qtbl thead th:first-child[rowspan]{width:132px}
+.qtbl col:first-child{width:132px}
+.slide.revealed .qtbl{font-size:21px}
+.slide.revealed .qtbl th,.slide.revealed .qtbl td{height:27px;line-height:1}
+.slide.revealed .qtbl thead th{font-size:19px}
+.slide .qz.qz-t{right:18px}
+
+/* תיבת סיפור (כלל 50) */
+.slide .storybtn{position:absolute;width:400px;font:800 24px "Segoe UI",Calibri,Arial,sans-serif;direction:rtl;background:#fef3c7;color:#451a03;border:3px solid #b45309;border-radius:30px;padding:9px 16px;cursor:pointer;z-index:5}
+#story{position:absolute;inset:0;z-index:55;background:rgba(7,18,45,.7);display:flex;justify-content:center;align-items:flex-start;padding-top:34px;cursor:pointer}
+#story .sbox{position:relative;width:1060px;background:#fffbeb;color:#1c1917;border:4px solid #b45309;border-radius:22px;padding:14px 34px 18px;direction:rtl;text-align:right;font-family:"Segoe UI",Calibri,Arial,sans-serif;box-shadow:0 18px 50px rgba(0,0,0,.35)}
+#story h3{margin:0 0 10px;font-size:38px;color:#78350f}
+#story p{margin:0 0 12px;font-size:29px;line-height:1.32}
+#story .sx{position:absolute;left:18px;top:16px;font:800 24px "Segoe UI",Calibri,Arial,sans-serif;background:#78350f;color:#fff;border:0;border-radius:20px;padding:7px 18px;cursor:pointer}
 </style></head><body>
 <div id="viewport"><div id="stage" data-speed="1" data-ratio="169" data-api="">
 <section class="slide" data-src="phone" data-st="1"></section>
@@ -3553,7 +3658,7 @@ LABS.web={title:'🕸️ מוציאים מין מהמארג',how:['מנבאים:
   const lines=L.map(([a,c])=>{const A=N[a],C=N[c],dx=C[2]-A[2],dy=C[3]-A[3],d=Math.hypot(dx,dy);return `<line data-a="${a}" data-c="${c}" x1="${A[2]+dx/d*40}" y1="${A[3]+dy/d*40}" x2="${C[2]-dx/d*44}" y2="${C[3]-dy/d*44}" marker-end="url(#ah)"/>`;}).join('');
   w.innerHTML=`<svg viewBox="0 0 1100 515"><defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="context-stroke"/></marker></defs>${lines}</svg>`+
     Object.entries(N).map(([k,v])=>`<button class="sp-n" data-k="${k}" style="left:${v[2]}px;top:${v[3]}px"><span>${v[0]}</span>${v[1]}</button>`).join('');
-  const info=el('div','webinfo','החץ: מהנאכל אל האוכל. בחרו מין להוצאה. <small>מודל פשוט: מוצגות רק השפעות ישירות.</small>',b);
+  const info=el('div','webinfo','החץ: מהנאכל אל האוכל. בחרו מין להוצאה. <small>מודל פשוט: השפעות ישירות, ועוד צעד אחד בהמשך השרשרת.</small>',b);
   let out=null,n=0;
   w.onclick=e=>{const bt=e.target.closest('.sp-n');if(!bt)return;const k=bt.dataset.k;out=out===k?null:k;snd(out?'whoosh':'pop');
     $$('.sp-n',w).forEach(x=>x.className='sp-n');$$('line',w).forEach(x=>x.className.baseVal='');
@@ -3563,7 +3668,15 @@ LABS.web={title:'🕸️ מוציאים מין מהמארג',how:['מנבאים:
       if(a===out){const others=L.filter(x=>x[1]===c&&x[0]!==out).length;(others?less:none).push(c);}if(c===out)free.push(a);});
     const mk=(arr,cls)=>arr.forEach(x=>$(`[data-k="${x}"]`,w).classList.add(cls));mk(less,'less');mk(none,'none');mk(free,'free');
     const nm=a=>a.map(x=>N[x][1]).join(', ')||'אין';
-    info.innerHTML=`<span class="tg none">נשארו בלי מזון: ${nm(none)}</span><span class="tg less">פחות מזון: ${nm(less)}</span><span class="tg free">פחות טורפים (עשויים להתרבות): ${nm(free)}</span>`;
+    /* כלל 21: גם השפעה עקיפה, צעד אחד הלאה. כשיש כוחות מנוגדים, כתוב שהתוצאה תלויה */
+    const uniq=a=>[...new Set(a)].filter(x=>x!==out),hit=[...none,...less];
+    const hungry=uniq(L.filter(x=>hit.includes(x[0])).map(x=>x[1])),eaten=uniq(L.filter(x=>free.includes(x[1])).map(x=>x[0]));
+    const spared=uniq(L.filter(x=>hit.includes(x[1])).map(x=>x[0]));
+    const up=uniq([...free,...spared]),down=uniq([...hit,...hungry,...eaten]),both=up.filter(x=>down.includes(x));
+    uniq([...hungry,...eaten,...spared]).filter(x=>!hit.includes(x)&&!free.includes(x)).forEach(x=>$(`[data-k="${x}"]`,w).classList.add('ind'));
+    info.innerHTML=`<span class="tg none">נשארו בלי מזון: ${nm(none)}.</span><span class="tg less">פחות מזון: ${nm(less)}.</span><span class="tg free">פחות טורפים (אולי יתרבו): ${nm(free)}.</span>`+
+      `<span class="tg ind">בעקיפין (מסגרת מקווקוות): ${[[hungry.filter(x=>!hit.includes(x)),'אולי פחות מזון'],[eaten,'אולי ייאכלו יותר'],[spared.filter(x=>!free.includes(x)),'אולי ייאכלו פחות']].filter(v=>v[0].length).map(v=>nm(v[0])+': '+v[1]).filter(Boolean).join('; ')||'אין'}.</span>`+
+      (both.length?`<span class="tg dep">כוחות מנוגדים, התוצאה תלויה: ${nm(both)}.</span>`:'');
     if(++n>=2)conclude();};}};
 
 /* ===== 3. zebra: 100 units ===== */
@@ -3744,14 +3857,35 @@ function tail(b){const old=b.querySelector(':scope>svg.tl');if(old)old.remove();
   s.innerHTML=`<polygon points="${p1} ${ex2},${ey2} ${p2}"/><path d="M${p1} L${ex2},${ey2} L${p2}"/>`;b.appendChild(s);}
 function layoutSays(){$$('.say',stage).forEach(b=>{shrinkWrap(b);tail(b);});}
 
-/* ---------- שאלות: הכתב הגדול ביותר שנכנס מעל אזור ההסבר ---------- */
-function fitOne(z){let fs=34;z.style.setProperty('--fs',fs+'px');
-  while(fs>15&&(z.offsetTop+z.offsetHeight>448||z.scrollWidth>z.clientWidth+2)){fs-=.5;z.style.setProperty('--fs',fs+'px');}return fs;}
-function fitQuiz(){$$('.qz',stage).forEach(z=>{if(z.closest('section').dataset.kind!=='quiz')return;const fs=fitOne(z);
-  /* small letters: two columns of answers, only if the letters really grow */
-  const o=z.querySelector('.qops');if(fs<34&&o&&o.classList.contains('g1')){o.classList.replace('g1','g2');if(fitOne(z)<fs+1.5){o.classList.replace('g2','g1');fitOne(z);}}});
-  $$('.xp.qx',stage).forEach(x=>{let fs=24;const t=$('.xt',x);x.style.setProperty('--xf',fs+'px');
-    while(fs>13&&t.scrollHeight>t.clientHeight+1){fs-=.5;x.style.setProperty('--xf',fs+'px');}});}
+/* ---------- שאלות: הכתב הגדול ביותר שנכנס. לפני החשיפה כל השקף לשאלה (כלל 20), אחריה רק מעל אזור ההסבר ---------- */
+function layoutQ(z,mode){const s=z.closest('section'),img=s.querySelector(':scope>.qside'),o=z.querySelector('.qops');
+  if(!z.dataset.g){z.dataset.g=o&&o.classList.contains('g2')?'2':o&&o.classList.contains('g4')?'4':'1';if(z.style.left)z.dataset.l=z.style.left;}
+  const stack=mode.stack&&img;z.style.left=stack?'24px':(z.dataset.l||'');z.style.right=stack?'24px':'';
+  if(o){o.classList.remove('g1','g2','g4');o.classList.add('g'+(mode.g||z.dataset.g));o.style.marginLeft=stack?(mode.iw+16)+'px':'';}
+  if(img){if(!img.dataset.w)img.dataset.w=img.style.width;img.style.width=stack?mode.iw+'px':img.dataset.w;img.style.top='';img.style.maxHeight='';}}
+function fits(z,mode,limit,fs){const s=z.closest('section'),img=s.querySelector(':scope>.qside'),o=z.querySelector('.qops'),q=z.querySelector('.qq');
+  z.style.setProperty('--fs',fs+'px');
+  if(mode.stack&&img){const top=z.offsetTop+q.offsetHeight+10;img.style.top=top+'px';img.style.maxHeight=Math.max(60,limit-top)+'px';}
+  return z.offsetTop+z.offsetHeight<=limit&&z.scrollWidth<=z.clientWidth+2&&(!o||o.scrollWidth<=o.clientWidth+2);}
+function fitQuizOne(z){const s=z.closest('section'),rev=s.classList.contains('revealed'),img=s.querySelector(':scope>.qside');
+  const limit=rev?448:662,max=rev?34:37;z.style.setProperty('--fo',rev?'.9':'.95');
+  layoutQ(z,{});const base=[{},{g:2}];if(img){const w=parseFloat(img.dataset.w)||400;for(const iw of [w,Math.round(w*.8)])base.push({stack:1,iw},{stack:1,iw,g:2});}
+  let best=null;for(const m of base){layoutQ(z,m);let fs=max;while(fs>15&&!fits(z,m,limit,fs))fs-=.5;
+    const score=fs-(m.g?.4:0)-(m.stack?.8:0)-(m.stack&&m.iw<parseFloat(img.dataset.w)?1.2:0);if(!best||score>best.score+.01)best={m,fs,score};}
+  layoutQ(z,best.m);fits(z,best.m,limit,best.fs);z.dataset.fs=best.fs;if(rev)fitXp(s,z);}
+/* ההסבר מתחיל מיד מתחת לשאלה (ולתמונה שלצידה), וגדל כמה שצריך */
+function fitXp(s,z){const x=s.querySelector('.xp.qx');if(!x)return;const img=s.querySelector(':scope>.qside,:scope>.qz>.qmid');
+  let b=z.offsetTop+z.offsetHeight;const side=s.querySelector(':scope>.qside,:scope>.qtbl');if(side&&side.offsetHeight)b=Math.max(b,side.offsetTop+side.offsetHeight);
+  const top=Math.max(330,Math.min(456,b+10));x.style.top=top+'px';let fs=26;const t=$('.xt',x);
+  const h=()=>{x.style.height=x.style.maxHeight=(672-top)+'px';};h();x.style.setProperty('--xf',fs+'px');
+  while(fs>13&&t.scrollHeight>t.clientHeight+1){fs-=.5;x.style.setProperty('--xf',fs+'px');}x.dataset.fs=fs;
+  /* לא מותחים את החלונית מעבר לתוכן */
+  const need=Math.max(...[...t.children].map(c=>c.offsetHeight))+(x.offsetHeight-t.clientHeight);if(need<672-top&&!x.classList.contains('viz-on'))x.style.height=x.style.maxHeight=Math.max(214,need)+'px';}
+function fitQuiz(){$$('.qz',stage).forEach(z=>{if(z.closest('section').dataset.kind==='quiz')fitQuizOne(z);});
+}
+const wasRev=new WeakMap();
+new MutationObserver(ms=>ms.forEach(m=>{const t=m.target;if(!t.classList.contains('slide')||t.dataset.kind!=='quiz')return;const k=t.classList.contains('revealed')+'|'+t.classList.contains('active');
+  if(wasRev.get(t)===k)return;wasRev.set(t,k);const z=t.querySelector('.qz');if(z)fitQuizOne(z);})).observe(stage,{subtree:true,attributes:true,attributeFilter:['class']});
 
 /* ---------- המחשה ---------- */
 let timer=0;
@@ -3822,6 +3956,31 @@ window.labKey=window.labShell({lab,bar:'header',before:'.lreset',body:'.lbody',
   close:()=>window.__eco.closeLab(),next:()=>window.__deck.next()});
 /* phone pages: the scale of the wide drawings */
 const fit=()=>document.documentElement.style.setProperty('--z',String(Math.max(.62,Math.min(1,(innerWidth-6)/1245))));addEventListener('resize',fit);fit();
+})();
+</script>
+<script>/* גרסה 6, 5.12.2026: חצי המסך בתוך מעבדה מתנהגים כמו הקליקר (כלל 25, 32), והגדלת תמונה של שאלה */
+(function(){
+'use strict';
+const stage=document.getElementById('stage'),lab=document.getElementById('lab');
+/* מורה בעכבר: החץ על המסך לא מזיז את המצגת שמאחורי המעבדה */
+addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('#nextB,#prevB');if(!b||!lab.classList.contains('show'))return;
+  e.preventDefault();e.stopImmediatePropagation();b.blur();
+  document.body.dispatchEvent(new KeyboardEvent('keydown',{key:b.id==='nextB'?'ArrowLeft':'ArrowRight',bubbles:true,cancelable:true}));},true);
+/* תיבת סיפור (כלל 50): נפתחת בכפתור, נסגרת ב-✕, בלחיצה, במקש או בקליקר, בלי לקדם */
+const shut=()=>{const z=document.getElementById('story');if(z)z.remove();return !!z;};
+addEventListener('click',e=>{if(document.getElementById('story')){e.preventDefault();e.stopImmediatePropagation();shut();return;}
+  if(window.__deck&&window.__deck.editing())return;
+  const b=e.target.closest&&e.target.closest('#stage .slide [data-story]');if(!b)return;e.preventDefault();e.stopImmediatePropagation();b.blur();
+  const d=document.createElement('div');d.id='story';d.dataset.runtime='1';
+  d.innerHTML='<div class="sbox"><button class="sx">✕ סגירה</button>'+b.parentNode.querySelector('.storytpl').innerHTML+'</div>';stage.appendChild(d);},true);
+addEventListener('keydown',e=>{if(shut()){e.preventDefault();e.stopImmediatePropagation();}},true);
+/* הגדלת תמונה של שאלה: לחיצה, מקש או קליקר סוגרים, בלי לקדם */
+const close=()=>{const z=document.getElementById('qzoom');if(z)z.remove();return !!z;};
+addEventListener('click',e=>{if(document.getElementById('qzoom')){e.preventDefault();e.stopImmediatePropagation();close();return;}
+  if(window.__deck&&window.__deck.editing())return;
+  const i=e.target.closest&&e.target.closest('#stage .slide img.qside,#stage .slide img.qmid');if(!i)return;e.preventDefault();e.stopImmediatePropagation();
+  const d=document.createElement('div');d.id='qzoom';d.dataset.runtime='1';const c=document.createElement('img');c.src=i.src;c.alt='';d.appendChild(c);stage.appendChild(d);},true);
+addEventListener('keydown',e=>{if(close()){e.preventDefault();e.stopImmediatePropagation();}},true);
 })();
 </script>
 <style>/* phone page made from a deck with its own lab shell (labphone.export_deck): only the open lab is shown */
@@ -3898,4 +4057,9 @@ body.labphone #lab .lbody>.znote{position:static;font-size:14px;width:auto!impor
 @media (orientation:portrait){
   body.labphone #lab .lbody.k-web:before,body.labphone #lab .lbody.k-zebra:before,body.labphone #lab .lbody.k-silver:before,body.labphone #lab .lbody.k-cycle:before{content:"📱↻ כדאי לסובב את הטלפון לרוחב, או לגרור לצדדים.";display:block;background:#fef3c7;border-radius:12px;margin:8px;padding:8px 12px;font-size:16px;text-align:center}
 }
+/* 5.12: מעבדת הזברה בטלפון, בלי חפיפה: ריבוע העשב גבוה יותר, וההערה מתחת לציור ולכפתורים */
+body.labphone #lab .lbody.k-zebra .zleg{top:277px!important;bottom:auto!important;line-height:1}
+body.labphone #lab .lbody.k-zebra>.zw{height:620px!important}
+body.labphone #lab .lbody.k-zebra .zw .znote{top:590px;bottom:auto}
+body.labphone #lab .lbody.k-zebra .zgrass{height:282px}
 </style><script>(function(){var q=new URLSearchParams(location.search);document.body.classList.add('labphone');setTimeout(function(){(function(k,c){window.__eco.openLab(k,c)})(q.get('k'),q.get('c')||'')},300)})();</script></body></html>
