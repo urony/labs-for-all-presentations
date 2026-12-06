@@ -181,7 +181,7 @@ body:has(#klab.show) #nav #nextB::before{content:"המשך "}
 .tbx.plain{font-weight:700;color:#0f172a}
 .tbx.plain p{margin:0}
 .tbx.defn{background:#fff;border-radius:18px;padding:10px 22px;box-shadow:0 6px 18px rgba(30,41,90,.1);font-weight:600}
-.tbx.defn b.t{font-weight:800;color:#13315c}
+.tbx.defn b.tm{font-weight:800;color:#13315c}
 .tbx.kicker{background:#13315c;color:#fff;border-radius:30px;padding:4px 24px 7px;font-weight:800;text-align:center;box-shadow:0 6px 16px rgba(19,49,92,.25)}
 .tbx.kicker p{color:#fff}
 .tbx.ansbox{background:#fffbeb;border:3px solid #d97706;border-radius:20px;padding:10px 22px 12px;box-shadow:0 10px 26px rgba(146,64,14,.16);line-height:1.34;color:#1c1917;font-weight:600}
@@ -509,6 +509,21 @@ svg.qg text{font-family:'Assist',"Segoe UI",sans-serif}
 
 /* כפתור מצב חופשי במעבדות */
 #klab .freeb{background:#fff;color:#1e3a8a;border:2px dashed #1e40af;font-weight:800}
+
+/* ===== סבב תיקונים 6.12.2026 (סבב שני) ===== */
+/* הסיפור תמיד בשכבה הקדמית, מעל בועות דיבור ודמויות */
+:is(#stage,.pvst) .storybox{z-index:70}
+:is(#stage,.pvst) .storybtn{z-index:30}
+/* שקף 4: הדגשת החלק שמוסבר עכשיו */
+.cpart.hl{border:5px solid var(--c);padding:0 11px 3px;background:#fff;box-shadow:0 6px 16px rgba(30,41,90,.25);z-index:6}
+.cpart small{font-size:22px}
+/* כפתור סרטון קטן */
+.ytbtn.sm{font-size:24px;padding:4px 20px 6px;box-shadow:0 5px 12px rgba(185,28,28,.28)}
+/* כפתורי עצירה והפעלה מחדש באנימציות: קטנים, בצד */
+.bgb.sm{font-size:22px;line-height:1.25;padding:0 12px 2px;border-width:2px;border-radius:18px;min-width:40px}
+.miceosvg{pointer-events:none}
+.hd .st .dot{margin:0 10px}
+.hd .st b{font-weight:800;color:#9f1239}
 
 /* labphone.css: a lab on a student's phone (rules 39-40). Loaded last, only in the exported pages. Generic. */
 html,body.labphone{margin:0;padding:0;background:#fff;-webkit-text-size-adjust:100%}

@@ -443,7 +443,7 @@ Kit.lab('buildcell',{t:'🧩 בנו חיידק',sub:'בוחרים שם של חל
   const g=S('g',{},svg),hit={};const H=(k,el)=>{el.dataset.k=k;el.style.cursor='pointer';(hit[k]=hit[k]||[]).push(el);return el;};
   H('caps',S('rect',{x:110,y:120,width:600,height:300,rx:150,fill:'#f0fdf4',stroke:'#86efac','stroke-width':16,'stroke-dasharray':'2 0'},g));
   /* ריסים */
-  const pg=S('g',{},g);for(let i=0;i<9;i++){const x=200+i*52;[[150,128],[390,412]].forEach(([y1,y2])=>{H('pili',S('line',{x1:x,y1,x2:x+(i%2?8:-8),y2,stroke:'#6b7280','stroke-width':4},pg));H('pili',S('line',{x1:x,y1,x2:x,y2,stroke:'transparent','stroke-width':16},pg));});}
+  const pg=S('g',{},g);for(let i=0;i<9;i++){const x=200+i*52;[[150,92],[390,448]].forEach(([y1,y2])=>{H('pili',S('line',{x1:x,y1,x2:x+(i%2?8:-8),y2,stroke:'#6b7280','stroke-width':4},pg));H('pili',S('line',{x1:x,y1,x2:x,y2,stroke:'transparent','stroke-width':16},pg));});}
   H('wall',S('rect',{x:150,y:150,width:520,height:240,rx:120,fill:'none',stroke:'#b45309','stroke-width':14},g));
   H('cyt',S('rect',{x:172,y:172,width:476,height:196,rx:98,fill:'#fff7ed',stroke:'none'},g));
   H('mem',S('rect',{x:172,y:172,width:476,height:196,rx:98,fill:'none',stroke:'#0369a1','stroke-width':6},g));
@@ -453,7 +453,7 @@ Kit.lab('buildcell',{t:'🧩 בנו חיידק',sub:'בוחרים שם של חל
   [[230,230],[250,320],[280,200],[560,210],[590,300],[540,340],[290,340],[600,250],[220,280]].forEach(([x,y])=>{H('rib',S('circle',{cx:x,cy:y,r:7,fill:'#6d28d9'},g));H('rib',S('circle',{cx:x,cy:y,r:14,fill:'transparent'},g));});
   H('flag',S('path',{d:'M668 270 C700 240 720 300 750 270 S790 240 812 262',fill:'none',stroke:'#334155','stroke-width':5},g));
   H('flag',S('path',{d:'M668 270 C700 240 720 300 750 270 S790 240 812 262',fill:'none',stroke:'transparent','stroke-width':18},g));
-  const LP={caps:[120,62,140,150],wall:[300,62,300,151],mem:[490,62,490,174],pili:[680,62,616,132],flag:[730,350,760,268],cyt:[200,484,290,340],dna:[420,484,420,318],rib:[630,484,590,302]};
+  const LP={caps:[120,46,140,150],wall:[330,46,330,151],mem:[486,46,486,174],pili:[690,46,616,96],flag:[730,350,760,268],cyt:[200,484,290,340],dna:[420,484,420,318],rib:[630,484,590,302]};
   const labels=S('g',{},svg);
   const info=msgBox(api,side,'בחרו שם של חלק.','');const pool=api.el('div','pool');side.appendChild(pool);
   shuffle(PARTS).forEach(p=>{const b=api.el('button','src',p.n.replace('DNA','<bdi>DNA</bdi>'));b.dataset.k=p.k;pool.appendChild(b);
