@@ -242,7 +242,7 @@ body:has(#klab.show) #nav #nextB::before{content:"המשך "}
 #tzoom{position:absolute;inset:0;z-index:60;background:rgba(15,23,42,.82);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;cursor:zoom-out}
 #tzoom .zb{display:flex;align-items:center;justify-content:center;background:#fff;border-radius:18px;overflow:hidden}
 #tzoom .zb>*{flex:none}
-#tzoom p{color:#fff;font:700 24px 'Assist',sans-serif;margin:0}
+#tzoom>p{color:#fff;font:700 24px 'Assist',sans-serif;margin:0}
 .zhint{font-size:24px;font-weight:700;color:#475569}
 
 /* גרפים ותרשימים ב-SVG */
@@ -568,7 +568,6 @@ svg.tlinks{pointer-events:none}
 .tbx.card2 .crow{display:flex;gap:18px;align-items:center}
 .tbx.card2 .crow p{flex:1}
 .tbx.card2 .crow img.inl{flex:none;margin:0}
-:is(#stage,.pvst) .slide.revealed .storybtn[data-story="marshall"]{opacity:0;pointer-events:none}
 .tbx.mcap{font-size:25px !important}
 /* תחנות 4-5 */
 .tbx.cmt{display:flex;gap:10px;align-items:center;background:#fff7ed;border:2px solid #fdba74;border-radius:16px;padding:4px 14px 4px 10px;box-shadow:0 4px 12px rgba(154,52,18,.1);color:#1c1917;font-weight:600}
@@ -611,6 +610,28 @@ svg.tlinks{pointer-events:none}
 .ch29 img{display:block}
 .ch29l{position:relative;height:30px}.ch29l span{position:absolute;top:0;transform:translateX(-50%);font-size:24px;font-weight:700;white-space:nowrap;color:#0f172a}
 .ch29t{position:absolute;top:0;text-align:center;font-size:24px;font-weight:700;white-space:nowrap;color:#0f172a}
+
+/* ===== סבב הערות 1 (6.12.2026) ===== */
+/* שכבות: בועת הדיבור בשכבה התחתונה, וכל חלון שנפתח (סיפור, כללים מולקולריים) מעליה ומסתיר אותה */
+.slide .say{z-index:6}
+.slide .free.storybox{z-index:60}
+.slide .free.storybtn{z-index:61}
+/* פריט שעוד לא נחשף לא לוכד לחיצות (חלונית ההסבר הסתירה את כפתור הסיפור בשקף 5) */
+.slide .f:not(.on){pointer-events:none}
+/* שאלה כללית (שקפים 17-19): ריבוע ירוק שנפתח בלחיצה, בלי תשובות */
+.tbx.gbox{background:#f0fdf4;border:3px solid #86efac;border-radius:18px;padding:12px 20px 14px;line-height:1.32;color:#14213d;font-weight:600;box-shadow:0 8px 20px rgba(21,128,61,.12)}
+.tbx.gbox b{font-weight:800;color:#0f172a}
+.tbx.gbox p{margin:0}
+.tbx.redline{font-weight:800}
+.storybtn.narrow{white-space:normal;width:236px;text-align:center;font-size:24px;line-height:1.15;padding:6px 12px 8px}
+.tbx.card2 ol.endosteps{margin:2px 0 0;padding-right:34px}.tbx.card2 ol.endosteps li{margin:6px 0}
+/* כפתור הסיפור שמעל התיבה הפתוחה מוסתר בזמן שהיא פתוחה (בתיבה יש כפתור סגירה), כדי שלא יכסה את הטקסט */
+.slide:has(.storybox.open) .storybtn.narrow,.slide:has(.storybox.open) .storybtn.deep{visibility:hidden}
+:is(#stage,.pvst) .say.tint{background:rgba(219,234,254,.88)}
+:is(#stage,.pvst) .say.tint svg.tl polygon{fill:rgba(219,234,254,.88)}
+.slide .f:not(.on) *{pointer-events:none !important}
+/* איור SVG שנפתח בהגדלה: לחיץ, עם צל */
+.svgz{background:#fff;border-radius:16px;box-shadow:0 8px 20px rgba(30,41,90,.12);overflow:hidden}
 
 /* labphone.css: a lab on a student's phone (rules 39-40). Loaded last, only in the exported pages. Generic. */
 html,body.labphone{margin:0;padding:0;background:#fff;-webkit-text-size-adjust:100%}
