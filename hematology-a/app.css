@@ -581,6 +581,13 @@ svg .fl.on .fpath.dash{stroke-dashoffset:0}
 #klab .side img.labchar{float:left;height:96px;width:auto;margin:-4px 0 4px 8px;filter:drop-shadow(0 4px 6px rgba(0,0,0,.18))}
 #klab svg.labsvg{background:radial-gradient(ellipse at 60% 30%,#fff 0%,#fff7f7 60%,#fdf2f8 100%);border-radius:22px;box-shadow:inset 0 0 0 2px #fde2e4}
 
+/* ---- סבב 2: חלון גדול שנפתח ונסגר בקליק ---- */
+#stage .ovl{background:#fff;border:3px solid #475569;border-radius:22px;box-shadow:0 14px 44px rgba(15,23,42,.28)}
+#stage .ovltitle h3{margin:0}
+#stage .pathovl h3{margin:14px 24px 4px;font-size:32px;color:#111827;text-align:center}
+#stage .pathovl svg{display:block;width:1200px;height:560px;margin:0 auto}
+#stage .wrapx:has(.ovl){z-index:60}
+
 #stage section[data-src="q1"] .xp.qx:not(.min){top:440px;bottom:auto;height:auto;max-height:270px;left:36px;right:36px}
 #stage section[data-src="q2"] .xp.qx:not(.min){top:440px;bottom:auto;height:auto;max-height:270px;left:36px;right:36px}
 #stage section[data-src="q3"] .xp.qx:not(.min){top:440px;bottom:auto;height:auto;max-height:270px;left:36px;right:36px}
