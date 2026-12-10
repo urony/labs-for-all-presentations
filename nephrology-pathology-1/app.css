@@ -513,6 +513,46 @@ mark{background:#fef08a;padding:0 4px;border-radius:4px;color:inherit}
 #stage .xp.qx .why{font-size:1em}
 #stage .xp.qx .why .wn{font-size:.85em}
 
+/* enrichment version 10.12.2026: live scenes */
+.slide .scene{position:absolute}
+.slide .scene canvas{position:absolute;left:0;top:0;width:100%;height:100%}
+.slide .stm{position:absolute;width:0;height:0;overflow:hidden}
+.slide .lcap{position:absolute;box-sizing:border-box;direction:rtl;font-size:28px;font-weight:700;line-height:1.3;color:#0f172a;
+  background:#f8fafc;border:2px solid #cbd5e1;border-right:10px solid #0b4a7a;border-radius:14px;padding:8px 18px;display:none}
+.slide .lcap.in{display:block;animation:lcapin .4s ease}
+@keyframes lcapin{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+.slide .llab{position:absolute;direction:rtl;font-size:24px;font-weight:700;color:#0f172a;background:rgba(255,255,255,.88);border-radius:10px;padding:2px 10px;white-space:nowrap;line-height:1.2}
+.slide .llab.soft{color:#475569;background:none}
+.slide .llab.hot{color:#9a3412;border:2px solid #ea580c;background:#fff}
+.slide .llab.bad{color:#334155;border:2px solid #475569;background:#fff}
+/* concentration gauge */
+.slide .gauge{position:absolute;direction:rtl;text-align:center}
+.slide .gauge b{display:block;font-size:24px;line-height:1.2;color:#0f172a;margin-bottom:10px}
+.slide .gbar{position:relative;margin:0 auto 0 0;width:60px;height:300px;background:#f1f5f9;border:3px solid #475569;border-radius:12px;overflow:visible}
+.slide .gfill{position:absolute;left:3px;right:3px;bottom:3px;height:28%;background:#2563eb;border-radius:8px;transition:height 1.2s ease,background .6s}
+.slide .gauge.over .gfill{background:#b45309}
+.slide .gline{position:absolute;left:-10px;right:-14px;bottom:60%;border-top:4px dashed #b91c1c}
+.slide .gline span{position:absolute;left:78px;top:-17px;font-size:24px;font-weight:700;color:#b91c1c;white-space:nowrap}
+.slide .legend{position:absolute;direction:rtl;display:flex;gap:34px;font-size:26px;color:#0f172a}
+.slide .legend i{display:inline-block;width:18px;height:18px;border-radius:50%;margin-left:8px;vertical-align:-1px}
+.slide .legend i.dia{border-radius:0;transform:rotate(45deg) scale(.85);background:#f8fafc;border:2.5px solid #92400e}
+/* causes of pre-renal */
+.slide .causes{position:absolute;direction:rtl;background:#fff;border:2.5px solid #dc2626;border-radius:16px;padding:8px 14px;display:flex;flex-direction:column;gap:2px;font-size:26px}
+.slide .causes b{color:#991b1b;font-size:26px}
+/* symptoms on the body */
+.slide .cd.sym{padding:8px 14px}
+.slide .cd.sym b{font-size:28px}
+.slide .cd.sym p{line-height:1.25}
+.slide .symlines{position:absolute;pointer-events:none;overflow:visible}
+.slide .symlines line{stroke:#7c3aed;stroke-width:3;stroke-dasharray:7 6}
+.slide .symlines circle.pt{fill:#fff;stroke:#7c3aed;stroke-width:5}
+.slide .symlines g.on circle.pt{animation:ptpulse 1.6s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes ptpulse{0%,100%{transform:scale(1)}50%{transform:scale(1.35)}}
+@media (prefers-reduced-motion: reduce){.slide .symlines g.on circle.pt{animation:none}}
+/* part 2 */
+.slide .scene .pic{position:absolute}
+.slide .painglow{position:absolute;border-radius:50%;background:radial-gradient(closest-side,rgba(239,68,68,.95),rgba(239,68,68,.55) 45%,rgba(239,68,68,0));opacity:0;pointer-events:none;mix-blend-mode:multiply}
+
 /* labphone.css: a lab on a student's phone (rules 39-40). Loaded last, only in the exported pages. Generic. */
 html,body.labphone{margin:0;padding:0;background:#fff;-webkit-text-size-adjust:100%}
 body.labphone #stage{position:static;width:auto;height:auto;transform:none;overflow:visible}

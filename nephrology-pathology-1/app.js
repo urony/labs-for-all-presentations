@@ -727,3 +727,747 @@ Kit.lab('shift',{t:'🩺 משמרת: מאבחנים ומטפלים',sub:'לכל 
   P.cases(main,api,[mk('🩺 מה האבחנה?',S.dx,S.dxok,1,'איך מוכיחים? ←'),mk('🔬 איך מוכיחים?',S.pr,S.prok,2,'איך מטפלים? ←'),mk('💊 איך מטפלים?',S.tx,S.txok,3)],
     w=>{w.innerHTML=`<div class="box g">✅ סיימתם את ${S.who}.<br><b>אבחנה:</b> ${S.dx.find(x=>!x[1])[0]}.<br><b>הוכחה:</b> ${S.pr.find(x=>!x[1])[0]}.<br><b>טיפול:</b> ${S.tx.find(x=>!x[1])[0]}.</div>`;});}});
 })();
+
+;
+/* נפרולוגיה פתולוגיה, גרסת העשרה (10.12.2026). סצנות חיות שמתקדמות עם הקליקר.
+   מבוסס על המנגנון של האנדוקרינולוגיה (scenes.js): סצנה = <div class="scene" data-scene="שם" data-init="0">,
+   סמני שלב = <i class="f stm" data-o="k" data-st="מצב"></i>. הקליקר מדליק סמן, והסצנה מקבלת data-state של הסמן האחרון הדלוק.
+   אחורה בקליקר מחזיר את המצב הקודם. כיתוב לכל מצב: <div class="lcap" data-s="מצב">. נקרא רק בשקף הפעיל. */
+(function(){
+'use strict';
+const stage=document.getElementById('stage');if(!stage)return;
+const REG={};const LIVE=window.LIVE={def(n,o){REG[n]=o;}};
+function upd(sec){if(!sec)return;
+  const marks=[...sec.querySelectorAll('.stm')].sort((a,b)=>(+a.dataset.o)-(+b.dataset.o));
+  sec.querySelectorAll('.scene').forEach(sc=>{let st=sc.dataset.init||'0';
+    marks.forEach(m=>{if(m.classList.contains('on'))st=m.dataset.st;});
+    sec.querySelectorAll('.lcap').forEach(c=>c.classList.toggle('in',c.dataset.s===st));
+    const prev=sc.dataset.state;if(prev===st)return;sc.dataset.state=st;
+    const r=REG[sc.dataset.scene];if(r&&r.state)try{r.state(sc,st,prev);}catch(e){console.error(e);}});}
+new MutationObserver(ms=>{const s=new Set();ms.forEach(m=>{const sec=m.target.closest&&m.target.closest('section.slide');if(sec)s.add(sec);});s.forEach(upd);})
+  .observe(stage,{subtree:true,attributes:true,attributeFilter:['class'],attributeOldValue:false});
+function initAll(sec){sec.querySelectorAll('.scene').forEach(sc=>{const r=REG[sc.dataset.scene];if(r&&r.init&&!sc._init){sc._init=1;try{r.init(sc);}catch(e){console.error(e);}}});}
+stage.addEventListener('deck:slide',e=>{const s=e.detail.slide;if(!s)return;
+  stage.querySelectorAll('section.slide .scene.live').forEach(sc=>{if(!s.contains(sc))sc.classList.remove('live');});
+  initAll(s);s.querySelectorAll('.scene').forEach(sc=>sc.classList.add('live'));upd(s);});
+if(window.Deck&&Deck.cleaners)Deck.cleaners.push(root=>root.querySelectorAll('.scene').forEach(sc=>{sc.removeAttribute('data-state');sc.classList.remove('live');sc.querySelectorAll('canvas').forEach(c=>{const x=c.getContext('2d');x&&x.clearRect(0,0,c.width,c.height);});}));
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function loop(sc,draw){let last=0;function f(t){if(!sc.isConnected)return;requestAnimationFrame(f);if(!sc.classList.contains('live'))return;
+  const dt=Math.min(50,last?t-last:16)/16.67;last=t;draw(still?0:dt,t);}requestAnimationFrame(f);}
+const ease=(a,b,k)=>a+(b-a)*k;
+const rnd=(a,b)=>a+Math.random()*(b-a);
+Object.assign(LIVE,{loop,ease,rnd,still});   /* live2.js uses the same helpers */
+
+/* ---------- 1. ממומס לאבן: שתן זורם בצינורית מאספת (מימין לשמאל) ---------- */
+LIVE.def('stone',{init(sc){
+  const cv=sc.querySelector('canvas'),g=cv.getContext('2d'),W=cv.width,H=cv.height;
+  const top=70,bot=H-70;   // דופן הצינורית
+  const S={tint:0,speed:2.2,n:26,ions:[],cr:[],stone:null,P:{}};sc._S=S;
+  const P={ /* tint 0 = מדולל, 1 = מרוכז; n = מספר היונים; speed; crystals: מספר גבישים חופשיים ורדיוס יעד; wash = גבישים נשטפים */
+    '0':{tint:0,speed:2.4,n:24,cn:0,cr:0},
+    '1':{tint:1,speed:.9,n:96,cn:0,cr:0},
+    '2':{tint:1,speed:.9,n:84,cn:9,cr:10},
+    '3':{tint:1,speed:.9,n:70,cn:9,cr:17},
+    '4':{tint:1,speed:.9,n:66,cn:3,cr:32,clump:1},
+    '5':{tint:1,speed:.9,n:66,cn:0,cr:0,stone:44},
+    '6':{tint:0,speed:3.2,n:24,cn:6,cr:10,wash:1,stone:44}};
+  const ion=()=>({x:rnd(0,W),y:rnd(top+14,bot-14),k:Math.random()<.5?0:1,ph:rnd(0,6.3)});
+  S.set=st=>{const p=P[st]||P['0'];S.P=p;
+    while(S.ions.length<p.n)S.ions.push(ion());S.ions.length=p.n;
+    if(S.cr.length!==p.cn||!!p.clump!==!!S.clump){S.clump=!!p.clump;S.cr=[];
+      for(let i=0;i<p.cn;i++)S.cr.push({x:p.clump?W*(.25+i*.25):rnd(W*.08,W*.92),y:p.clump?(top+bot)/2+rnd(-40,40):rnd(top+30,bot-30),r:p.clump?12:2,a:rnd(0,6.3),out:0});}
+    S.stone=p.stone?(S.stone||{x:W*.42,r:6}):null;};
+  S.set(sc.dataset.state||'0');
+  const crystal=(x,y,r,a,clump)=>{g.save();g.translate(x,y);g.rotate(a);
+    const n=clump?3:1;for(let j=0;j<n;j++){const ox=clump?Math.cos(j*2.1)*r*.45:0,oy=clump?Math.sin(j*2.1)*r*.45:0,rr=clump?r*.62:r;
+      g.beginPath();g.moveTo(ox,oy-rr);g.lineTo(ox+rr*.8,oy);g.lineTo(ox,oy+rr);g.lineTo(ox-rr*.8,oy);g.closePath();
+      g.fillStyle='#f8fafc';g.fill();g.lineWidth=2.5;g.strokeStyle='#92400e';g.stroke();
+      g.beginPath();g.moveTo(ox-rr*.8,oy);g.lineTo(ox+rr*.8,oy);g.moveTo(ox,oy-rr);g.lineTo(ox,oy+rr);g.lineWidth=1.2;g.stroke();}
+    g.restore();};
+  loop(sc,(dt,t)=>{const p=S.P;S.tint=ease(S.tint,p.tint,.04*Math.max(dt,.5));S.speed=ease(S.speed,p.speed,.05*Math.max(dt,.5));
+    g.clearRect(0,0,W,H);
+    // דופן: תאי אפיתל
+    for(const y0 of [0,bot]){g.fillStyle='#fde2e4';g.fillRect(0,y0,W,top);
+      g.strokeStyle='#e8a0a8';g.lineWidth=2;for(let x=0;x<W;x+=48){g.strokeRect(x+2,y0+(y0?4:4),44,top-8);}
+      g.fillStyle='#be7680';for(let x=24;x<W;x+=48){g.beginPath();g.arc(x,y0+top/2,7,0,6.3);g.fill();}}
+    // חלל הצינורית: צבע השתן לפי הריכוז
+    const k=S.tint;g.fillStyle=`rgb(${Math.round(254-4*k)},${Math.round(252-40*k)},${Math.round(232-150*k)})`;g.fillRect(0,top,W,bot-top);
+    // יונים
+    S.ions.forEach(o=>{o.x-=S.speed*dt*(1+.2*Math.sin(o.ph));o.ph+=.03*dt;o.y+=Math.sin(o.ph)*.35*dt;
+      if(o.y<top+10)o.y=top+10;if(o.y>bot-10)o.y=bot-10;
+      if(o.x<-10){o.x=W+rnd(0,40);o.y=rnd(top+14,bot-14);}
+      // נצמדים לגביש או לאבן
+      if(dt){for(const c of S.cr){if(!c.out&&Math.hypot(o.x-c.x,o.y-c.y)<c.r+8&&c.r<p.cr){o.x=W+rnd(0,60);break;}}}
+      g.beginPath();g.arc(o.x,o.y,o.k?5:6.5,0,6.3);g.fillStyle=o.k?'#16a34a':'#2563eb';g.fill();g.lineWidth=1.5;g.strokeStyle='#fff';g.stroke();});
+    // גבישים חופשיים
+    S.cr.forEach(c=>{c.r=ease(c.r,p.cr||c.r,.03*Math.max(dt,.5));c.a+=.004*dt;
+      if(p.wash){c.x-=S.speed*1.05*dt;if(c.x<-40)c.out=1;}else{c.x-=.18*dt;if(c.x<-30)c.x=W+30;}
+      if(!c.out)crystal(c.x,c.y,c.r,c.a,S.clump);});
+    // אבן שעוגנה לדופן התחתונה
+    if(S.stone){const s=S.stone;s.r=ease(s.r,p.stone,.02*Math.max(dt,.5));
+      const cx=s.x,cy=bot-s.r*.55;g.save();g.beginPath();
+      for(let i=0;i<14;i++){const a=i/14*6.283,rr=s.r*(i%2?1:.82);g.lineTo(cx+Math.cos(a)*rr,cy+Math.sin(a)*rr*.8);}
+      g.closePath();g.fillStyle='#d6b98c';g.fill();g.lineWidth=3;g.strokeStyle='#78350f';g.stroke();g.restore();
+      g.fillStyle='#78350f';g.font='bold 24px "Segoe UI",Calibri,sans-serif';g.textAlign='center';g.fillText('אבן',cx,cy-s.r-8);}
+  });
+  const bar=sc.querySelector('.gfill');S.bar=bar;
+},state(sc,st){const S=sc._S;if(!S)return;S.set(st);const lv={'0':28,'6':22}[st]||82;const b=sc.querySelector('.gfill');if(b)b.style.height=lv+'%';
+  sc.querySelector('.gauge').classList.toggle('over',lv>60);}});
+
+/* ---------- 2. טרום כלייתי: דם בעורקיק המביא, פקעית, עורקיק מוציא; תסנין בצינורית; טיפות שתן ---------- */
+LIVE.def('prerenal',{init(sc){
+  const cv=sc.querySelector('canvas'),g=cv.getContext('2d'),W=cv.width,H=cv.height;
+  const P={ // inflow: כמה דם נכנס; aff/eff: רוחב העורקיקים; press: לחץ הסינון 0..1; dmg: פגיעה בצינורית; cr: קריאטינין בדם 0..1
+    '0':{inflow:1,aff:26,eff:20,press:.9,dmg:0,cr:.18},
+    '1':{inflow:.38,aff:26,eff:20,press:.9,dmg:0,cr:.18},
+    '2':{inflow:.38,aff:26,eff:20,press:.4,dmg:0,cr:.25},
+    '3':{inflow:.38,aff:36,eff:11,press:.68,dmg:0,cr:.3},
+    '4':{inflow:.3,aff:36,eff:11,press:.38,dmg:0,cr:.8},
+    '5':{inflow:.3,aff:36,eff:11,press:.3,dmg:1,cr:.95}};
+  const S={v:Object.assign({},P['0']),p:P['0'],blood:[],fil:[],drops:[],acc:0,acc2:0};sc._S=S;
+  S.set=st=>{S.p=P[st]||P['0'];};S.set(sc.dataset.state||'0');
+  // מסלולים (בפיקסלים של הקנבס 1200x470)
+  const G={x:600,y:205,r:62};                                   // הפקעית
+  const aff=t=>({x:ease(1180,G.x+G.r-6,t),y:ease(300,G.y+14,t)}); // עורקיק מביא, מימין
+  const eff=t=>({x:ease(G.x-G.r+6,40,t),y:ease(G.y+14,300,t)});   // עורקיק מוציא, לשמאל
+  const tub=[[G.x,G.y+G.r+30],[G.x,G.y+G.r+90],[470,G.y+G.r+150],[300,G.y+G.r+150],[230,H-40]]; // צינורית: מטה ושמאלה
+  const along=(pts,t)=>{let L=[],tot=0;for(let i=1;i<pts.length;i++){const d=Math.hypot(pts[i][0]-pts[i-1][0],pts[i][1]-pts[i-1][1]);L.push(d);tot+=d;}
+    let s=t*tot;for(let i=0;i<L.length;i++){if(s<=L[i]){const k=s/L[i];return{x:ease(pts[i][0],pts[i+1][0],k),y:ease(pts[i][1],pts[i+1][1],k)};}s-=L[i];}return{x:pts[pts.length-1][0],y:pts[pts.length-1][1]};};
+  const vessel=(f,w,col)=>{g.beginPath();for(let i=0;i<=30;i++){const q=f(i/30);i?g.lineTo(q.x,q.y):g.moveTo(q.x,q.y);}g.lineCap='round';g.lineWidth=w+8;g.strokeStyle='#7f1d1d';g.stroke();g.lineWidth=w;g.strokeStyle=col;g.stroke();};
+  loop(sc,(dt)=>{const v=S.v,p=S.p,k=.05*Math.max(dt,.5);for(const key in p)v[key]=ease(v[key],p[key],k);
+    g.clearRect(0,0,W,H);
+    // צינורית
+    g.beginPath();tub.forEach((q,i)=>i?g.lineTo(q[0],q[1]):g.moveTo(q[0],q[1]));g.lineJoin='round';g.lineCap='round';
+    g.lineWidth=46;g.strokeStyle=v.dmg>.5?'#94a3b8':'#f9a8b4';g.stroke();g.lineWidth=28;g.strokeStyle='#fefce8';g.stroke();
+    if(v.dmg>.05){g.globalAlpha=v.dmg;g.strokeStyle='#475569';g.lineWidth=3;for(let i=0;i<6;i++){const q=along(tub,.15+i*.13);g.beginPath();g.moveTo(q.x-14,q.y-14);g.lineTo(q.x+14,q.y+14);g.moveTo(q.x+14,q.y-14);g.lineTo(q.x-14,q.y+14);g.stroke();}g.globalAlpha=1;}
+    // כוס באומן
+    g.beginPath();g.arc(G.x,G.y+8,G.r+34,0,Math.PI*2);g.fillStyle='#fefce8';g.fill();g.lineWidth=10;g.strokeStyle='#f9a8b4';g.stroke();
+    // עורקיקים
+    vessel(aff,v.aff,'#ef4444');vessel(eff,v.eff,'#ef4444');
+    // פקעית: סליל נימים
+    g.lineWidth=12;g.strokeStyle='#dc2626';g.beginPath();for(let i=0;i<=80;i++){const a=i/80*Math.PI*5;const rr=G.r*(.35+.6*Math.abs(Math.sin(i/80*Math.PI*2.5)));const x=G.x+Math.cos(a)*rr*.8,y=G.y+Math.sin(a)*rr*.75;i?g.lineTo(x,y):g.moveTo(x,y);}g.stroke();
+    // דם: חלקיקים בעורקיק המביא, דרך הפקעית, ובעורקיק המוציא
+    S.acc+=v.inflow*.45*dt;S.acc2+=v.press*v.press*.22*dt;while(S.acc2>=1){S.acc2--;S.fil.push({t:0});}while(S.acc>=1){S.acc--;S.blood.push({t:0,seg:0,o:rnd(-.35,.35)});}
+    S.blood=S.blood.filter(b=>{b.t+=(b.seg==1?.02:b.seg==2?.018:.011)*dt;if(b.t>=1){b.t=0;b.seg++;}
+      if(b.seg>2)return false;let q;
+      if(b.seg==0){q=aff(b.t);q.y+=b.o*v.aff*.8;}else if(b.seg==1){const a=b.t*Math.PI*5;const rr=G.r*(.35+.6*Math.abs(Math.sin(b.t*Math.PI*2.5)));q={x:G.x+Math.cos(a)*rr*.8,y:G.y+Math.sin(a)*rr*.75};}else{q=eff(b.t);q.y+=b.o*v.eff*.8;}
+      g.beginPath();g.arc(q.x,q.y,7,0,6.3);g.fillStyle='#991b1b';g.fill();g.lineWidth=1.5;g.strokeStyle='#fff';g.stroke();return true;});
+    // תסנין שזורם בצינורית ונהיה שתן
+    S.fil=S.fil.filter(f=>{f.t+=.009*dt;if(f.t>=1){S.drops.push({y:0});return false;}const q=along(tub,f.t);
+      g.beginPath();g.arc(q.x,q.y,6,0,6.3);g.fillStyle='#ca8a04';g.fill();return true;});
+    // טיפות שתן
+    S.drops=S.drops.filter(d=>{d.y+=1.6*dt;const x=tub[4][0],y=tub[4][1]+14+d.y;if(y>H)return false;
+      g.beginPath();g.moveTo(x,y-11);g.quadraticCurveTo(x+9,y+4,x,y+8);g.quadraticCurveTo(x-9,y+4,x,y-11);g.fillStyle='#eab308';g.fill();return true;});
+    // מד לחץ הסינון
+    const mx=G.x,my=48,mr=40;g.beginPath();g.arc(mx,my+20,mr,Math.PI,0);g.lineWidth=12;g.strokeStyle='#e2e8f0';g.stroke();
+    g.beginPath();g.arc(mx,my+20,mr,Math.PI,Math.PI+Math.PI*v.press);g.strokeStyle=v.press<.5?'#dc2626':v.press<.75?'#d97706':'#16a34a';g.stroke();
+    const an=Math.PI+Math.PI*v.press;g.beginPath();g.moveTo(mx,my+20);g.lineTo(mx+Math.cos(an)*(mr-6),my+20+Math.sin(an)*(mr-6));g.lineWidth=4;g.strokeStyle='#0f172a';g.stroke();
+    // קריאטינין בדם
+    const cx=60,cy=40,cw=26,ch=150;g.fillStyle='#f1f5f9';g.fillRect(cx,cy,cw,ch);g.strokeStyle='#475569';g.lineWidth=2;g.strokeRect(cx,cy,cw,ch);
+    g.fillStyle=v.cr>.5?'#dc2626':'#64748b';g.fillRect(cx+3,cy+ch-ch*v.cr+3,cw-6,ch*v.cr-6);
+  });
+},state(sc,st){if(sc._S)sc._S.set(st);}});
+})();
+
+;
+/* נפרולוגיה פתולוגיה, גרסת העשרה (10.12.2026), חלק 2: שאר הסצנות החיות. אותו מנגנון כמו live.js
+   (סמני שלב, data-state, כיתוב לכל מצב). כל הציורים סכמטיים, לא בקנה מידה. */
+(function(){
+'use strict';
+const L=window.LIVE;if(!L||!L.loop)return;
+const loop=L.loop,ease=L.ease,rnd=L.rnd;
+const FONT=s=>`bold ${s}px "Segoe UI",Calibri,Arial,sans-serif`;
+function T(g,t,x,y,s,c,al){g.save();g.font=FONT(s||24);g.direction='rtl';g.textAlign=al||'center';g.fillStyle=c||'#0f172a';g.fillText(t,x,y);g.restore();}
+function dot(g,x,y,r,f,s,w){g.beginPath();g.arc(x,y,r,0,6.2832);if(f){g.fillStyle=f;g.fill();}if(s){g.lineWidth=w||1.5;g.strokeStyle=s;g.stroke();}}
+function line(g,pts,w,c,dash){g.save();g.beginPath();pts.forEach((q,i)=>i?g.lineTo(q[0],q[1]):g.moveTo(q[0],q[1]));g.lineWidth=w;g.strokeStyle=c;g.lineCap='round';g.lineJoin='round';if(dash)g.setLineDash(dash);g.stroke();g.restore();}
+function tube(g,pts,w,wall,cw,ci){line(g,pts,w+2*wall,cw);line(g,pts,w,ci);}
+function rr(g,x,y,w,h,r,f,s,lw){g.beginPath();g.moveTo(x+r,y);g.arcTo(x+w,y,x+w,y+h,r);g.arcTo(x+w,y+h,x,y+h,r);g.arcTo(x,y+h,x,y,r);g.arcTo(x,y,x+w,y,r);g.closePath();if(f){g.fillStyle=f;g.fill();}if(s){g.lineWidth=lw||2;g.strokeStyle=s;g.stroke();}}
+function ell(g,x,y,rx,ry,f,s,lw){g.beginPath();g.ellipse(x,y,Math.max(1,rx),Math.max(1,ry),0,0,6.2832);if(f){g.fillStyle=f;g.fill();}if(s){g.lineWidth=lw||2;g.strokeStyle=s;g.stroke();}}
+function mix(a,b,k){const p=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)),A=p(a),B=p(b);return 'rgb('+A.map((v,i)=>Math.round(v+(B[i]-v)*k)).join(',')+')';}
+function bez(p0,p1,p2,p3,n){const o=[];for(let i=0;i<=n;i++){const t=i/n,u=1-t;o.push([u*u*u*p0[0]+3*u*u*t*p1[0]+3*u*t*t*p2[0]+t*t*t*p3[0],u*u*u*p0[1]+3*u*u*t*p1[1]+3*u*t*t*p2[1]+t*t*t*p3[1]]);}return o;}
+function mk(pts){const Ls=[];let tot=0;for(let i=1;i<pts.length;i++){const d=Math.hypot(pts[i][0]-pts[i-1][0],pts[i][1]-pts[i-1][1]);Ls.push(d);tot+=d;}
+  const cum=[0];Ls.forEach(d=>cum.push(cum[cum.length-1]+d));
+  return{pts,tot,tv:i=>cum[i]/tot,at(t){t=Math.max(0,Math.min(1,t));let s=t*tot;for(let i=0;i<Ls.length;i++){if(s<=Ls[i]||i===Ls.length-1){const k=Ls[i]?Math.min(1,s/Ls[i]):0;
+    return{x:ease(pts[i][0],pts[i+1][0],k),y:ease(pts[i][1],pts[i+1][1],k),a:Math.atan2(pts[i+1][1]-pts[i][1],pts[i+1][0]-pts[i][0])};}s-=Ls[i];}return{x:pts[0][0],y:pts[0][1],a:0};}};}
+const KID=new Path2D('M190,30 C110,30 80,110 95,170 C110,235 170,250 200,235 C225,222 215,195 230,175 C245,155 260,150 255,120 C250,60 240,30 190,30 Z');
+/* כליה (שעועית). השקע (hilum) בצד ימין; flip הופך אותו לשמאל */
+function bean(g,cx,cy,w,h,fill,stroke,flip,lw){g.save();g.translate(cx,cy);const sx=w/173,sy=h/215;g.scale(sx*(flip?-1:1),sy);g.translate(-172,-138);g.fillStyle=fill;g.fill(KID);
+  if(stroke){g.lineWidth=(lw||3)/Math.min(sx,sy);g.strokeStyle=stroke;g.stroke(KID);}g.restore();}
+function bar(g,x0,x1,y,h,v,col,bg){rr(g,x0,y,x1-x0,h,h/2,bg||'#e2e8f0','#475569',2);const w=Math.max(0,Math.min(1,v))*(x1-x0-6);if(w>1)rr(g,x1-3-w,y+3,w,h-6,(h-6)/2,col);}
+function glow(g,t){return .55+.45*Math.sin(t/260);}
+function cvs(sc){const cv=sc.querySelector('canvas');return[cv,cv.getContext('2d'),cv.width,cv.height];}
+function presets(sc,P,extra){const S={p:P[sc.dataset.state||'0']||P['0'],v:{}};for(const k in P['0'])S.v[k]=P['0'][k];sc._S=S;
+  S.set=st=>{S.p=Object.assign({},P['0'],P[st]||{});if(extra)extra(st,S);};S.set(sc.dataset.state||'0');return S;}
+function approach(S,dt,k){const kk=(k||.05)*Math.max(dt,.5);for(const key in S.p){const t=S.p[key];if(typeof t==='number')S.v[key]=ease(S.v[key]==null?t:S.v[key],t,kk);else S.v[key]=t;}}
+const stdState=(sc,st,prev)=>{if(sc._S)sc._S.set(st,prev);};
+
+/* ---------- קריאטינין: שריר ← דם ← פקעית ← שתן, והאיזון ---------- */
+L.def('creat',{init(sc){const[cv,g,W,H]=cvs(sc);
+  const P={'0':{q:.5,ff:1,hl:'m',dmg:0},'1':{hl:'b'},'2':{hl:'k'},'3':{hl:'r'},'4':{q:.25,ff:2.5,hl:'k',dmg:1},'5':{q:.25,hl:'r',dmg:1}};
+  const S=presets(sc,P);
+  const LP=mk([[990,110],[300,110],[252,170],[300,230],[990,230],[1065,170],[990,110]]),tK=LP.tv(2),tM=LP.tv(5);
+  const UP=mk([[252,188],[252,250],[232,320],[222,372]]);
+  const PROD=.15,V=1/240,N0=PROD/(.5*V);
+  Object.assign(S,{d:[],u:[],dr:[],acc:0,inR:PROD,outR:PROD});
+  for(let i=0;i<N0;i++)S.d.push({t:Math.random(),o:rnd(-12,12)});
+  loop(sc,(dt,t)=>{approach(S,dt,.04);const p=S.p,v=S.v,f=dt*(p.ff||1);let made=0,out=0;
+    S.acc+=PROD*f;while(S.acc>=1){S.acc--;made++;S.d.push({t:(tM+rnd(-.012,.012)+1)%1,o:rnd(-12,12)});}
+    S.d=S.d.filter(b=>{const t0=b.t;b.t=(b.t+V*f)%1;const cr=t0<tK&&(b.t>=tK||b.t<t0);if(cr&&Math.random()<p.q){out++;S.u.push({t:0});return false;}return true;});
+    if(f>0){S.inR=ease(S.inR,made/f,.012);S.outR=ease(S.outR,out/f,.012);}
+    g.clearRect(0,0,W,H);
+    tube(g,LP.pts,36,5,'#991b1b','#fee2e2');
+    // שריר
+    g.save();g.globalAlpha=.9;rr(g,1010,40,170,265,18,'#fca5a5','#991b1b',3);g.restore();
+    for(let y=62;y<300;y+=22)line(g,[[1025,y],[1165,y+6]],4,'#b91c1c');
+    T(g,'שריר',1095,338,26,'#7f1d1d');
+    // כליה
+    g.save();g.globalAlpha=.94;bean(g,180,170,175,235,mix('#f4a6a6','#cbd5e1',v.dmg),'#9f1239');g.restore();
+    dot(g,252,170,20,mix('#dc2626','#94a3b8',v.dmg*.7),'#7f1d1d',2);T(g,'כליה',165,322,26,'#9f1239');
+    tube(g,UP.pts,14,4,'#a16207','#fef3c7');T(g,'שתן',300,392,24,'#854d0e');
+    S.u=S.u.filter(u=>{u.t+=.012*f;if(u.t>=1){S.dr.push({y:0});return false;}const q=UP.at(u.t);dot(g,q.x,q.y,6,'#ea580c','#fff');return true;});
+    S.dr=S.dr.filter(d=>{d.y+=2*f;const y=380+d.y;if(y>H)return false;dot(g,222,y,6,'#ea580c','#fff');return true;});
+    // קריאטינין בדם
+    S.d.forEach(b=>{const q=LP.at(b.t);dot(g,q.x-Math.sin(q.a)*b.o,q.y+Math.cos(q.a)*b.o,6.5,'#ea580c','#fff');});
+    // הדגשה של החלק שמדברים עליו
+    const k=glow(g,t);g.save();g.globalAlpha=k;g.setLineDash([12,8]);g.lineWidth=6;g.strokeStyle='#f59e0b';
+    if(p.hl==='m')rr(g,1000,30,190,285,22,null,'#f59e0b',6);
+    if(p.hl==='k'){g.beginPath();g.arc(190,175,150,0,6.2832);g.stroke();}
+    if(p.hl==='b'){g.beginPath();LP.pts.forEach((q,i)=>i?g.lineTo(q[0],q[1]):g.moveTo(q[0],q[1]));g.lineWidth=46;g.globalAlpha=k*.35;g.setLineDash([]);g.stroke();}
+    if(p.hl==='r')rr(g,320,270,670,160,16,null,'#f59e0b',6);
+    g.restore();
+    if(p.hl==='r')T(g,'נוצר = יוצא',660,184,32,'#065f46');
+    if(p.ff>1){T(g,'⏩ ימים עוברים',660,62,28,'#7c2d12');T(g,'הסינון ירד בחצי: פחות יוצא',660,184,28,'#b91c1c');}
+    // מדדים
+    T(g,'קריאטינין בדם',980,318,26,'#0f172a','right');bar(g,340,820,296,30,S.d.length/(2.6*N0),'#ea580c');
+    const xn=820-3-(1/2.6)*474,x2=820-3-(2/2.6)*474;line(g,[[xn,288],[xn,334]],3,'#0f172a');line(g,[[x2,288],[x2,334]],3,'#b91c1c',[5,4]);
+    T(g,'תקין',xn,284,22,'#0f172a');T(g,'פי 2',x2,284,22,'#b91c1c');
+    T(g,'נוצר בשריר',980,372,26,'#0f172a','right');bar(g,340,820,350,30,S.inR/PROD*.5,'#b91c1c');
+    T(g,'יוצא בשתן',980,424,26,'#0f172a','right');bar(g,340,820,402,30,S.outR/PROD*.5,'#ca8a04');
+  });
+},state:stdState});
+
+/* ---------- עווית כלייתית: אבן תקועה, גלי התכווצות, לחץ, וכאב על הגוף בקצב הגלים ---------- */
+L.def('colic',{init(sc){const[cv,g,W,H]=cvs(sc);const glowEl=sc.querySelector('.painglow');
+  const P={'0':{stuck:0,amp:0,dil:0,pain:0,pass:0},'1':{stuck:1,amp:.3,dil:.25},'2':{stuck:1,amp:1,dil:.35},'3':{stuck:1,amp:1,dil:1},'4':{stuck:1,amp:1,dil:1,pain:1},'5':{stuck:0,amp:.2,dil:0,pain:0,pass:1}};
+  const S=presets(sc,P);const X=150,Y0=150,Y1=470,SY=330;
+  Object.assign(S,{ph:0,bol:[],tr:[],sy:SY,pr:.08,pn:0});
+  loop(sc,(dt,t)=>{approach(S,dt,.03);const p=S.p,v=S.v;
+    // תנועת האבן: תקועה, או יורדת לשלפוחית
+    if(p.pass)S.sy=Math.min(H+30,S.sy+1.3*dt);else S.sy=ease(S.sy,SY,.08*Math.max(dt,.5));
+    const blocked=v.stuck>.5&&S.sy<SY+20;
+    S.ph+=dt/150;if(S.ph>1)S.ph-=1;const end=blocked?S.sy:Y1,wy=Y0+20+S.ph*(end-Y0-20);
+    const str=.35+.45*Math.min(1,v.amp);
+    const hw=y=>{let w=12+(blocked&&y<S.sy?v.dil*16:0);const b=Math.exp(-Math.pow((y-wy)/26,2));return w*(1-str*b);};
+    g.clearRect(0,0,W,H);
+    // כליה, אגן, שופכן
+    bean(g,X,72,150,160,'#f4a6a6','#9f1239');
+    ell(g,X+10,126,22+v.dil*26,16+v.dil*16,'#fde68a','#b45309',3);
+    const L1=[],R1=[];for(let y=Y0-14;y<=Y1;y+=4){const w=hw(y);L1.push([X-w,y]);R1.unshift([X+w,y]);}
+    const poly=(pts,f)=>{g.beginPath();pts.forEach((q,i)=>i?g.lineTo(q[0],q[1]):g.moveTo(q[0],q[1]));g.closePath();g.fillStyle=f;g.fill();};
+    const L2=[],R2=[];for(let y=Y0-14;y<=Y1;y+=4){const w=hw(y)+9;L2.push([X-w,y]);R2.unshift([X+w,y]);}
+    poly(L2.concat(R2),'#b45309');poly(L1.concat(R1),'#fef3c7');
+    // גל ההתכווצות (טבעת סגולה)
+    if(v.amp>.05){g.save();g.globalAlpha=Math.min(1,.4+v.amp);ell(g,X,wy,hw(wy)+14,7,null,'#7c3aed',5);g.restore();}
+    // שלפוחית
+    ell(g,X,H+30,90,60,'#fde68a','#b45309',3);
+    // שתן: יורד, או נערם מעל האבן
+    if(dt&&Math.random()<.06*dt)S.bol.push({y:Y0,x:rnd(-5,5)});
+    S.bol=S.bol.filter(b=>{const push=Math.abs(b.y-wy)<30&&b.y>wy?1.8:0;b.y+=(0.7+push)*dt;
+      if(blocked&&b.y>S.sy-16){b.y=S.sy-16-rnd(0,v.dil*60);}
+      if(b.y>Y1+10)return false;dot(g,X+b.x*(1+v.dil*2),b.y,6,'#ca8a04');return true;});
+    if(S.bol.length>34)S.bol.splice(0,S.bol.length-34);
+    // האבן
+    if(S.sy<H+20){g.beginPath();for(let i=0;i<9;i++){const a=i/9*6.283,r=15*(i%2?1:.78);g.lineTo(X+Math.cos(a)*r,S.sy+Math.sin(a)*r);}g.closePath();g.fillStyle='#78716c';g.fill();g.lineWidth=2.5;g.strokeStyle='#292524';g.stroke();}
+    // לחץ: בסיס לפי ההצטברות, וקפיצה בכל גל שמגיע לאבן
+    const base=blocked?.18+.42*v.dil:.08,spike=blocked?v.amp*Math.exp(-Math.pow((wy-S.sy)/34,2))*.42:.03*Math.exp(-Math.pow((wy-Y1+40)/40,2));
+    S.pr=ease(S.pr,base+spike,.25*Math.max(dt,.3));
+    if(dt){S.tr.push(S.pr);if(S.tr.length>320)S.tr.shift();}
+    const gx0=330,gx1=820,gy0=46,gy1=300;rr(g,gx0,gy0,gx1-gx0,gy1-gy0,14,'#f8fafc','#94a3b8',2);
+    line(g,[[gx0+10,gy1-20-(.6)*220],[gx1-10,gy1-20-(.6)*220]],2,'#94a3b8',[6,6]);
+    g.beginPath();S.tr.forEach((q,i)=>{const x=gx1-10-(S.tr.length-1-i)*(gx1-gx0-20)/320,y=gy1-20-Math.min(1,q)*220;i?g.lineTo(x,y):g.moveTo(x,y);});
+    g.lineWidth=5;g.strokeStyle=S.pr>.55?'#dc2626':'#0b4a7a';g.lineJoin='round';g.stroke();
+    T(g,'הלחץ בשופכן מעל האבן',gx1,gy0-12,24,'#0f172a','right');T(g,'← זמן',gx0+60,gy1+28,24,'#475569');
+    // כאב
+    S.pn=ease(S.pn,v.pain>.5?Math.max(0,Math.min(1,(S.pr-.42)*2.6)):0,.2*Math.max(dt,.3));
+    T(g,'כאב',gx1,372,26,'#0f172a','right');bar(g,gx0,gx1-70,350,30,S.pn,'#dc2626');
+    if(glowEl)glowEl.style.opacity=(S.pn*1).toFixed(2);
+  });
+},state:stdState});
+
+/* ---------- איפה התקלה: לב ← עורק ← כליה ← שופכן ← שלפוחית ---------- */
+L.def('where',{init(sc){const[cv,g,W,H]=cvs(sc);
+  const P={'0':{inflow:1,dmg:0,block:0,thin:0},'1':{inflow:.28,thin:1},'2':{dmg:1},'3':{block:1},'4':{}};
+  const S=presets(sc,P);
+  const AP=mk([[1050,170],[700,170]]);
+  const UP=mk(bez([688,205],[700,330],[420,360],[285,250],30));const BL={x:225,y:240};
+  Object.assign(S,{bl:[],ur:[],dr:[],acc:0,acc2:0,fill:.3,out:1,dil:0,beat:0});
+  loop(sc,(dt,t)=>{approach(S,dt,.05);const p=S.p,v=S.v;
+    g.clearRect(0,0,W,H);
+    // לב
+    S.beat+=dt*.09*(.4+v.inflow);const bs=1+.07*Math.max(0,Math.sin(S.beat*6.283));
+    g.save();g.translate(1115,170);g.scale(bs,bs);g.beginPath();g.moveTo(0,40);g.bezierCurveTo(-70,-5,-40,-62,0,-25);g.bezierCurveTo(40,-62,70,-5,0,40);g.fillStyle='#dc2626';g.fill();g.lineWidth=3;g.strokeStyle='#7f1d1d';g.stroke();g.restore();
+    // עורק הכליה
+    const aw=ease(30,13,v.thin);tube(g,AP.pts,aw,5,'#7f1d1d','#fecaca');
+    // שופכן (מתרחב מעל חסימה)
+    const tb=.5;S.dil=ease(S.dil,v.block>.5?1:0,.03*Math.max(dt,.5));
+    tube(g,UP.pts,14,4,'#b45309','#fef3c7');
+    if(S.dil>.03){const part=UP.pts.slice(0,Math.round(UP.pts.length*tb)+1);tube(g,part,14+S.dil*14,4,'#b45309','#fde68a');}
+    // כליה
+    bean(g,600,170,210,270,mix('#f4a6a6','#cbd5e1',v.dmg),'#9f1239');
+    if(v.dmg>.05){g.save();g.globalAlpha=v.dmg;[[560,110],[540,200],[600,240],[620,140]].forEach(([x,y])=>{line(g,[[x-16,y-10],[x,y+4],[x-8,y+14],[x+12,y+24]],4,'#475569');});g.restore();}
+    ell(g,672,190,16+S.dil*20,24+S.dil*18,'#fde68a','#b45309',3);
+    // שלפוחית ושופכה
+    tube(g,[[BL.x,BL.y+60],[BL.x,H-40]],12,4,'#b45309','#fef3c7');
+    ell(g,BL.x,BL.y,62,58,'#fef3c7','#b45309',4);
+    g.save();g.beginPath();g.ellipse(BL.x,BL.y,58,54,0,0,6.283);g.clip();g.fillStyle='#fcd34d';g.fillRect(BL.x-60,BL.y+54-108*S.fill,120,120);g.restore();
+    // דם
+    S.acc+=v.inflow*.3*dt;while(S.acc>=1){S.acc--;S.bl.push({t:0,o:rnd(-.35,.35)});}
+    S.bl=S.bl.filter(b=>{b.t+=.009*dt;if(b.t>=1)return false;const q=AP.at(b.t);dot(g,q.x,q.y+b.o*aw,6,'#991b1b','#fff');return true;});
+    // שתן
+    S.acc2+=v.inflow*(1-.85*v.dmg)*.09*dt;while(S.acc2>=1){S.acc2--;S.ur.push({t:0});}
+    let n=0;S.ur=S.ur.filter(u=>{const lim=v.block>.5?tb-.02-n*.025:1;u.t=Math.min(lim,u.t+.006*dt);if(v.block>.5&&u.t>=lim-.001)n++;
+      if(u.t>=1){S.fill=Math.min(1,S.fill+.03);return false;}const q=UP.at(u.t);dot(g,q.x,q.y,6,'#ca8a04');return true;});
+    if(S.ur.length>40)S.ur.splice(0,S.ur.length-40);
+    if(S.fill>.35&&dt){S.fill-=.0035*dt;if(Math.random()<.08*dt)S.dr.push({y:0});}
+    S.dr=S.dr.filter(d=>{d.y+=2*dt;const y=H-36+d.y;if(y>H)return false;dot(g,BL.x,y,6,'#eab308');return true;});
+    // מד השתן
+    const rate=v.inflow*(1-.85*v.dmg)*(v.block>.5?0:1);S.out=ease(S.out,rate,.02*Math.max(dt,.5));
+    T(g,'כמות השתן',360,36,26,'#0f172a','right');bar(g,40,215,14,30,S.out,'#ca8a04');
+    // סימון התקלה
+    const k=glow(g,t),mark=(x,y,n)=>{g.save();g.globalAlpha=.6+.4*k;dot(g,x,y,30,'#fff','#dc2626',6);T(g,n,x,y+11,30,'#dc2626');g.restore();};
+    if(p.thin)mark(880,118,'1');if(p.dmg)mark(600,170,'2');if(p.block)mark(UP.at(tb).x,UP.at(tb).y,'3');
+    if(sc.dataset.state==='4'){mark(880,118,'1');mark(600,170,'2');mark(UP.at(tb).x,UP.at(tb).y,'3');}
+  });
+},state:stdState});
+
+/* ---------- כלייתי: שלושה אזורים ברקמה ---------- */
+L.def('ren',{init(sc){const[cv,g,W,H]=cvs(sc);
+  const P={'0':{a:0,b:0,c:0,f:''},'1':{a:1,f:'g'},'2':{a:1,b:1,f:'t'},'3':{a:1,b:1,c:1,f:'i'}};
+  const S=presets(sc,P);
+  Object.assign(S,{gp:[],tp:[],cells:[],cast:[],wbc:[],ra:[]});
+  for(let i=0;i<8;i++)S.cells.push({x:770-i*48,det:0,dx:0,dy:0});
+  for(let i=0;i<10;i++)S.gp.push({a:rnd(0,6.283),k:i%5===0?'p':'r'});
+  loop(sc,(dt,t)=>{approach(S,dt,.04);const p=S.p,v=S.v;g.clearRect(0,0,W,H);
+    const panel=(x,f)=>rr(g,x,40,380,395,18,'#fff',p.f===f?'#b91c1c':'#cbd5e1',p.f===f?6:2);
+    panel(820,'g');panel(410,'t');panel(0,'i');
+    /* פקעית */
+    const GX=1010,GY=215;ell(g,GX,GY+10,150,140,'#fefce8','#f9a8b4',12);
+    tube(g,[[GX,GY+150],[GX,H-10]],22,6,'#f9a8b4','#fefce8');
+    g.beginPath();g.arc(GX,GY,72,0,6.283);g.lineWidth=30;g.strokeStyle='#ef4444';g.stroke();
+    if(v.a>.05){g.save();g.globalAlpha=v.a;g.setLineDash([10,9]);g.beginPath();g.arc(GX,GY,88,0,6.283);g.lineWidth=5;g.strokeStyle='#fef9c3';g.stroke();g.restore();
+      for(let i=0;i<9;i++){const a=i/9*6.283+.2,x=GX+Math.cos(a)*90,y=GY+Math.sin(a)*90;g.save();g.globalAlpha=v.a;g.translate(x,y);g.rotate(a+1.57);line(g,[[0,8],[0,-2],[-7,-10]],4,'#ca8a04');line(g,[[0,-2],[7,-10]],4,'#ca8a04');g.restore();}}
+    S.gp.forEach(q=>{q.a+=.02*dt;dot(g,GX+Math.cos(q.a)*72,GY+Math.sin(q.a)*72,q.k==='p'?7:9,q.k==='p'?'#7c3aed':'#991b1b','#fff');});
+    if(dt&&Math.random()<.12*dt){const a=rnd(0,6.283),leak=v.a>.5&&Math.random()<.45;S.ra.push({x:GX+Math.cos(a)*90,y:GY+Math.sin(a)*90,k:leak?(Math.random()<.5?'p':'r'):'w',t:0});}
+    S.ra=S.ra.filter(q=>{q.t+=dt;const tx=GX,ty=GY+150;q.x=ease(q.x,tx,.018*dt);q.y=ease(q.y,ty,.018*dt);if(q.t>110){q.y+=2*dt;}if(q.y>H)return false;
+      dot(g,q.x,q.y,q.k==='w'?5:q.k==='p'?7:9,q.k==='w'?'#60a5fa':q.k==='p'?'#7c3aed':'#991b1b','#fff');return true;});
+    /* צינורית */
+    const TY0=190,TY1=262;g.fillStyle='#fefce8';g.fillRect(420,TY0,360,TY1-TY0);
+    line(g,[[420,350],[780,350]],22,'#fca5a5');
+    S.cells.forEach((c,i)=>{const sw=v.b>.5&&i%3!==1?1:0;c.det=ease(c.det,sw&&i%3===0?1:0,.01*Math.max(dt,.5));
+      const x=c.x-24-c.det*(120+i*6),y=TY1+4+c.det*(-40);const s=1+.25*sw*v.b;
+      rr(g,c.x-24,TY0-50,46,48,8,'#fbcfe8','#be185d',2);dot(g,c.x-1,TY0-26,7,'#9d174d');
+      if(c.det<.98)rr(g,c.x-24,TY1+2,46*s,48,8,sw?'#e5e7eb':'#fbcfe8',sw?'#64748b':'#be185d',2);
+      if(c.det>.05){rr(g,x,y,40,40,8,'#cbd5e1','#475569',2);}});
+    if(v.b>.6){rr(g,425,TY0+8,70,TY1-TY0-16,14,'#a8a29e','#57534e',3);}
+    if(dt&&Math.random()<.25*dt)S.tp.push({x:780,y:rnd(TY0+10,TY1-10),r:Math.random()<.5&&v.b<.5});
+    S.tp=S.tp.filter(q=>{if(q.r&&q.x<700&&q.x>480){q.y+=1.1*dt;if(q.y>350)return false;}else q.x-=(v.b>.6&&q.x<500?.15:1.6)*dt;
+      if(q.x<420)return false;dot(g,q.x,q.y,5,'#60a5fa');return true;});
+    /* הרקמה שבין הצינוריות */
+    const sw=v.c*14,TT=[[100-sw,150-sw*.5],[280+sw,150-sw*.5],[190,330+sw]];
+    ell(g,190,240,12,12,'#ef4444','#7f1d1d',2);
+    TT.forEach(([x,y])=>{dot(g,x,y,62,'#fbcfe8','#be185d',2);dot(g,x,y,30,'#fefce8');for(let i=0;i<10;i++){const a=i/10*6.283;dot(g,x+Math.cos(a)*46,y+Math.sin(a)*46,5,'#9d174d');}});
+    if(v.c>.5&&S.wbc.length<26&&dt&&Math.random()<.2*dt)S.wbc.push({x:190,y:240,vx:rnd(-1,1),vy:rnd(-1,1)});
+    if(v.c<.3)S.wbc.length=0;
+    S.wbc.forEach(w=>{w.x+=w.vx*dt*.8;w.y+=w.vy*dt*.8;if(w.x<20||w.x>360)w.vx*=-1;if(w.y<70||w.y>420)w.vy*=-1;
+      TT.forEach(([x,y])=>{const d=Math.hypot(w.x-x,w.y-y);if(d<68){w.x=x+(w.x-x)/d*68;w.y=y+(w.y-y)/d*68;w.vx*=-1;w.vy*=-1;}});
+      dot(g,w.x,w.y,10,'#ede9fe','#6d28d9',3);dot(g,w.x+2,w.y,4,'#6d28d9');});
+    if(v.c>.5)T(g,'💊',330,410,34);
+  });
+},state:stdState});
+
+/* ---------- בתר־כלייתי: חסימה בצד אחד מול חסימה מתחת לשלפוחית ---------- */
+L.def('post',{init(sc){const[cv,g,W,H]=cvs(sc);
+  const P={'0':{r0:1,r1:1,d0:0,d1:0,stone:0,pro:0,cat:0,cr:.2},'1':{r0:1.8,r1:0,d1:1,stone:1,cr:.3},'2':{pro:1,d0:1,d1:1,cr:.85},'3':{pro:1,cat:1,cr:.45}};
+  const S=presets(sc,P);
+  const U=[mk(bez([652,128],[680,220],[700,300],[726,342],20)),mk(bez([848,128],[820,220],[800,300],[774,342],20))];
+  Object.assign(S,{pp:[],dr:[],fill:.25,acc:[0,0],out:1});
+  loop(sc,(dt,t)=>{approach(S,dt,.04);const p=S.p,v=S.v;g.clearRect(0,0,W,H);
+    const full=p.pro&&!p.cat;S.fill=ease(S.fill,full?1:p.cat?.12:Math.min(.5,S.fill),.01*Math.max(dt,.5));
+    // כליות ואגנים
+    bean(g,600,100,120,165,'#f4a6a6','#9f1239');bean(g,900,100,120,165,'#f4a6a6','#9f1239',true);
+    [[648,118,v.d0],[852,118,v.d1]].forEach(([x,y,d])=>ell(g,x,y,13+d*22,18+d*16,'#fde68a','#b45309',3));
+    U.forEach((u,i)=>{const d=i?v.d1:v.d0;tube(g,u.pts,12+d*10,4,'#b45309',d>.3?'#fde68a':'#fef3c7');});
+    // שלפוחית, ערמונית, שופכה
+    const bx=750,by=388,brx=58+S.fill*48,bry=42+S.fill*34;
+    tube(g,[[bx,by+bry-4],[bx,H-8]],12,4,'#b45309','#fef3c7');
+    ell(g,bx,by,brx,bry,'#fef3c7','#b45309',4);
+    g.save();g.beginPath();g.ellipse(bx,by,brx-4,bry-4,0,0,6.283);g.clip();g.fillStyle='#fcd34d';g.fillRect(bx-brx,by+bry-2*bry*Math.max(.15,S.fill),2*brx,2*bry);g.restore();
+    const pr=v.pro;ell(g,bx,by+bry+12,16+pr*30,10+pr*14,'#fbcfe8','#be185d',3);
+    if(p.cat){line(g,[[bx,by-10],[bx,H]],7,'#0ea5e9');}
+    if(p.stone){const q=U[1].at(.55);g.beginPath();for(let i=0;i<9;i++){const a=i/9*6.283,r=14*(i%2?1:.78);g.lineTo(q.x+Math.cos(a)*r,q.y+Math.sin(a)*r);}g.closePath();g.fillStyle='#78716c';g.fill();g.strokeStyle='#292524';g.lineWidth=2.5;g.stroke();}
+    // שתן בשופכנים
+    [v.r0,v.r1].forEach((r,i)=>{const lim=(i===1&&p.stone)?.5:full&&S.fill>.9?.25:1;S.acc[i]+=r*.07*dt;while(S.acc[i]>=1){S.acc[i]--;S.pp.push({i,t:0,lim});}});
+    let n=[0,0];S.pp=S.pp.filter(q=>{const blk=(q.i===1&&p.stone)?.5:(full&&S.fill>.9)?.85:1;q.t=Math.min(blk-n[q.i]*.04,q.t+.008*dt);if(blk<1&&q.t>=blk-n[q.i]*.04-.001)n[q.i]++;
+      if(q.t>=1){S.fill=Math.min(1,S.fill+(full?.012:.02));return false;}const s=U[q.i].at(q.t);dot(g,s.x,s.y,6,'#ca8a04');return true;});
+    if(S.pp.length>60)S.pp.splice(0,S.pp.length-60);
+    // יציאה
+    const drain=full?.0008:p.cat?.012:.004;let rate=0;
+    if(S.fill>.12&&dt){S.fill=Math.max(.1,S.fill-drain*dt);rate=drain/.004;if(Math.random()<.07*dt*Math.min(1.5,rate))S.dr.push({y:0});}
+    S.out=ease(S.out,full?.05:p.cat?1:(v.r0+v.r1)/2*.95,.02*Math.max(dt,.5));
+    S.dr=S.dr.filter(d=>{d.y+=2*dt;const y=H-10+d.y;if(y>H+4)return false;dot(g,bx,y,6,'#eab308');return true;});
+    // מדדים
+    T(g,'כמות השתן',440,60,26,'#0f172a','right');bar(g,40,440,72,30,S.out,'#ca8a04');
+    T(g,'קריאטינין בדם',440,150,26,'#0f172a','right');bar(g,40,440,162,30,v.cr,v.cr>.5?'#dc2626':'#64748b');
+  });
+},state:stdState});
+
+/* ---------- למחלה כרונית יש הרבה גורמים, וכולם נגמרים בצלקת ---------- */
+L.def('causes',{init(sc){const[cv,g,W,H]=cvs(sc);
+  const TY=['dm','htn','gn','ath','hf','pkd','ref'],IC=['🍬','📈','🛡️','🧈','💔','🫧','🦠'];
+  const P={'0':{cur:-1}};for(let i=0;i<8;i++)P[String(i+1)]={cur:i};
+  const S=presets(sc,P);
+  const N=[];for(let r=0;r<3;r++)for(let c=0;c<10;c++)N.push({x:175+c*84+(r%2)*22,y:150+r*112,ty:-1,ph:rnd(0,1)});
+  const order=[3,17,26, 0,12,24, 7,15,21, 5,19,28, 1,10,23, 9,18,27, 4,14,22];
+  order.forEach((n,i)=>N[n].ty=Math.floor(i/3));
+  loop(sc,(dt,t)=>{const p=S.p;g.clearRect(0,0,W,H);const cur=p.cur,fin=cur>=7;
+    const shrink=fin?.94:1;bean(g,600,265,1100*shrink,420*shrink,'#fde2e4','#be7680',false,4);
+    let alive=0;
+    N.forEach(n=>{const d=n.ty>=0&&(n.ty<cur||fin),now=n.ty===cur&&!fin;if(!d)alive++;
+      n.ph+=.008*dt;const x=n.x,y=n.y,ty=TY[n.ty];
+      const thick=now&&ty==='htn',narrow=now&&ty==='ath',weak=now&&ty==='hf';
+      line(g,[[x+26,y-62],[x,y-34]],d?3:thick?11:narrow?3:weak?3:5,d?'#94a3b8':thick?'#7f1d1d':weak?'#fca5a5':'#dc2626');
+      if(narrow)ell(g,x+16,y-50,7,5,'#facc15','#a16207',2);
+      const tub=[[x,y-20],[x,y+30],[x+10,y+42],[x+20,y+30],[x+20,y-6]];
+      line(g,tub,d?4:9,d?'#94a3b8':'#fcd34d');
+      if(!d&&!now){const s=mk(tub).at(n.ph%1);dot(g,s.x,s.y,3.5,'#a16207');}
+      if(d){dot(g,x,y-34,10,'#cbd5e1','#64748b',2);line(g,[[x-9,y-43],[x+9,y-25]],2,'#64748b');line(g,[[x+9,y-43],[x-9,y-25]],2,'#64748b');}
+      else{dot(g,x,y-34,15,weak?'#fca5a5':'#ef4444','#991b1b',2);
+        if(now&&ty==='dm'){g.beginPath();g.arc(x,y-34,19,0,6.283);g.lineWidth=7;g.strokeStyle='#f9a8d4';g.stroke();for(let i=0;i<4;i++){const a=t/900+i*1.57;rr(g,x+Math.cos(a)*30-4,y-34+Math.sin(a)*30-4,8,8,1,'#fff','#64748b',1.5);}}
+        if(now&&ty==='gn'){for(let i=0;i<4;i++){const a=i*1.57+.5,xx=x+Math.cos(a)*17,yy=y-34+Math.sin(a)*17;line(g,[[xx,yy+5],[xx,yy-1],[xx-5,yy-6]],3,'#ca8a04');line(g,[[xx,yy-1],[xx+5,yy-6]],3,'#ca8a04');}}
+        if(now&&ty==='ref'){for(let i=0;i<3;i++)rr(g,x+4+Math.sin(t/300+i)*6,y+4+i*12,14,6,3,'#16a34a');}}
+      if(ty==='pkd'&&n.ty<=cur&&cur>=0){const r=now?12+10*Math.min(1,(t%4000)/2500):24;ell(g,x+34,y+6,r,r*.85,'rgba(191,219,254,.85)','#2563eb',2);}
+    });
+    if(cur>=0&&cur<7){N.filter(n=>n.ty===cur).forEach(n=>{g.save();g.globalAlpha=glow(g,t);dot(g,n.x+10,n.y+2,46,null,'#f59e0b',5);g.restore();T(g,IC[cur],n.x+10,n.y-68,30);});}
+    const pct=Math.round(alive/N.length*100);
+    T(g,'נפרונים עובדים: '+pct+'%',1170,36,30,pct<60?'#b91c1c':'#065f46','right');
+  });
+},state:stdState});
+
+/* ---------- מעגל הקסמים: בכל סיבוב פחות נפרונים, עד שמתערבים ---------- */
+L.def('cycle',{init(sc){const[cv,g,W,H]=cvs(sc);
+  const P={'0':{run:0,dmg:0,tr:0},'1':{dmg:1},'2':{dmg:1,run:1},'3':{dmg:1,run:1,tr:1}};
+  const bpOf=(N,tr)=>125+.55*(100-N)-(tr?14:0),rate=(N,tr)=>(.6+.12*Math.max(0,bpOf(N,tr)-125))*(tr?.45:1);
+  function sim(N,y,tr){const o=[[y,N]];while(y<20&&N>8){N-=rate(N,tr)*.05;y+=.05;o.push([y,N]);}return o;}
+  const S={N:100,y:0,pts:[[0,100]],tok:0};
+  const S2=presets(sc,P,(st,Q)=>{const p=Q.p;if(+st<=1){S.N=100;S.y=0;S.pts=[[0,100]];S.ghost=null;S.trAt=null;}
+    if(p.tr&&S.trAt==null){S.trAt=S.y;S.ghost=sim(S.N,S.y,0);}if(!p.tr){S.trAt=null;S.ghost=null;}});
+  const gx0=110,gx1=640,gy0=40,gy1=400,X=y=>gx0+y/20*(gx1-gx0),Y=n=>gy1-n/100*(gy1-gy0);
+  const CX=870,CY=225,R=150,IC=['🫘','🩸','🧂','📈','💥'],ICL=['פחות נפרונים','פחות סינון','אגירת מלח ומים','לחץ דם עולה','נזק לפקעיות'];
+  loop(sc,(dt,t)=>{const p=S2.p;
+    if(p.dmg&&!p.run&&S.y===0)S.N=ease(S.N,85,.05*Math.max(dt,.5));
+    if(p.run&&S.y<20&&S.N>8&&dt){const h=dt/25;S.N-=rate(S.N,p.tr)*h;S.y+=h;S.pts.push([S.y,S.N]);}
+    if(p.dmg&&S.y===0)S.pts=[[0,100],[0,S.N]];
+    const bp=bpOf(S.N,p.tr);
+    g.clearRect(0,0,W,H);
+    line(g,[[gx0,gy0-10],[gx0,gy1],[gx1+10,gy1]],3,'#334155');
+    for(let n=0;n<=100;n+=25){line(g,[[gx0-8,Y(n)],[gx0,Y(n)]],3,'#334155');T(g,n+'%',gx0-14,Y(n)+8,22,'#334155','right');}
+    for(let y=0;y<=20;y+=5)T(g,String(y),X(y),gy1+28,22,'#334155');
+    T(g,'שנים',gx1+10,gy1+56,24,'#334155','right');T(g,'נפרונים פעילים',gx0+190,gy0-14,24,'#0f172a','right');
+    line(g,[[gx0,Y(15)],[gx1,Y(15)]],3,'#dc2626',[8,6]);T(g,'שלב 5: צריך דיאליזה',gx1,Y(15)-10,22,'#b91c1c','right');
+    if(S.ghost){line(g,S.ghost.map(([y,n])=>[X(y),Y(n)]),4,'#94a3b8',[10,8]);const e=S.ghost[S.ghost.length-1];T(g,'בלי טיפול',X(e[0])+8,Y(e[1])+28,22,'#475569','left');}
+    line(g,S.pts.map(([y,n])=>[X(y),Y(n)]),6,'#0b4a7a');
+    if(S.trAt!=null){line(g,[[X(S.trAt),gy0],[X(S.trAt),gy1]],3,'#16a34a',[4,5]);T(g,'💊 טיפול',X(S.trAt)+8,gy0+24,24,'#15803d','left');}
+    T(g,'שנה '+Math.floor(S.y),gx1,gy0+6,26,'#0f172a','right');
+    const sp=p.run?(.006+.0009*Math.max(0,bp-125))*(p.tr?.45:1):0;S.tok=(S.tok+sp*dt)%1;
+    g.save();g.beginPath();g.arc(CX,CY,R,0,6.283);g.lineWidth=6;g.strokeStyle=p.run?'#f97316':'#cbd5e1';g.setLineDash([12,10]);g.stroke();g.restore();
+    IC.forEach((ic,i)=>{const a=-1.5708+i*1.2566,x=CX+Math.cos(a)*R,y=CY+Math.sin(a)*R;dot(g,x,y,40,'#fff','#c2410c',4);T(g,ic,x,y+12,32);const ly=i?y+72:y-52,lw=ICL[i].length*13+18;rr(g,x-lw/2,ly-26,lw,34,8,'rgba(255,255,255,.92)');T(g,ICL[i],x,ly,24,'#0f172a');});
+    if(p.run){const a=-1.5708+S.tok*6.283;dot(g,CX+Math.cos(a)*R,CY+Math.sin(a)*R,13,'#f97316','#7c2d12',3);}
+    T(g,'לחץ דם',CX,CY-14,26,'#0f172a');T(g,String(Math.round(bp)),CX,CY+30,40,bp>140?'#b91c1c':'#0f172a');
+  });
+},state:stdState});
+
+/* ---------- הכליה כבלוטה: EPO וויטמין D על גוף אחד ---------- */
+function body(g,cx,top,s,skin,edge){const U=(x,y)=>[cx+x*s,top+y*s];
+  const draw=(col,ex)=>{[-1,1].forEach(k=>{line(g,[[k*140,190],[k*178,430],[k*188,560]].map(q=>U(q[0],q[1])),(55+ex)*s,col);line(g,[[k*62,480],[k*72,760],[k*78,990]].map(q=>U(q[0],q[1])),(86+ex)*s,col);});
+    g.save();g.beginPath();const a=U(-140,175),b=U(0,155),c=U(140,175),d=U(120,470),e=U(0,500),f=U(-120,470);g.moveTo(a[0],a[1]);g.quadraticCurveTo(b[0],b[1],c[0],c[1]);g.lineTo(d[0],d[1]);g.quadraticCurveTo(e[0],e[1],f[0],f[1]);g.closePath();
+    g.fillStyle=col;g.strokeStyle=col;g.lineWidth=Math.max(.1,ex*s);g.lineJoin='round';g.fill();g.stroke();g.restore();
+    const h=U(0,480);ell(g,h[0],h[1],125*s+ex*s/2,55*s+ex*s/2,col);const n=U(-26-ex/2,118);rr(g,n[0],n[1],(52+ex)*s,62*s,4,col);
+    const hd=U(0,75);dot(g,hd[0],hd[1],(62+ex/2)*s,col);};
+  draw(edge||'#c9a48a',14);draw(skin,0);return U;}
+L.def('endo',{init(sc){const[cv,g,W,H]=cvs(sc);
+  const A={scar:1,epo:.15,rbc:.35,pale:1};
+  const P={'0':{scar:0,epo:1,rbc:1,pale:0,vd:1,ca:1,ph:.25,pth:.15,bone:0,f:''},'1':{scar:1,f:'k'},'2':{scar:1,epo:.15,f:'k'},'3':{scar:1,epo:.15,rbc:.35,f:'m'},'4':Object.assign({f:'h'},A),
+    '5':Object.assign({vd:.15,ph:.9,f:'k'},A),'6':Object.assign({vd:.15,ph:.9,ca:.3,f:'i'},A),'7':Object.assign({vd:.15,ph:.9,ca:.3,pth:1,f:'p'},A),'8':Object.assign({vd:.15,ph:.9,ca:.6,pth:1,bone:1,f:'b'},A)};
+  const S=presets(sc,P);Object.assign(S,{pp:[],rb:[],acc:{},dt:0});
+  const s=.5,cx=600,top=8,U=(x,y)=>[cx+x*s,top+y*s];
+  const K=[U(-58,330),U(58,330)],GUT=U(0,425),PT=U(0,160),FEM=[U(-66,640),U(66,640)];
+  const ring=a=>[cx+Math.cos(a)*62,top+320*s+Math.sin(a)*92];
+  for(let i=0;i<28;i++)S.rb.push({a:rnd(0,6.283)});
+  const flow=(key,from,to,rate,col,r,sh)=>{S.acc[key]=(S.acc[key]||0)+rate*.08*S.dt;while(S.acc[key]>=1){S.acc[key]--;S.pp.push({from,to,t:0,col,r,sh});}};
+  loop(sc,(dt,t)=>{approach(S,dt,.035);const p=S.p,v=S.v;S.dt=dt;g.clearRect(0,0,W,H);
+    body(g,cx,top,s,mix('#f5d0b8','#e7e5e4',v.pale));
+    if(v.pale>.3)T(g,'😩',U(0,95)[0],U(0,95)[1],30);
+    ell(g,PT[0],PT[1],24,12,'#fda4af','#be123c',2);[[-14,-4],[14,-4],[-14,6],[14,6]].forEach(([dx,dy])=>dot(g,PT[0]+dx,PT[1]+dy,4.5,v.pth>.5?'#e11d48':'#9f1239'));
+    K.forEach((k,i)=>bean(g,k[0],k[1],40,56,mix('#f4a6a6','#94a3b8',v.scar),'#7f1d1d',i===1,2.5));
+    g.save();g.beginPath();for(let i=0;i<=60;i++){const a=i/60*6.283*2.2,r=8+i*.38;const x=GUT[0]+Math.cos(a)*r*1.4,y=GUT[1]+Math.sin(a)*r*.9;i?g.lineTo(x,y):g.moveTo(x,y);}g.lineWidth=7;g.strokeStyle='#f9a8d4';g.stroke();g.restore();
+    FEM.forEach(([x,y])=>{rr(g,x-11,y-60,22,120,9,'#fafaf9','#a8a29e',2);line(g,[[x,y-44],[x,y+44]],9,mix('#dc2626','#fca5a5',1-v.rbc));
+      if(v.bone>.05){g.save();g.globalAlpha=v.bone;for(let i=0;i<6;i++)dot(g,x+(i%2?6:-6),y-40+i*16,3.5,'#f1f5f9','#78716c',1.2);g.restore();}});
+    if(dt){flow('epo',K[1],FEM[1],v.epo,'#7c3aed',5);flow('epo2',K[0],FEM[0],v.epo,'#7c3aed',5);
+      flow('vd',K[0],GUT,v.vd,'#ea580c',5);flow('ca',GUT,ring(0),v.ca*.8,'#2563eb',5);
+      flow('pth',PT,FEM[0],v.pth,'#db2777',6,'h');flow('bca',FEM[0],ring(3.6),v.bone*.8,'#2563eb',5);}
+    S.pp=S.pp.filter(q=>{q.t+=.011*dt;if(q.t>=1)return false;const x=ease(q.from[0],q.to[0],q.t),y=ease(q.from[1],q.to[1],q.t)-Math.sin(q.t*3.14)*20;
+      if(q.sh==='h'){g.save();g.translate(x,y);g.beginPath();for(let i=0;i<6;i++){const a=i*1.047;g.lineTo(Math.cos(a)*q.r,Math.sin(a)*q.r);}g.closePath();g.fillStyle=q.col;g.fill();g.restore();}else dot(g,x,y,q.r,q.col,'#fff',1);return true;});
+    const nR=Math.round(28*v.rbc);S.rb.slice(0,nR).forEach(b=>{b.a+=.012*dt;const[x,y]=ring(b.a);ell(g,x,y,6,4,'#dc2626','#7f1d1d',1);});
+    const nP=Math.round(26*v.ph);S.rb.slice(0,nP).forEach((b,i)=>{const[x,y]=ring(b.a*1.3+i);rr(g,x-4,y-4,8,8,2,'#16a34a');});
+    T(g,'כדוריות אדומות',360,60,26,'#0f172a','right');bar(g,40,360,72,28,v.rbc,'#dc2626');
+    T(g,'סידן בדם',360,150,26,'#0f172a','right');bar(g,40,360,162,28,v.ca*.85,'#2563eb');
+    T(g,'זרחן בדם',360,240,26,'#0f172a','right');bar(g,40,360,252,28,v.ph,'#16a34a');
+    const F={k:[cx,top+330*s,46],m:[FEM[1][0],FEM[1][1],50],h:[cx,top+75*s,44],i:[GUT[0],GUT[1],40],p:[PT[0],PT[1],34],b:[FEM[0][0],FEM[0][1],50]}[p.f];
+    if(F){g.save();g.globalAlpha=glow(g,t);g.setLineDash([10,7]);g.beginPath();g.arc(F[0],F[1],F[2],0,6.283);g.lineWidth=5;g.strokeStyle='#f59e0b';g.stroke();g.restore();}
+    [[[PT[0]+26,PT[1]],[790,72]],[[K[1][0]+22,K[1][1]],[790,160]],[[GUT[0]+36,GUT[1]],[790,232]],[[FEM[1][0]+12,FEM[1][1]],[790,330]]].forEach(([a,b])=>line(g,[a,b],2,'#64748b',[5,5]));
+  });
+},state:stdState});
+
+/* ---------- דיאליזה: דיפוזיה, זרם נגדי, אולטרה־פילטרציה ---------- */
+L.def('dial',{init(sc){const[cv,g,W,H]=cvs(sc);
+  const P={'0':{diff:0,cc:0,uf:0,keep:0},'1':{diff:1},'2':{diff:1,cc:1},'3':{diff:1,cc:1,uf:1},'4':{diff:1,cc:1,uf:1,keep:1}};
+  const S=presets(sc,P);Object.assign(S,{b:[],d:[],acc:{}});
+  const B0=20,B1=160,M=175,D0=190,D1=330;
+  const TY={u:['#ca8a04',6],k:['#7c3aed',6],w:['#60a5fa',4],r:['#dc2626',13],pr:['#f97316',10],gs:['#94a3b8',5]};
+  const spawn=(arr,key,rate,x,y0,y1,dt)=>{S.acc[key]=(S.acc[key]||0)+rate*dt;while(S.acc[key]>=1){S.acc[key]--;arr.push({k:key.split('_')[0],x:x+rnd(-4,4),y:rnd(y0+12,y1-12),vy:rnd(-.6,.6)});}};
+  for(let i=0;i<900;i+=1){}
+  loop(sc,(dt,t)=>{const p=S.p;g.clearRect(0,0,W,H);
+    rr(g,10,B0,W-20,B1-B0,16,'#fee2e2','#b91c1c',3);rr(g,10,D0,W-20,D1-D0,16,'#e0f2fe','#0284c7',3);
+    line(g,[[10,M],[W-10,M]],6,'#475569',[14,8]);
+    if(dt){spawn(S.b,'u_b',.16,W-14,B0,B1,dt);spawn(S.b,'k_b',.1,W-14,B0,B1,dt);spawn(S.b,'w_b',.14,W-14,B0,B1,dt);spawn(S.b,'r_b',.035,W-14,B0,B1,dt);spawn(S.b,'pr_b',.03,W-14,B0,B1,dt);spawn(S.b,'gs_b',.06,W-14,B0,B1,dt);
+      spawn(S.d,'gs_d',.06,14,D0,D1,dt);spawn(S.d,'w_d',.08,14,D0,D1,dt);}
+    S.b=S.b.filter(q=>{q.x-=1.5*dt;q.vy+=rnd(-.15,.15)*dt;q.vy=Math.max(-1.2,Math.min(1.2,q.vy));q.y+=q.vy*dt;
+      if(q.y<B0+12){q.y=B0+12;q.vy=Math.abs(q.vy);}
+      if(q.y>B1-10){const cross=(p.diff&&(q.k==='u'||q.k==='k')&&Math.random()<.5)||(p.uf&&q.k==='w'&&Math.random()<.6)||(p.diff&&q.k==='gs'&&Math.random()<.15);
+        if(cross){q.y=D0+10;q.vy=Math.abs(q.vy);S.d.push(q);return false;}q.y=B1-10;q.vy=-Math.abs(q.vy)-.3;}
+      if(q.x<0)return false;const[c,r]=TY[q.k];
+      if(q.k==='r')ell(g,q.x,q.y,r,r*.6,c,'#7f1d1d',1.5);else dot(g,q.x,q.y,r,c,'#fff',1);
+      if(p.keep&&(q.k==='r'||q.k==='pr')){g.save();g.globalAlpha=glow(g,t);dot(g,q.x,q.y,r+6,null,'#16a34a',3);g.restore();}return true;});
+    S.d=S.d.filter(q=>{q.x+=1.5*dt;q.vy+=rnd(-.15,.15)*dt;q.vy=Math.max(-1.2,Math.min(1.2,q.vy));q.y+=q.vy*dt;
+      if(q.y>D1-12){q.y=D1-12;q.vy=-Math.abs(q.vy);}
+      if(q.y<D0+10){if(q.k==='gs'&&p.diff&&Math.random()<.15){q.y=B1-10;q.vy=-Math.abs(q.vy);S.b.push(q);return false;}q.y=D0+10;q.vy=Math.abs(q.vy)+.3;}
+      if(q.x>W)return false;const[c,r]=TY[q.k];dot(g,q.x,q.y,r,c,'#fff',1);return true;});
+    if(p.uf){for(let x=180;x<W;x+=260){line(g,[[x,B0+40],[x,M-16]],7,'#1d4ed8');g.beginPath();g.moveTo(x-11,M-24);g.lineTo(x+11,M-24);g.lineTo(x,M-6);g.closePath();g.fillStyle='#1d4ed8';g.fill();rr(g,x+18,B0+18,52,32,8,'rgba(255,255,255,.92)');T(g,'לחץ',x+44,B0+40,24,'#1e3a8a');}}
+    if(p.cc){T(g,'← הדם',W-30,B0+34,26,'#7f1d1d','right');T(g,'הנוזל בכיוון ההפוך →',30,D1-14,26,'#075985','left');}
+    const lg=[['u','אוריאה'],['k','אשלגן'],['w','מים'],['gs','גלוקוז ומלחים'],['pr','חלבון'],['r','כדורית אדומה']];
+    let x=W-20;lg.forEach(([k,n])=>{const[c,r]=TY[k];g.save();g.font=FONT(24);const w=g.measureText(n).width;g.restore();
+      if(k==='r')ell(g,x-12,H-26,11,7,c,'#7f1d1d',1.5);else dot(g,x-12,H-26,Math.max(5,Math.min(r,8)),c,'#475569',1);T(g,n,x-30,H-17,24,'#0f172a','right');x-=w+72;});
+  });
+},state:stdState});
+
+/* ---------- דיאליזה צפקית: מילוי, המתנה, ניקוז ---------- */
+L.def('pd',{init(sc){const[cv,g,W,H]=cvs(sc);
+  const P={'0':{fill:0,bag:1,waste:0,drain:0,dw:0},'1':{fill:1,bag:0},'2':{fill:1,bag:0,waste:1,dw:1},'3':{fill:0,bag:0,waste:1,drain:1},'4':{fill:1,bag:0,waste:0,drain:1,re:1}};
+  const S=presets(sc,P);Object.assign(S,{pp:[],cat:[],wv:0,fl:0,bg:1,dr:0,prev:null});
+  const CX=480,CY=280,RX=220,RY=150;
+  const IN=mk([[980,172],[900,222],[760,262],[650,298]]),OUT=mk([[650,318],[760,350],[900,372],[980,338]]);
+  loop(sc,(dt,t)=>{const p=S.p,st=sc.dataset.state||'0',k=.008*Math.max(dt,.5);
+    if(st!==S.prev){if(st==='4'){S.fl=0;S.wv=0;S.bg=1;}if(st==='0'){S.fl=0;S.wv=0;S.bg=1;S.dr=0;}if(st==='1'){S.bg=Math.max(S.bg,.02);}S.prev=st;}
+    const dir=Math.sign(p.fill-S.fl),moving=Math.abs(S.fl-p.fill)>.02;S.fl=Math.abs(p.fill-S.fl)<k?p.fill:S.fl+dir*k;
+    if(dir>0&&moving)S.bg=Math.max(0,S.bg-k);if(st==='0')S.bg=1;
+    if(dir<0&&moving)S.dr=Math.min(1,S.dr+k);
+    S.wv=ease(S.wv,p.waste,p.dw?.003*Math.max(dt,.5):(p.waste?.05:.05));
+    g.clearRect(0,0,W,H);
+    g.beginPath();g.moveTo(230,0);g.lineTo(730,0);g.lineTo(760,330);g.quadraticCurveTo(760,470,640,470);g.lineTo(320,470);g.quadraticCurveTo(200,470,200,330);g.closePath();g.fillStyle='#f5d0b8';g.fill();g.lineWidth=6;g.strokeStyle='#c9a48a';g.stroke();
+    ell(g,CX,CY,RX,RY,'#fff7ed','#f472b6',12);
+    for(let i=0;i<14;i++){const a=i/14*6.283,x=CX+Math.cos(a)*(RX+2),y=CY+Math.sin(a)*(RY+2);g.save();g.translate(x,y);g.rotate(a);line(g,[[-4,-14],[6,0],[-4,14]],5,'#dc2626');g.restore();}
+    g.save();g.beginPath();g.ellipse(CX,CY,RX-8,RY-8,0,0,6.283);g.clip();const lv=Math.min(1,S.fl);g.fillStyle=mix('#bfdbfe','#fde047',S.wv);g.fillRect(CX-RX,CY+RY-2*RY*lv,2*RX,2*RY);
+    g.globalAlpha=.35;for(let i=0;i<5;i++){g.beginPath();g.arc(CX-140+i*70,CY+10+(i%2)*30,34,0,6.283);g.lineWidth=12;g.strokeStyle='#f9a8d4';g.stroke();}g.restore();
+    if(p.dw&&dt&&Math.random()<.35*dt){const a=rnd(0,6.283),r=Math.random();S.pp.push({x:CX+Math.cos(a)*(RX-10),y:CY+Math.sin(a)*(RY-10),k:r<.4?'u':r<.6?'k':'w',t:0});}
+    S.pp=S.pp.filter(q=>{q.t+=dt;q.x=ease(q.x,CX,.008*dt);q.y=ease(q.y,CY,.008*dt);if(q.t>140||!p.dw)return false;dot(g,q.x,q.y,q.k==='w'?5:6,q.k==='u'?'#ca8a04':q.k==='k'?'#7c3aed':'#2563eb','#fff',1);return true;});
+    rr(g,920,10,120,160,14,'#fff','#0284c7',4);if(S.bg>.01)rr(g,926,166-150*S.bg,108,150*S.bg,10,'#bfdbfe');T(g,'נוזל טרי',980,38,24,'#075985');
+    rr(g,920,330,120,130,14,'#fff','#a16207',4);if(S.dr>.01)rr(g,926,456-120*S.dr,108,120*S.dr,10,'#fde047');T(g,'ניקוז',980,450,24,'#713f12');
+    line(g,IN.pts,10,'#0ea5e9');line(g,OUT.pts,10,'#ca8a04');
+    if(dt&&moving&&Math.random()<.5*dt)S.cat.push({t:0,out:dir<0});
+    S.cat=S.cat.filter(c=>{c.t+=.02*dt;if(c.t>=1)return false;const q=(c.out?OUT:IN).at(c.t);dot(g,q.x,q.y,6,c.out?'#eab308':'#3b82f6','#fff',1);return true;});
+    if(p.dw)T(g,'⏳ 4 עד 6 שעות',CX,CY-RY-26,28,'#0f172a');
+  });
+},state:stdState});
+
+/* ---------- השתלה: הכליה החדשה באגן ---------- */
+L.def('tx',{init(sc){const[cv,g,W,H]=cvs(sc);
+  const P={'0':{inn:0,art:0,ven:0,ure:0,shield:0},'1':{inn:1},'2':{inn:1,art:1},'3':{inn:1,art:1,ven:1},'4':{inn:1,art:1,ven:1,ure:1},'5':{inn:1,art:1,ven:1,ure:1,shield:1}};
+  const S=presets(sc,P);Object.assign(S,{ky:-140,pp:[],im:[],bf:.15,acc:{}});
+  const GX=410,GY=330,A=[590,290],AL=[470,470],AR=[710,470],V=[628,300],VL=[505,470],VR=[745,470];
+  const AP=[[452,318],[525,388]],VP=[[452,344],[566,376]],URE=mk(bez([440,385],[470,440],[530,430],[560,415],16));
+  const APm=mk(AP),VPm=mk(VP);
+  loop(sc,(dt,t)=>{approach(S,dt,.04);const p=S.p,v=S.v;g.clearRect(0,0,W,H);
+    S.ky=ease(S.ky,p.inn?GY:-140,.04*Math.max(dt,.5));if(!p.ure)S.bf=ease(S.bf,.15,.02);
+    g.beginPath();g.moveTo(380,0);g.lineTo(820,0);g.lineTo(845,300);g.quadraticCurveTo(870,430,760,480);g.lineTo(440,480);g.quadraticCurveTo(330,430,355,300);g.closePath();g.fillStyle='#f5d0b8';g.fill();g.lineWidth=6;g.strokeStyle='#c9a48a';g.stroke();
+    line(g,[V,[V[0],0]],18,'#3b82f6');line(g,[V,VL],14,'#3b82f6');line(g,[V,VR],14,'#3b82f6');
+    line(g,[A,[A[0],0]],18,'#dc2626');line(g,[A,AL],14,'#dc2626');line(g,[A,AR],14,'#dc2626');
+    [[470,120,0],[750,120,1]].forEach(([x,y,f])=>{line(g,[[f?x-30:x+30,y],[f?A[0]+4:A[0]-4,y+6]],5,'#94a3b8');bean(g,x,y,62,84,'#cbd5e1','#64748b',f,2.5);line(g,[[f?x-26:x+26,y+20],[f?640:560,400]],4,'#94a3b8');});
+    ell(g,600,420,58,40,'#fef3c7','#b45309',3);g.save();g.beginPath();g.ellipse(600,420,54,36,0,0,6.283);g.clip();g.fillStyle='#fcd34d';g.fillRect(540,456-72*S.bf,120,80);g.restore();
+    if(v.art>.05){g.save();g.globalAlpha=v.art;line(g,AP,9,'#dc2626');g.restore();}
+    if(v.ven>.05){g.save();g.globalAlpha=v.ven;line(g,VP,9,'#3b82f6');g.restore();}
+    if(v.ure>.05){g.save();g.globalAlpha=v.ure;line(g,URE.pts,8,'#ca8a04');g.restore();}
+    bean(g,GX,S.ky,92,124,mix('#d9b8b8','#f87171',Math.min(1,v.art)),'#9f1239');
+    const fl=(key,rate,path,col,rev)=>{S.acc[key]=(S.acc[key]||0)+rate*dt;while(S.acc[key]>=1){S.acc[key]--;S.pp.push({t:0,path,col,rev});}};
+    if(dt){if(p.art)fl('a',.08,APm,'#991b1b',1);if(p.ven)fl('v',.08,VPm,'#1e3a8a');if(p.ure)fl('u',.05,URE,'#a16207');}
+    S.pp=S.pp.filter(q=>{q.t+=.02*dt;if(q.t>=1){if(q.path===URE)S.bf=Math.min(.9,S.bf+.02);return false;}const s=q.path.at(q.rev?1-q.t:q.t);dot(g,s.x,s.y,5,q.col,'#fff',1);return true;});
+    S.sT=p.shield?(S.sT||0)+dt:0;S.shOn=S.sT>80;if(!p.shield)S.im.length=0;
+    if(p.shield&&dt&&S.im.length<10&&Math.random()<.1*dt){const a=rnd(2.3,4.1);S.im.push({x:GX+Math.cos(a)*240,y:GY+Math.sin(a)*170});}
+    if(!p.art)S.im.length=0;
+    S.im=S.im.filter(m=>{const dx=GX-m.x,dy=GY-m.y,d=Math.hypot(dx,dy)||1;
+      if(S.shOn&&d<112){m.x-=dx/d*3*dt;m.y-=dy/d*3*dt;}else if(d>58){m.x+=dx/d*.7*dt;m.y+=dy/d*.7*dt;}
+      if(d>320)return false;dot(g,m.x,m.y,11,'#ede9fe','#6d28d9',3);dot(g,m.x+2,m.y,4,'#6d28d9');return true;});
+    if(S.shOn){g.save();g.setLineDash([10,8]);g.beginPath();g.arc(GX,GY,100,0,6.283);g.lineWidth=6;g.strokeStyle='#16a34a';g.stroke();g.restore();T(g,'💊',GX-92,GY-66,34);}
+  });
+},state:stdState});
+
+/* ---------- המסלול של החיידק, וההגנות ---------- */
+L.def('uti',{init(sc){const[cv,g,W,H]=cvs(sc);
+  const P={'0':{st:0},'1':{st:1},'2':{st:2},'3':{st:3},'4':{st:4},'5':{st:5}};
+  const S=presets(sc,P);Object.assign(S,{bt:[],wb:[],fl:[],fT:0,inf:0,kid:0});
+  const CX=600,UR=[mk(bez([505,92],[520,190],[560,250],[575,292],20)),mk(bez([695,92],[680,190],[640,250],[625,292],20))];
+  const BX=600,BY=345,URE=mk([[600,410],[600,472]]);
+  for(let i=0;i<12;i++)S.bt.push({x:CX+rnd(40,110),y:rnd(450,485),ph:rnd(0,6),loc:'out'});
+  loop(sc,(dt,t)=>{const st=S.p.st;g.clearRect(0,0,W,H);
+    S.inf=ease(S.inf,st>=3?1:0,.03*Math.max(dt,.5));S.kid=ease(S.kid,st>=5?1:0,.02*Math.max(dt,.5));
+    bean(g,470,80,110,145,mix('#f4a6a6','#ef4444',S.kid),S.kid>.5?'#b91c1c':'#9f1239');bean(g,730,80,110,145,'#f4a6a6','#9f1239',true);
+    UR.forEach(u=>tube(g,u.pts,12,4,'#b45309','#fef3c7'));
+    tube(g,URE.pts,14,4,'#b45309','#fef3c7');
+    ell(g,BX,BY,95,70,mix('#fef3c7','#fecaca',S.inf),mix('#b45309','#dc2626',S.inf),5);
+    [[575,292,1],[625,292,-1]].forEach(([x,y,k])=>{if(st<5)line(g,[[x-10*k,y-8],[x+3*k,y+8]],6,'#16a34a');});
+    if(S.kid>.3)T(g,'🌡️',380,50,36);
+    if(st>=1){S.fT+=dt;if(S.fT>260){S.fT=0;for(let i=0;i<8;i++)S.fl.push({y:410-i*7});}}
+    S.fl=S.fl.filter(f=>{f.y+=3*dt;if(f.y>H)return false;dot(g,600,f.y,5,'#eab308');return true;});
+    const flushing=S.fl.length>0;
+    if(st>=2&&dt&&S.bt.length<(st>=3?26:18)&&Math.random()<.02*dt){S.bt.push({x:BX+rnd(-40,40),y:BY+rnd(-20,30),ph:rnd(0,6),loc:'bl'});}
+    if(st<2)S.bt.length=Math.min(S.bt.length,12);
+    S.bt.forEach((b,i)=>{b.ph+=.08*dt;
+      if(st===0){b.loc='out';b.x=ease(b.x,CX+60+(i%5)*14,.03);b.y=ease(b.y,458+(i%3)*12,.03);}
+      else if(st===1){b.loc='ur';const ty=416+(i%10)*5;b.x=ease(b.x,600+Math.sin(b.ph)*3,.05*dt);b.y=ease(b.y,ty,.01*dt);if(flushing)b.y=Math.min(485,b.y+1.6*dt);}
+      else{if(st<4&&(b.loc==='ure'||b.loc==='kid'))b.loc='bl';if(b.loc==='out'||b.loc==='ur')b.loc='bl';
+        if(b.loc==='bl'){const a=i*2.4,tx=BX+Math.cos(a)*78,ty=BY+Math.sin(a)*56;b.x=ease(b.x,tx,.02*dt);b.y=ease(b.y,ty,.02*dt);
+          if(st>=4&&i%4===0){b.loc='ure';b.t=0;b.side=i%8===0?0:1;}}
+        if(b.loc==='ure'){if(st<5){b.t=(b.t||0)+.003*dt;if(b.t>.08)b.t=0;}else b.t=Math.min(1,(b.t||0)+.004*dt);const q=UR[b.side].at(1-b.t);b.x=q.x;b.y=q.y;if(b.t>=1)b.loc='kid';}
+        if(b.loc==='kid'){b.x=ease(b.x,(b.side?730:470)+Math.sin(b.ph+i)*30,.05*dt);b.y=ease(b.y,80+Math.cos(b.ph+i)*40,.05*dt);}}
+      g.save();g.translate(b.x,b.y);g.rotate(b.ph*.3+i);rr(g,-9,-4,18,8,4,'#16a34a','#14532d',1.5);g.restore();});
+    if(st>=3&&dt&&S.wb.length<10&&Math.random()<.03*dt){const a=rnd(0,6.283);S.wb.push({x:BX+Math.cos(a)*92,y:BY+Math.sin(a)*68,a});}
+    if(st<3)S.wb.length=0;
+    S.wb.forEach(w=>{w.x=ease(w.x,BX+Math.cos(w.a)*58,.02*dt);w.y=ease(w.y,BY+Math.sin(w.a)*40,.02*dt);dot(g,w.x,w.y,10,'#fff','#6d28d9',3);dot(g,w.x+2,w.y,4,'#6d28d9');});
+  });
+},state:stdState});
+
+/* ---------- ADH ותעלות המים: שתן מרוכז, ושתי התקלות של תפלת השתן ---------- */
+L.def('adh',{init(sc){const[cv,g,W,H]=cvs(sc);
+  const P={'0':{adh:0,rec:1,brain:1},'1':{adh:1},'2':{adh:1},'3':{adh:1},'4':{adh:0,brain:0},'5':{adh:1,rec:0}};
+  const S=presets(sc,P);Object.assign(S,{h:[],wt:[],ch:0,conc:0,acc:0,accw:0,dr:[]});
+  const LY0=20,LY1=120,CY0=130,CY1=290,BY0=310,BY1=410,C=[300,500,700,900];
+  loop(sc,(dt,t)=>{const p=S.p,st=+(sc.dataset.state||'0');g.clearRect(0,0,W,H);
+    const bound=p.adh&&p.rec&&st>=2;S.ch=ease(S.ch,bound?1:0,.02*Math.max(dt,.5));
+    rr(g,200,LY0,990,LY1-LY0,14,mix('#fefce8','#f59e0b',S.conc*.8),'#a16207',3);T(g,'← שתן בצינורית המאספת',1170,LY0+34,24,'#713f12','right');
+    C.forEach(x=>{rr(g,x-95,CY0,190,CY1-CY0,14,'#fbcfe8','#be185d',3);dot(g,x,CY0+86,18,'#f9a8d4','#9d174d',2);
+      for(let j=0;j<3;j++){const xx=x-55+j*55,y=ease(CY0+124,CY0+8,S.ch);rr(g,xx-9,y-10,18,22,5,'#38bdf8','#0369a1',2);}
+      const ry=CY1+2,cR=p.rec?'#1e3a8a':'#64748b';line(g,[[x,ry+12],[x,ry]],5,cR);line(g,[[x,ry],[x-8,ry-10]],5,cR);line(g,[[x,ry],[x+8,ry-10]],5,cR);
+      if(!p.rec){line(g,[[x-14,ry-14],[x+14,ry+14]],5,'#dc2626');line(g,[[x+14,ry-14],[x-14,ry+14]],5,'#dc2626');}});
+    rr(g,200,BY0,990,BY1-BY0,14,'#fee2e2','#b91c1c',3);T(g,'← דם',1170,BY1-16,24,'#7f1d1d','right');
+    dot(g,1120,240,36,'#e9d5ff','#6d28d9',3);T(g,'🧠',1120,252,32);
+    if(!p.brain){line(g,[[1092,212],[1148,268]],6,'#dc2626');line(g,[[1148,212],[1092,268]],6,'#dc2626');}
+    if(p.adh&&p.brain&&dt){S.acc+=.05*dt;while(S.acc>=1){S.acc--;S.h.push({x:1120,y:280,b:null});}}
+    S.h=S.h.filter(q=>{if(q.b==null){if(q.y<BY0+48)q.y+=1.4*dt;else q.x-=1.4*dt;
+        const c=C.find(c=>Math.abs(c-q.x)<5);if(c&&bound&&!S.h.some(o=>o.b===c))q.b=c;}
+      else{q.x=ease(q.x,q.b,.1);q.y=ease(q.y,CY1+26,.1);if(!bound)q.b=null;}
+      if(q.x<200)return false;g.save();g.translate(q.x,q.y);g.beginPath();for(let i=0;i<6;i++){const a=i*1.047;g.lineTo(Math.cos(a)*9,Math.sin(a)*9);}g.closePath();g.fillStyle='#ea580c';g.fill();g.restore();return true;});
+    if(S.h.length>40)S.h.splice(0,S.h.length-40);
+    if(dt){S.accw+=.3*dt;while(S.accw>=1){S.accw--;S.wt.push({x:1185,y:rnd(LY0+16,LY1-16),dn:0});}}
+    const open=S.ch>.85;
+    S.wt=S.wt.filter(w=>{if(!w.dn){w.x-=1.6*dt;const c=C.find(c=>Math.abs(c-w.x)<60);if(open&&c&&Math.random()<.05*dt){w.dn=1;w.x=c-55+55*Math.floor(rnd(0,3));}}
+      else{w.y+=1.8*dt;if(w.y>BY0+30)return false;}
+      if(w.x<200){S.dr.push({y:0});return false;}dot(g,w.x,w.y,5,'#3b82f6','#fff',1);return true;});
+    S.conc=ease(S.conc,open?1:0,.01*Math.max(dt,.5));
+    S.dr=S.dr.filter(d=>{d.y+=2.2*dt;const y=80+d.y;if(y>H)return false;dot(g,170,y,6,mix('#93c5fd','#d97706',S.conc));return true;});
+    T(g,'שתן',150,H-14,26,'#713f12');
+    rr(g,880,LY0+12,300,32,8,'rgba(255,255,255,.9)');T(g,'← שתן בצינורית המאספת',1170,LY0+34,24,'#713f12','right');
+  });
+},state:stdState});
+})();
+
+;
+/* גרסת העשרה (10.12.2026): שתי מעבדות ניבוי חדשות. ניבוי שגוי מקבל "לא נכון, נסו שוב", בלי לגלות את התשובה.
+   כל הערכים איכותיים, להמחשה בלבד. */
+(function(){
+'use strict';
+if(!window.Kit||!window.P)return;
+const el=P.el,NS='http://www.w3.org/2000/svg';
+function guess(parent,q,opts,ok,explain,done){const w=el('div','pred');w.innerHTML=`<div class="pq">🤔 ${q}</div>`;const row=el('div','popts');w.appendChild(row);const fb=el('div','pfb');w.appendChild(fb);
+  opts.forEach((t,i)=>{const b=el('button','b',t);b.onclick=e=>{e.stopPropagation();b.blur();if(w.dataset.done)return;
+    if(i===ok){w.dataset.done=1;b.classList.add('ok');row.querySelectorAll('button').forEach(x=>{if(x!==b)x.disabled=true;});fb.innerHTML='✅ נכון. '+explain;fb.classList.add('in');if(done)done();}
+    else{b.classList.add('no');b.disabled=true;fb.innerHTML='❌ לא נכון. נסו שוב.';fb.classList.add('in');}};row.appendChild(b);});
+  parent.appendChild(w);return w;}
+const svgEl=(tag,at)=>{const e=document.createElementNS(NS,tag);for(const k in at)e.setAttribute(k,at[k]);return e;};
+
+/* ================= השסתומים של הפקעית ================= */
+const OPT=['הסינון עולה','כמעט לא משתנה','יורד מעט','יורד הרבה'];
+const SC=[
+  {n:'💧 התייבשות',in:.5,aff:36,eff:12,gfr:80,a:2,af:'מתרחב',ef:'מתכווץ',why:'מגיע פחות דם, אבל הכליה מפצה: מרחיבה את העורקיק המביא (פרוסטגלנדינים) ומצרה את המוציא (אנגיוטנסין II). לחץ הסינון נשמר חלקית.'},
+  {n:'💊 NSAIDs, אצל אדם שתוי',in:1,aff:24,eff:20,gfr:96,a:1,af:'כמעט רגיל',ef:'רגיל',why:'אצל אדם שתוי הכליה כמעט לא נעזרת בפרוסטגלנדינים, ולכן ההשפעה קטנה.'},
+  {n:'🩺 מעכב ACE, אצל אדם שתוי',in:1,aff:26,eff:28,gfr:88,a:2,af:'רגיל',ef:'מתרחב',why:'העורקיק המוציא מתרחב, והלחץ בפקעית יורד מעט. זו גם הסיבה שהתרופה מגינה על הפקעיות בכליה כרונית.'},
+  {n:'💧 + 💊 התייבשות ו־NSAIDs',in:.5,aff:17,eff:12,gfr:42,a:3,af:'לא מתרחב',ef:'מתכווץ',why:'ההרחבה של העורקיק המביא בוטלה: פחות דם נכנס לפקעית, והסינון צונח. זה מה שקרה לאבי.'},
+  {n:'💧 + 🩺 התייבשות ומעכב ACE',in:.5,aff:36,eff:26,gfr:48,a:3,af:'מתרחב',ef:'לא מתכווץ',why:'העורקיק המוציא לא יכול להצר, ולכן הלחץ בפקעית לא נשמר.'},
+  {n:'💧 + 💊 + 🩺 + משתנים',in:.38,aff:17,eff:26,gfr:22,a:3,af:'לא מתרחב',ef:'לא מתכווץ',why:'שני הפיצויים בוטלו, והמשתנים מקטינים עוד את נפח הדם. זה השילוב המסוכן ביותר, והוא עלול לגרום לפגיעה כלייתית חריפה.'}];
+Kit.lab('valves',{t:'🔬 השסתומים של הפקעית',sub:'שני עורקיקים שומרים על לחץ הסינון. מה קורה כשהגוף מיובש, וכשתרופות מבטלות את הפיצוי?',how:['בוחרים מצב','מנבאים מה יקרה לסינון','רואים את העורקיקים ואת מד הסינון'],
+  take:'בהתייבשות הכליה מרחיבה את העורקיק המביא ומצרה את המוציא. NSAIDs ומעכבי ACE מבטלים את הפיצוי, ולכן בשילוב עם התייבשות הם מסוכנים.',build(body,api){
+  const side=api.side(),main=api.main();main.style.display='flex';main.style.flexDirection='column';
+  const sv=api.svg(main,'0 0 780 330');sv.style.cssText='height:330px;width:100%;direction:ltr;flex:0 0 auto';
+  sv.innerHTML='<ellipse cx="390" cy="170" rx="118" ry="108" fill="#fefce8" stroke="#f9a8b4" stroke-width="14"/>'+
+    '<text x="390" y="40" font-size="24" font-weight="700" text-anchor="middle" fill="#0f172a">פקעית</text>'+
+    '<text x="650" y="120" font-size="24" font-weight="700" text-anchor="middle" fill="#0f172a">עורקיק מביא</text><text x="130" y="120" font-size="24" font-weight="700" text-anchor="middle" fill="#0f172a">עורקיק מוציא</text>';
+  const aff=svgEl('path',{d:'M770,200 L470,200',stroke:'#ef4444','stroke-linecap':'round',fill:'none'}),eff=svgEl('path',{d:'M310,200 L10,200',stroke:'#ef4444','stroke-linecap':'round',fill:'none'});
+  [aff,eff].forEach(p=>{p.style.transition='stroke-width 1.4s ease';sv.appendChild(p);});
+  sv.appendChild(svgEl('circle',{cx:390,cy:180,r:62,fill:'none',stroke:'#dc2626','stroke-width':22}));
+  const ta=svgEl('text',{x:650,y:270,'font-size':24,'font-weight':700,'text-anchor':'middle',fill:'#9a3412'}),te=svgEl('text',{x:130,y:270,'font-size':24,'font-weight':700,'text-anchor':'middle',fill:'#9a3412'});sv.appendChild(ta);sv.appendChild(te);
+  const dots=[];for(let i=0;i<26;i++){const c=svgEl('circle',{r:7,fill:'#991b1b',stroke:'#fff','stroke-width':1.5});sv.appendChild(c);dots.push({c,t:i/26});}
+  const out=el('div','');out.style.cssText='font-size:24px;padding:4px 18px';main.appendChild(out);
+  let cur={in:1,aff:26,eff:20,gfr:100},flow=1;
+  const show=s=>{aff.style.strokeWidth=s.aff*1.5;eff.style.strokeWidth=s.eff*1.5;flow=s.in;ta.textContent=s.af||'';te.textContent=s.ef||'';
+    out.innerHTML=P.bar('סינון (GFR)',s.gfr,110,null,s.gfr<60?'#dc2626':s.gfr<90?'#d97706':'#16a34a',v=>v+'% מהתקין')+(s.why?`<div class="box">${s.why}</div>`:'');};
+  show(cur);out.innerHTML=P.bar('סינון (GFR)',100,110,null,'#16a34a',v=>'תקין')+'<div class="box">אדם בריא ושתוי. בחרו מצב.</div>';
+  api.frame(dt=>{dots.forEach((d,i)=>{d.t=(d.t+dt*.18*flow)%1;const t=d.t;let x,y;if(t<.4){x=770-t/.4*300;y=200+((i%3)-1)*6;}else if(t<.6){const a=(t-.4)/.2*6.283+3.14;x=390+Math.cos(a)*62;y=180+Math.sin(a)*62;}else{x=310-(t-.6)/.4*300;y=200+((i%3)-1)*5;}
+    d.c.setAttribute('cx',x.toFixed(1));d.c.setAttribute('cy',y.toFixed(1));d.c.style.display=(i/26)<Math.min(1,flow+.05)?'':'none';});});
+  side.appendChild(el('div','','<b>בחרו מצב, ונבאו מה יקרה לסינון.</b>'));
+  const list=el('div','');side.appendChild(list);let box=null;
+  SC.forEach((s,i)=>{const b=api.btn(list,s.n,()=>{list.querySelectorAll('.b').forEach(x=>x.classList.remove('on'));b.classList.add('on');if(box)box.remove();
+    show({in:1,aff:26,eff:20,gfr:100});out.innerHTML=P.bar('סינון (GFR)',100,110,null,'#16a34a',v=>'?')+'<div class="box">מה יקרה? נבאו.</div>';
+    box=guess(side,`${s.n.replace(/^[^א-ת]+/,'')}: מה יקרה לסינון?`,OPT,s.a,'',()=>{show(s);b.textContent='✓ '+s.n;});});});
+}});
+
+/* ================= לאן הולכים המים? ================= */
+Kit.lab('water',{t:'💧 לאן הולכים המים?',sub:'לחץ הדם דוחף נוזל החוצה מהנים, והחלבונים בדם מושכים אותו פנימה. מה קורה כשמשנים אחד מהם?',how:['מנבאים','רואים את החצים','רואים את הרגל'],
+  take:'בצקת נוצרת כשיוצא מהנימים יותר נוזל ממה שחוזר. אפשר להגיע אליה בשתי דרכים: לחץ דם גבוה בנימים, או מעט חלבון בדם.',build(body,api){
+  const side=api.side(),main=api.main();let alb=0,bp=0;
+  const sv=api.svg(main,'0 0 780 470');sv.style.cssText='height:100%;width:100%;direction:ltr';
+  function model(){const Pa=bp?45:35,Pv=bp?20:15,pi=alb?15:25;const o=Math.max(0,Pa-pi),b=Math.max(0,pi-Pv);return{o,b,ed:Math.max(0,o-b-4)};}
+  function arrows(x0,n,w,up,col){let s='';for(let i=0;i<n;i++){const x=x0+i*55;s+=up?`<path d="M${x},140 L${x},${92}" stroke="${col}" stroke-width="${w}" marker-end="url(#wa)"/><path d="M${x},${220} L${x},${268}" stroke="${col}" stroke-width="${w}" marker-end="url(#wa)"/>`
+      :`<path d="M${x},${86} L${x},${134}" stroke="${col}" stroke-width="${w}" marker-end="url(#wa)"/><path d="M${x},${274} L${x},${226}" stroke="${col}" stroke-width="${w}" marker-end="url(#wa)"/>`;}return s;}
+  function draw(){const m=model(),sw=Math.min(1.9,1+m.ed/18);
+    const T=(t,x,y,c,fs)=>`<text x="${x}" y="${y}" font-size="${fs||24}" font-weight="700" text-anchor="middle" fill="${c||'#0f172a'}">${t}</text>`;
+    let s='<defs><marker id="wa" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="3.2" markerHeight="3.2" orient="auto"><path d="M0,0L10,5L0,10z" fill="#2563eb"/></marker></defs>';
+    s+=`<rect x="10" y="60" width="520" height="240" rx="18" fill="${m.ed>0?'#dbeafe':'#fef9c3'}" stroke="#a16207" stroke-width="2"/>`+T('רקמה',270,50,'#a16207');
+    s+='<rect x="40" y="148" width="460" height="64" rx="10" fill="#fecaca" stroke="#b91c1c" stroke-width="3"/>'+T('זרימת הדם ←',270,190,'#7f1d1d');
+    s+=T('קצה עורקי',430,330)+T('קצה ורידי',110,330);
+    if(m.o>0)s+=arrows(380,3,3+m.o*.5,true,'#2563eb');if(m.b>0)s+=arrows(60,3,3+m.b*.5,false,'#2563eb');
+    s+=T(`יוצא: ${m.o}`,430,365,'#1d4ed8')+T(`חוזר: ${m.b}`,110,365,'#1d4ed8');
+    s+=T(`אלבומין: ${alb?'נמוך':'תקין'}   ·   לחץ דם בנימים: ${bp?'גבוה':'תקין'}`,270,420,'#0f172a',24);
+    // רגל
+    s+=`<g transform="translate(655,250)"><path d="M${-40*sw},-220 C${-42*sw},-120 ${-38*sw},-40 ${-34*sw},40 L${-36*sw},120 C${-40*sw},150 -30,170 40,175 L80,175 C90,160 60,140 ${36*sw},120 L${34*sw},40 C${38*sw},-40 ${40*sw},-120 ${42*sw},-220 Z" fill="#f5d0b8" stroke="#a16207" stroke-width="3"/></g>`;
+    s+=T(m.ed>0?'בצקת':'רגל תקינה',655,465,m.ed>0?'#1d4ed8':'#0f172a');
+    sv.innerHTML=s;}
+  draw();
+  const step=(i)=>{const S=[
+    ['חלבון (אלבומין) אובד בשתן, והאלבומין בדם יורד. מה יקרה בקצה הוורידי?',['פחות נוזל יחזור לדם','יותר נוזל יחזור לדם','אין שינוי'],0,'החלבונים הם שמושכים נוזל חזרה לנים. בלי מספיק אלבומין, הנוזל נשאר ברקמה.',()=>{alb=1;bp=0;}],
+    ['הכליה אוגרת מלח ומים, והלחץ בנימים עולה (האלבומין תקין). מה יקרה בקצה העורקי?',['פחות נוזל ייצא לרקמה','אין שינוי','יותר נוזל ייצא לרקמה'],2,'לחץ גבוה יותר דוחף יותר נוזל החוצה, מהר יותר ממה שהוא חוזר.',()=>{alb=0;bp=1;}],
+    ['אצל רחל שני הדברים יחד: מעט אלבומין ולחץ גבוה. הבצקת תהיה:',['קטנה יותר מכל אחד לבד','גדולה יותר מכל אחד לבד','כמו באחד מהם'],1,'שני המנגנונים מצטרפים: יוצא יותר וחוזר פחות.',()=>{alb=1;bp=1;}]][i];
+    guess(side,S[0],S[1],S[2],S[3],()=>{S[4]();draw();if(i<2)api.btn(side,'המשך ←',b=>{b.remove();step(i+1);},'go');else free();});};
+  function free(){side.appendChild(el('div','','<b>עכשיו נסו לבד:</b>'));
+    const a=api.btn(side,'אלבומין נמוך',()=>{alb=1-alb;a.classList.toggle('on',!!alb);draw();});a.classList.add('on');
+    const b=api.btn(side,'לחץ דם גבוה',()=>{bp=1-bp;b.classList.toggle('on',!!bp);draw();});b.classList.add('on');}
+  step(0);
+}});
+})();
