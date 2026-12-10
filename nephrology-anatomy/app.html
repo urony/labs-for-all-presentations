@@ -585,6 +585,533 @@ section[data-src="24"] .labbar{right:20px;bottom:64px}
 
 /* the close button of the explanation stays clear of the first line */
 #stage section[data-kind=quiz] .xp:not(.min){padding-left:58px}
+
+/* נפרולוגיה v7 (10.12.2026): סצנות חיות. אנימציה רצה רק בשקף הפעיל (.live). */
+.scene{overflow:visible}
+.scene>svg.scsvg{display:block;width:100%;height:100%;overflow:visible}
+.scene:not(.live) *{animation-play-state:paused!important}
+i.stm{width:0!important;height:0!important;overflow:hidden;pointer-events:none;opacity:0!important}
+.scene path.flowp{fill:none;stroke:none}
+.scene g.flowdots{pointer-events:none}
+.scene [data-from]{opacity:0;transition:opacity .6s}
+.scene [data-from].son{opacity:1}
+.scene text.lb{font:700 24px 'Segoe UI',Calibri,Arial,sans-serif;fill:#1f2937;text-anchor:middle;direction:rtl;unicode-bidi:embed;
+  paint-order:stroke;stroke:#fff;stroke-width:6px;stroke-linejoin:round}
+.scene .ld line{stroke:#334155;stroke-width:2}.scene .ld circle{fill:#334155}
+
+/* האיור המקורי: מוסתר, ומוצג במקום הסצנה בכפתור */
+.v7orig{display:none;pointer-events:none}
+section.showorig .v7orig{display:block}
+section.showorig .scene,section.showorig .v7cards,section.showorig .v7sub,section.showorig .v7ban{visibility:hidden}
+.labbar button.v7o.on{background:#0f2a5c;color:#fff}
+
+/* ---- הנפרון החי (שקף 28) ---- */
+.scene .vs path{fill:none;stroke:#d63a3a;stroke-linecap:round;stroke-linejoin:round}
+.scene .vs .vw{stroke:#8f1d1d}
+.scene .vs.net path{stroke:#a3527f}
+.scene .vs .ven{stroke:#4f5fc7}
+.scene .vs .tuft{stroke:#c62828}
+.scene .tw{fill:none;stroke:#c99a45;stroke-linecap:round;stroke-linejoin:round}
+.scene .tl{fill:none;stroke:#fff3c4;stroke-linecap:round;stroke-linejoin:round}
+.scene .cap0{fill:none;stroke:none}
+.scene .cap{fill:#fff3c4;stroke:#c99a45;stroke-width:12}
+.scene .pa{fill:none;stroke-width:4;stroke-linecap:round}
+.scene .ra{stroke:#15803d}.scene .wa{stroke:#1d4ed8}.scene .sa{stroke:#c2410c}
+/* כל כרטיס בצבע החץ של התהליך שלו */
+.ncard.v7c2{box-shadow:inset -9px 0 0 #d97706}
+.ncard.v7c3{box-shadow:inset -9px 0 0 #15803d}
+.ncard.v7c4{box-shadow:inset -9px 0 0 #c2410c}
+
+/* ---- שני ברזים (שקף 46) ---- */
+.v7sub{text-align:center;font:800 34px 'Segoe UI',Calibri,Arial,sans-serif;color:#0f2a5c}
+.scene[data-scene=taps] .aff,.scene[data-scene=taps] .eff,.scene[data-scene=taps] .tuft{fill:none;stroke-linecap:round;stroke-linejoin:round;transition:stroke-width .8s}
+.scene[data-scene=taps] .vo{stroke:#8f1d1d}.scene[data-scene=taps] .vi{stroke:#e05252}
+.scene[data-scene=taps] .aff.vi{stroke-width:30}.scene[data-scene=taps] .aff.vo{stroke-width:36}
+.scene[data-scene=taps] .eff.vi{stroke-width:18}.scene[data-scene=taps] .eff.vo{stroke-width:24}
+.scene[data-scene=taps][data-state="1"] .aff.vi{stroke-width:13}.scene[data-scene=taps][data-state="1"] .aff.vo{stroke-width:19}
+.scene[data-scene=taps][data-state="2"] .aff.vi{stroke-width:48}.scene[data-scene=taps][data-state="2"] .aff.vo{stroke-width:54}
+.scene[data-scene=taps][data-state="3"] .eff.vi{stroke-width:7}.scene[data-scene=taps][data-state="3"] .eff.vo{stroke-width:13}
+.scene[data-scene=taps][data-state="4"] .eff.vi{stroke-width:32}.scene[data-scene=taps][data-state="4"] .eff.vo{stroke-width:38}
+.scene .bx{fill:#fff;stroke-width:2.5}.scene .bx.r{stroke:#b91c1c}.scene .bx.b{stroke:#1d4ed8}
+.scene text.red{fill:#991b1b}.scene text.dred{fill:#7f1d1d}.scene text.dblue{fill:#1e3a8a}.scene text.navy{fill:#0f2a5c}
+.scene .ldl{stroke:#334155;stroke-width:2.5}
+.scene .nw{opacity:0;transition:opacity .4s}.scene .nw.cur{opacity:1}
+.scene .sq line{stroke-width:5;stroke-linecap:round}
+.scene .ndl line{stroke:#1e293b;stroke-width:5;stroke-linecap:round}
+.scene .ndl{transform-origin:745px 240px;transform-box:view-box;transition:transform .9s cubic-bezier(.3,1.4,.5,1);transform:rotate(8deg)}
+.scene[data-state="1"] .ndl,.scene[data-state="4"] .ndl{transform:rotate(-55deg)}
+.scene[data-state="2"] .ndl{transform:rotate(58deg)}
+.scene[data-state="3"] .ndl{transform:rotate(50deg)}
+.scene .barbg{fill:#e2e8f0}
+.scene .barf{fill:#2563eb;transform-origin:825px 351px;transform-box:view-box;transition:transform .9s;transform:scaleX(.5)}
+.scene[data-state="1"] .barf,.scene[data-state="4"] .barf{transform:scaleX(.22)}
+.scene[data-state="2"] .barf{transform:scaleX(.86)}
+.scene[data-state="3"] .barf{transform:scaleX(.78)}
+.v7cards{display:flex;flex-direction:column;gap:10px}
+.v7card{background:#fff;border:2px solid #cbd5e1;border-radius:14px;padding:6px 14px 8px;box-shadow:0 3px 10px rgba(15,23,42,.08);transition:opacity .45s,box-shadow .45s}
+.v7card.up{border-right:9px solid #ea580c}.v7card.down{border-right:9px solid #2563eb}
+.v7card .ct{font:800 27px 'Segoe UI',Calibri,Arial,sans-serif;color:#0f2a5c}
+.v7card .cr{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:2px}
+.v7card .cw{font-size:25px;color:#1f2937}
+.v7card .chip{font-size:25px;font-weight:800;padding:1px 10px 3px;border-radius:10px;white-space:nowrap;color:#111827;background:#f1f5f9}
+.v7card.up .chip{background:#ffedd5}.v7card.down .chip{background:#dbeafe}
+.v7cards:has(.cur) .v7card.on:not(.cur){opacity:.45}
+.v7card.cur{box-shadow:0 0 0 4px #fbbf24,0 6px 16px rgba(15,23,42,.14)}
+.v7ban{text-align:center;font:800 34px 'Segoe UI',Calibri,Arial,sans-serif;color:#0f2a5c;background:#fff;border:3px solid #0f2a5c;border-radius:16px;padding:2px 10px 6px}
+
+/* ---- ADH על הגוף (שקף 72) ---- */
+.scene .body{fill:#f7e8da;stroke:#c9a283;stroke-width:3}
+.scene .brain{fill:#f6cad5;stroke:#c2577a;stroke-width:2}
+.scene .vsl path{fill:none;stroke:#ef9a9a;stroke-width:8;stroke-linecap:round}
+.scene .ur{fill:none;stroke:#d6b55a;stroke-width:4;stroke-linecap:round}
+.scene .kid{fill:#b9553f;stroke:#7f2f22;stroke-width:2}
+.scene .bld{fill:#fde68a;stroke:#b08900;stroke-width:2}
+.scene .hyp{fill:#e11d48}
+.scene .pulse{fill:none;stroke:#e11d48;stroke-width:3;transform-origin:170px 82px;transform-box:view-box;animation:v7pulse 1.4s infinite}
+@keyframes v7pulse{0%{transform:scale(1);stroke-opacity:1}100%{transform:scale(2.8);stroke-opacity:0}}
+.scene .stalk{stroke:#7c3aed;stroke-width:3}
+.scene .pit{fill:#7c3aed}
+.scene .pglow{fill:#a78bfa;fill-opacity:.5}
+.scene .ldd{stroke:#94a3b8;stroke-width:2;stroke-dasharray:5 5}
+.scene .ins{fill:#fff7f7;stroke:#dc2626;stroke-width:3}
+.scene .rbc{fill:#ef4444;stroke:#b91c1c;stroke-width:1.5}
+.scene .sol{fill:#1f2937}
+.scene .mk path{fill:#0f172a}
+.scene .mk{transition:transform .9s;transform:translateX(38px)}
+.scene[data-state="6"] .mk,.scene[data-state="7"] .mk{transform:translateX(0)}
+.scene text.hi{fill:#991b1b}.scene text.ok{fill:#166534}
+.scene .ua{fill:#f5e07a}.scene .ub{fill:#c98a0b}
+.scene .cup{fill:none;stroke:#475569;stroke-width:3}
+.scene text.adhd{fill:#5b21b6;direction:ltr}
+
+/* נפרולוגיה v7a (10.12.2026): שקפים 6, 15, 25, 29, 31, 37, 38 */
+.v7a-ov{pointer-events:none}
+.scene .v7a-body{fill:#f7e8da;stroke:#c9a283;stroke-width:3}
+.scene .v7a-brain{fill:#f6cad5;stroke:#c2577a;stroke-width:2;transition:fill .5s}
+.scene .v7a-kid{fill:#b9553f;stroke:#7f2f22;stroke-width:2;transition:stroke .5s,filter .5s}
+.scene .v7a-ur,.scene .v7a-ura{fill:none;stroke:#d6b55a;stroke-width:4;stroke-linecap:round;transition:stroke-width .6s}
+.scene .v7a-bld{fill:#fde68a;stroke:#b08900;stroke-width:2}
+.scene .v7a-art{fill:none;stroke:#ef9a9a;stroke-width:6;stroke-linecap:round}
+.scene .v7a-heart{fill:#dc2626;stroke:#991b1b;stroke-width:1.5}
+.scene text.lb.v7a-ul{transition:fill .5s}
+
+/* ---- שקף 6: התפקידים על הגוף ---- */
+.scene .v7a-water{fill:#93c5fd;fill-opacity:.5}
+.scene .v7a-wave{fill:none;stroke:#2563eb;stroke-width:3}
+.scene .v7a-cup{fill:#fff;stroke:#475569;stroke-width:2.5}
+.scene .v7a-urine{fill:#f5d061}
+.scene .v7a-wst{fill:#6b3a1e}
+.scene .v7a-tube{fill:none;stroke:#475569;stroke-width:3}
+.scene .v7a-cuff{fill:#64748b;stroke:#334155;stroke-width:2}
+.scene .v7a-dial{fill:#fff;stroke:#334155;stroke-width:3}
+.scene .v7a-ndl6 line{stroke:#1e293b;stroke-width:4;stroke-linecap:round}
+.scene .v7a-ndl6{transform-origin:60px 306px;transform-box:view-box;animation:v7aBp 1s ease-in-out infinite}
+@keyframes v7aBp{0%,100%{transform:rotate(-9deg)}35%{transform:rotate(9deg)}}
+section .ln.v7a-hl{width:fit-content;margin-left:auto;border-radius:12px;transition:background .5s,box-shadow .5s}
+section .ln.v7a-hl.cur{background:#fef3c7;box-shadow:0 0 0 6px #fef3c7}
+
+/* ---- שקף 15: חמשת המקרים על הגוף ---- */
+#stage .v7a-cmw{flex:1;height:100%;min-width:0}
+#stage .v7a-cmw>svg{width:100%;height:100%;max-height:478px}
+.scene .v7a-bone{fill:none;stroke:#e2e8f0;stroke-width:10;stroke-linecap:round;transition:stroke .5s}
+.scene .v7a-pro{fill:#e9a17b;stroke:#9a3412;stroke-width:1.5;transform-box:fill-box;transform-origin:center;transition:transform 1s}
+.scene .v7a-bub{fill:#fff7ed;stroke:#c99a45;stroke-width:4;transition:stroke .5s}
+.scene .v7a-tuftm{fill:none;stroke:#c62828;stroke-width:4;stroke-linecap:round}
+.scene .v7a-zl{stroke:#94a3b8;stroke-width:2;stroke-dasharray:4 4}
+.casemap .v7a-adh,.casemap .v7a-epo,.casemap .v7a-prt,.casemap .v7a-uwf{opacity:0;transition:opacity .5s}
+.casemap:has(.z-brain.on) .v7a-adh,.casemap:has(.z-horm.on) .v7a-epo,.casemap:has(.z-glom.on) .v7a-prt,.casemap:has(.z-ureter.on) .v7a-uwf{opacity:1}
+.casemap:has(.z-brain.on) .v7a-brain{fill:#fb7185;stroke:#be123c;stroke-width:3}
+.casemap:has(.z-horm.on) .v7a-kh .v7a-kid{stroke:#be185d;stroke-width:4;filter:drop-shadow(0 0 5px #f472b6)}
+.casemap:has(.z-horm.on) .v7a-bone{stroke:#f9a8d4}
+.casemap:has(.z-glom.on) .v7a-bub{stroke:#dc2626}
+.casemap:has(.z-ureter.on) .v7a-urd{stroke-width:8}
+.casemap:has(.z-outlet.on) .v7a-pro{transform:scale(1.9)}
+.casemap .zone circle{transition:fill .4s}
+
+/* ---- גלי התכווצות (v7a.js) ---- */
+.scene .v7a-bol{fill:#fbbf24;stroke:#b45309;stroke-width:1.5}
+.scene .v7a-ring{fill:#7c2d12}
+.scene path.v7a-mvp,.scene path.v7a-seg{fill:none;stroke:none}
+
+/* ---- שקף 25: מסע טיפת דם ---- */
+.scene .v7a-trail{fill:none;stroke:#facc15;stroke-width:5;stroke-dasharray:2 9;stroke-linecap:round}
+.scene .v7a-trail.son{transition-delay:1.4s}
+.scene .v7a-drop{opacity:0;transition:opacity .3s}
+.scene .v7a-drop path{stroke:#fff;stroke-width:2.5;filter:drop-shadow(0 1px 3px rgba(0,0,0,.45))}
+.scene[data-scene=v7a-blood] g[data-cur]{opacity:0;transition:opacity .5s}
+.scene[data-scene=v7a-blood] g[data-cur].cur{opacity:1}
+.scene .v7a-hlr{fill:#fde047;fill-opacity:.6;mix-blend-mode:multiply}
+.scene .v7a-gbox{fill:#fff;stroke:#cbd5e1;stroke-width:2}
+.scene text.v7a-rd{opacity:0;transition:opacity .4s;font-size:28px;fill:#0f2a5c}
+.scene text.v7a-rd.cur{opacity:1}
+.scene .v7a-ndl line{stroke:#1e293b;stroke-width:6;stroke-linecap:round}
+.scene .v7a-ndl{transform-origin:125px 450px;transform-box:view-box;transition:transform 1.4s cubic-bezier(.3,1.3,.5,1);transform:rotate(-85deg)}
+.scene[data-scene=v7a-blood][data-state="1"] .v7a-ndl{transform:rotate(84deg)}
+.scene[data-scene=v7a-blood][data-state="2"] .v7a-ndl{transform:rotate(72deg)}
+.scene[data-scene=v7a-blood][data-state="3"] .v7a-ndl{transform:rotate(18deg)}
+.scene[data-scene=v7a-blood][data-state="4"] .v7a-ndl{transform:rotate(9deg)}
+.scene[data-scene=v7a-blood][data-state="5"] .v7a-ndl{transform:rotate(-58deg)}
+.scene[data-scene=v7a-blood][data-state="6"] .v7a-ndl{transform:rotate(-67deg)}
+.scene[data-scene=v7a-blood][data-state="7"] .v7a-ndl{transform:rotate(-81deg)}
+
+/* ---- שקף 29: הנפרון בקליפה ובליבה ---- */
+.scene .v7a-cx{fill:#fdf0e2;transition:fill .6s}
+.scene .v7a-md{fill:#f8e1e4;transition:fill .6s}
+.scene[data-scene=v7a-bands][data-state="1"] .v7a-cx{fill:#fbd9b0}
+.scene[data-scene=v7a-bands][data-state="2"] .v7a-md{fill:#f2bcc6}
+.scene .v7a-bord{stroke:#64748b;stroke-width:3;stroke-dasharray:12 9}
+.scene .v7a-glow path,.scene .v7a-glow circle{fill:none;stroke:#f59e0b;stroke-opacity:.55;stroke-linecap:round;stroke-linejoin:round}
+.scene g.v7a-glow{opacity:0;transition:opacity .6s}
+.scene g.v7a-glow.cur{opacity:1}
+.scene .v7a-brk{fill:none;stroke:#334155;stroke-width:2.5}
+.scene .v7a-ldd{stroke:#334155;stroke-width:2}
+.scene .v7a-lc,.scene .v7a-lm,.scene .v7a-lb{transition:opacity .5s}
+.scene[data-scene=v7a-bands][data-state="1"] .v7a-lm,.scene[data-scene=v7a-bands][data-state="2"] .v7a-lc{opacity:.3}
+.scene text.v7a-bn{font-size:30px;font-weight:800;fill:#7c2d12}
+.scene text.v7a-bnm{fill:#881337}
+
+/* ---- שקף 31: זרימה בדרכי השתן ---- */
+.scene .v7a-bfill{fill:#facc15;fill-opacity:.6;transform-box:view-box;transform-origin:783px 562px;transform:scaleY(0);transition:transform 3.5s ease-in-out}
+.scene[data-scene=v7a-tract][data-state="1"] .v7a-bfill{transform:scaleY(.25)}
+.scene[data-scene=v7a-tract][data-state="2"] .v7a-bfill{transform:scaleY(.92)}
+.scene[data-scene=v7a-tract][data-state="3"] .v7a-bfill{transform:scaleY(.07)}
+.scene .v7a-sq{stroke:#334155;stroke-width:4;stroke-linecap:round}
+.v7a-cap31{display:flex;flex-direction:column;gap:8px;direction:rtl}
+.v7a-cap31 .v7a-row{display:flex;gap:12px;align-items:flex-start;background:#fff;border:2px solid #cbd5e1;border-radius:14px;padding:5px 12px 6px;
+  font:600 26px 'Segoe UI',Calibri,Arial,sans-serif;line-height:1.2;color:#0f2a5c;box-shadow:0 3px 10px rgba(15,23,42,.08);transition:opacity .45s,box-shadow .45s}
+.v7a-cap31 .v7a-ic{flex:0 0 auto;width:32px;height:32px;border-radius:50%;background:#0f2a5c;color:#fff;font-weight:800;font-size:24px;display:flex;align-items:center;justify-content:center;margin-top:2px}
+.v7a-cap31 .v7a-row.cur{box-shadow:0 0 0 4px #fbbf24,0 6px 16px rgba(15,23,42,.14)}
+
+/* ---- שקפים 37, 38: התקלה על דרכי השתן ---- */
+.scene.v7a-cs{opacity:0;transition:opacity .7s .3s}
+.scene.v7a-cs[data-state="1"],.scene.v7a-cs[data-state="2"],.scene.v7a-cs[data-state="3"]{opacity:1}
+#stage .casep .photo.v7a-ph{z-index:3}
+#stage .casep .photo.v7a-ph img{transform-origin:100% 0;transition:transform .8s}
+#stage .casep .photo.v7a-ph.son img{transform:scale(.34)}
+.scene .v7a-card{fill:#fff;stroke:#e2e8f0;stroke-width:2}
+.scene .v7a-pelv{fill:#f5e3a3;stroke:#b08900;stroke-width:2;transform-box:fill-box;transform-origin:center;transition:transform 1.2s}
+.scene .v7a-cu{fill:none;stroke:#e0b552;stroke-width:10;stroke-linecap:round;transition:stroke-width 1.2s}
+.scene .v7a-cuhl{fill:none;stroke:#facc15;stroke-width:26;stroke-linecap:round;stroke-opacity:.6}
+.scene .v7a-bwall{fill:#fdf2f2;stroke:#b4535f;stroke-width:7}
+.scene .v7a-cfill{fill:#fcd34d;fill-opacity:.85;transform-box:view-box;transform-origin:150px 376px;transform:scaleY(.42);transition:transform 2.5s ease-in-out}
+.scene .v7a-ureth{fill:none;stroke:#e0b552;stroke-width:9;stroke-linecap:round}
+.scene .v7a-uthin{fill:none;stroke:#e0b552;stroke-width:9;transition:stroke-width 1.4s .6s}
+.scene .v7a-pro2{fill:#e9a17b;stroke:#9a3412;stroke-width:2.5;transform-box:fill-box;transform-origin:center;transition:transform 1.6s .4s}
+.scene .v7a-stone path{fill:#57534e;stroke:#1c1917;stroke-width:2}
+.scene .v7a-bolt{fill:#fde047;stroke:#b45309;stroke-width:2.5;stroke-linejoin:round}
+.scene .v7a-pr{stroke:#c2410c;stroke-width:5;stroke-linecap:round}
+.scene .v7a-beam{fill:#93c5fd;fill-opacity:.45}
+.scene .v7a-probe{fill:#334155}
+.scene .v7a-res{fill:none;stroke:#1e3a8a;stroke-width:4}.scene .v7a-ldl2{stroke:#334155;stroke-width:2}
+/* האבן: מעליה השופכן מתרחב ואגן הכליה מתנפח */
+.scene[data-scene=v7a-s12][data-state="2"] .v7a-cud,.scene[data-scene=v7a-s12][data-state="3"] .v7a-cud{stroke-width:17}
+.scene[data-scene=v7a-s12][data-state="2"] .v7a-kgR .v7a-pelv,.scene[data-scene=v7a-s12][data-state="3"] .v7a-kgR .v7a-pelv{transform:scale(1.7)}
+.scene[data-scene=v7a-s12][data-state="3"] text.v7a-ul{fill:#9a3412}
+/* הערמונית: גדלה, השופכה צרה, נשארת שארית, והלחץ עולה לשני הצדדים */
+.scene[data-scene=v7a-s14] .v7a-cfill{transform:scaleY(.9)}
+.scene[data-scene=v7a-s14][data-state="2"] .v7a-cfill,.scene[data-scene=v7a-s14][data-state="3"] .v7a-cfill{transform:scaleY(.36)}
+.scene[data-scene=v7a-s14][data-state="1"] .v7a-pro2,.scene[data-scene=v7a-s14][data-state="2"] .v7a-pro2,.scene[data-scene=v7a-s14][data-state="3"] .v7a-pro2{transform:scale(1.8)}
+.scene[data-scene=v7a-s14][data-state="1"] .v7a-uthin,.scene[data-scene=v7a-s14][data-state="2"] .v7a-uthin,.scene[data-scene=v7a-s14][data-state="3"] .v7a-uthin{stroke-width:2.5}
+.scene[data-scene=v7a-s14][data-state="2"] .v7a-cud2,.scene[data-scene=v7a-s14][data-state="3"] .v7a-cud2{stroke-width:14}
+.scene[data-scene=v7a-s14][data-state="2"] .v7a-pelv,.scene[data-scene=v7a-s14][data-state="3"] .v7a-pelv{transform:scale(1.45)}
+
+/* v7b (10.12.2026): שקפים 44, 45, 47, 53, 58, 59. */
+.scene path.v7bf{fill:none;stroke:none}
+.scene text.lb.v7b-30{font-size:30px}
+.scene text.lb.v7b-st{text-anchor:start}
+.scene text.lb.v7b-st2{font-size:24px}
+.scene text.v7b-amb{fill:#92400e}.scene text.v7b-grn{fill:#166534}.scene text.v7b-org{fill:#9a3412}.scene text.v7b-dred{fill:#7f1d1d}
+.scene text.v7b-navy{fill:#0f2a5c}.scene text.v7b-brn{fill:#78350f}.scene text.v7b-blu{fill:#1e3a8a}.scene text.v7b-pur{fill:#581c87}
+.scene text.v7b-ok{fill:#166534}
+.scene .v7b-ldl{stroke:#334155;stroke-width:2.5}
+.scene .v7b-ldb{stroke:#1d4ed8;stroke-width:3}.scene .v7b-ldp{stroke:#6d28d9;stroke-width:3}
+
+/* 44: the counter and the equation */
+.scene .v7b-urn{fill:none;stroke:#eab308;stroke-width:18;stroke-linecap:round}
+.scene .v7b-lvl{fill:#fcd34d;transform-box:fill-box;transform-origin:50% 100%;transform:scaleY(.012)}
+.scene .v7b-beak{fill:none;stroke:#475569;stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+.scene text.v7b-num{font-size:46px;font-weight:800;fill:#111827}
+.v7b-eq{display:flex;align-items:center;justify-content:center;gap:8px;direction:rtl;font:700 26px 'Segoe UI',Calibri,Arial,sans-serif;color:#111827}
+.v7b-eq [data-from]{opacity:0;transition:opacity .6s}.v7b-eq [data-from].son{opacity:1}
+.v7b-eq b{font-size:32px;color:#111827}
+.v7b-ch{padding:3px 11px 6px;border-radius:12px;border:2.5px solid;background:#fff;white-space:nowrap;color:#111827}
+.v7b-ch.cu{border-color:#a16207;background:#fef9c3}.v7b-ch.cf{border-color:#d97706;background:#fffbeb}
+.v7b-ch.cr{border-color:#15803d;background:#f0fdf4}.v7b-ch.cs{border-color:#c2410c;background:#fff7ed}
+section.showorig .v7b-eq,section.showorig .v7b-net{visibility:hidden}
+
+/* 45 and 47: capillary, membrane, Bowman's space */
+.scene .v7b-cap{fill:#fde8e8;stroke:#b91c1c;stroke-width:3}
+.scene .v7b-bsp{fill:#fff6d6}
+.scene .v7b-bw{stroke:#c99a45;stroke-width:6}
+.scene .v7b-mem{fill:#64748b}
+.scene .v7b-neg{fill:#1e3a8a;stroke:#fff;stroke-width:1.5}.scene .v7b-negm{stroke:#fff;stroke-width:2.4;stroke-linecap:round}
+.scene .v7b-prs{fill:none;stroke:#991b1b;stroke-width:7;stroke-linecap:round}
+.scene .v7b-lgb{fill:#fff;stroke:#cbd5e1;stroke-width:2}
+.scene text.v7b-an{font:800 40px 'Segoe UI',Calibri,Arial,sans-serif;fill:#fff;text-anchor:middle;paint-order:stroke;stroke:rgba(0,0,0,.25);stroke-width:3px}
+.scene .v7b-uno{fill:none;stroke:#fff;stroke-width:3;stroke-dasharray:7 6}
+.scene .v7b-pop.son{animation:v7bpop .7s ease-out}
+@keyframes v7bpop{0%{opacity:0;transform:translateY(-12px)}100%{opacity:1;transform:none}}
+.v7b-net{font:800 30px 'Segoe UI',Calibri,Arial,sans-serif;color:#14532d;background:#fff;border:3px solid #16a34a;border-radius:16px;padding:4px 16px 8px;text-align:center;direction:rtl}
+
+/* 53: the case closure */
+#stage section.v7b-c11 .casep .photo img{height:236px}
+.scene .v7b-cup{fill:none;stroke:#475569;stroke-width:3.5;stroke-linejoin:round}
+.scene .v7b-ur{fill:#fde68a}
+.scene .v7b-hurt{fill:none;stroke:#111827;stroke-width:4;transform-box:fill-box;transform-origin:center;animation:v7bhurt 1.3s infinite}
+@keyframes v7bhurt{0%{transform:scale(.8);opacity:1}100%{transform:scale(1.9);opacity:0}}
+.scene .v7b-hurt0{fill:#fff;stroke:#111827;stroke-width:3}
+.scene .v7b-crk{fill:none;stroke:#dc2626;stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+
+/* 58: the cell */
+.scene .v7b-lum{fill:#fff6d6}
+.scene .v7b-mv{fill:#fbd5ab;stroke:#c08457;stroke-width:1.5}
+.scene .v7b-cell{fill:#fde7c8;stroke:#c08457;stroke-width:4}
+.scene .v7b-nuc{fill:#ddd6fe;stroke:#7c3aed;stroke-width:3}
+.scene .v7b-vsl{fill:#fecaca;stroke:#b91c1c;stroke-width:4}
+.scene .v7b-pump{fill:#a78bfa;stroke:#5b21b6;stroke-width:3}
+.scene .v7b-glut{fill:#5eead4;stroke:#0f766e;stroke-width:3}
+.scene .v7b-sglt{fill:#c4b5fd;stroke:#5b21b6;stroke-width:3}
+.scene .v7b-aqp{fill:#93c5fd;stroke:#1d4ed8;stroke-width:2.5}
+.scene .v7b-star{fill:#fde047;stroke:#a16207;stroke-width:2.5}
+.scene text.v7b-atpt{font:800 22px 'Segoe UI',Calibri,Arial,sans-serif;fill:#422006;text-anchor:middle}
+.scene .v7b-atp{opacity:.35;transition:opacity .5s}
+.scene[data-state="1"] .v7b-atp,.scene[data-state="2"] .v7b-atp,.scene[data-state="3"] .v7b-atp,.scene[data-state="4"] .v7b-atp{opacity:1}
+.scene[data-scene=v7b-ce]:not([data-state="0"]) .v7b-star{transform-box:fill-box;transform-origin:center;animation:v7bbeat 1.3s infinite}
+@keyframes v7bbeat{0%,100%{transform:scale(1)}50%{transform:scale(1.12)}}
+.scene .v7b-nac{transition:opacity .5s}
+.v7b-cards{direction:rtl}
+.v7b-cards .v7card{padding:6px 14px 8px}
+.v7b-cards .v7card .ct{font-size:27px}
+.v7b-cards .v7card .cw{font-size:24px;color:#1f2937;line-height:1.25}
+.v7b-k.p{border-right:9px solid #7c3aed}.v7b-k.y{border-right:9px solid #ca8a04}.v7b-k.g{border-right:9px solid #16a34a}
+.v7b-k.b{border-right:9px solid #2563eb}.v7b-k.r{border-right:9px solid #dc2626}
+
+/* 59: glucose carriers */
+.scene .v7b-tub{fill:none;stroke:#c99a45;stroke-width:8;stroke-linecap:round}
+.scene .v7b-busy{fill:#bbf7d0;stroke:#16a34a;stroke-width:3}
+.scene .v7b-thr{stroke:#0f2a5c;stroke-width:4;stroke-dasharray:4 3}
+.scene .v7b-mk path{fill:#0f172a}
+.scene .v7b-mk{transition:transform .9s;transform:translateX(190px)}
+.scene[data-state="2"] .v7b-mk,.scene[data-state="3"] .v7b-mk{transform:translateX(520px)}
+
+.scene text.lb.v7b-ltr{direction:ltr;unicode-bidi:normal}
+/* 45 and 47: the lab bar is full, so 'האיור המקורי' sits at the top right */
+#stage .v7b-ob{position:absolute;z-index:12;border:2px solid #fff;border-radius:20px;padding:9px 18px;font:700 20px 'Segoe UI',Calibri,Arial,sans-serif;
+  color:#fff;background:linear-gradient(135deg,#1272c8,#0b3f73);box-shadow:0 4px 12px rgba(6,20,45,.32);cursor:pointer;white-space:nowrap;direction:rtl}
+#stage .v7b-ob.on{background:#0f2a5c}
+
+/* v7c (10.12.2026): the loop, the collecting duct, secretion, the journey, the kangaroo rat, and the lab 'עקבו אחרי הטיפה' */
+.scene .v7c-wall{fill:none;stroke:#7a5230;stroke-linecap:round;stroke-linejoin:round}
+.scene .v7c-rim{fill:none;stroke:#fff;stroke-linecap:round;stroke-linejoin:round}
+.scene .v7c-lum{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.scene .v7c-imp{fill:none;stroke:#1e3a8a;stroke-width:40;stroke-linecap:butt}
+.scene .v7c-bnd{stroke:#94a3b8;stroke-width:2;stroke-dasharray:8 6}
+.scene .v7c-frame{fill:none;stroke:#0f2a5c;stroke-width:5;stroke-dasharray:14 9}
+.scene text.lb.v7c-big{font-size:28px}
+.scene text.v7c-ltr{direction:ltr;unicode-bidi:embed}.scene text.dgreen{fill:#14532d}.scene text.dorg{fill:#9a3412}.scene text.dpur{fill:#4c1d95}
+.scene .v7c-chip rect{fill:#fff;stroke:#334155;stroke-width:1.6}
+.scene .v7c-chip text{font:800 26px 'Segoe UI',Calibri,Arial,sans-serif;fill:#111827;text-anchor:middle;direction:rtl;unicode-bidi:plaintext}
+
+/* zoom into the medulla (slide 60): layer A flies into the frame and fades, layer B fades in, the tissue darkens slowly */
+.scene .v7c-zA{transform-box:view-box;transform-origin:0 0;transition:transform 1.2s cubic-bezier(.5,0,.3,1),opacity .45s .85s}
+.scene .v7c-zA:not(.son){transform:var(--z)}
+.scene .v7c-zB{transition:opacity .6s .75s}
+.scene .v7c-slow{transition:opacity 2.6s 1.1s}
+
+/* highlight of a segment (slide 60 distal tubule, slide 70 journey) */
+.scene .v7c-hl{fill:none;stroke:#fde047;stroke-width:46;stroke-linecap:round;stroke-linejoin:round;opacity:0;transition:opacity .5s}
+.scene .v7c-hlc{fill:none;stroke:#fde047;stroke-width:24;opacity:0;transition:opacity .5s}
+.scene .v7c-hl.cur,.scene .v7c-hlc.cur{opacity:.95}
+.scene .pa[data-cur]{opacity:0;transition:opacity .5s}.scene .pa[data-cur].cur{opacity:1}
+.scene text[data-cur]{opacity:0;transition:opacity .5s}.scene text[data-cur].cur{opacity:1}
+
+/* counter-current multiplier (slide 61) */
+.scene .v7c-band,.scene .v7c-dl,.scene .v7c-al,.scene .v7c-ax{transition:fill 1.1s}
+.scene .v7c-tipl{transition:stroke 1.1s}
+.scene .v7c-pump{fill:#7c3aed;stroke:#fff;stroke-width:3}
+.scene .v7c-ldp{stroke:#4c1d95;stroke-width:2.5}
+.scene .v7c-n.chg rect{animation:v7cflash 1.6s ease-out}
+@keyframes v7cflash{0%,45%{stroke:#f59e0b;stroke-width:7}100%{stroke:#334155;stroke-width:1.6}}
+.v7c-sub{text-align:center;font:800 32px 'Segoe UI',Calibri,Arial,sans-serif;color:#0f2a5c}
+.v7c-cc,.v7c-jc{display:none;background:#fff;border:3px solid #0f2a5c;border-radius:18px;padding:12px 22px 16px;box-shadow:0 6px 18px rgba(15,23,42,.10)}
+.v7c-cc.cur,.v7c-jc.cur{display:block;animation:v7cin .45s ease-out}
+.v7c-cc .ct,.v7c-jc .ct{font:800 32px 'Segoe UI',Calibri,Arial,sans-serif;color:#0f2a5c}
+.v7c-cc .cb,.v7c-jc .cb{font:400 28px/1.42 'Segoe UI',Calibri,Arial,sans-serif;color:#111827;margin-top:6px}
+@keyframes v7cin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+/* collecting duct and ADH (slide 67) */
+.scene .v7c-adh{fill:#7c3aed;stroke:#fff;stroke-width:2}
+.scene .v7c-aqp{transform-box:view-box;transform:scale(0);transition:transform .7s cubic-bezier(.3,1.5,.5,1),opacity .5s}
+.scene .v7c-aqp.son{transform:scale(1)}
+.scene .v7c-aqp rect{fill:#0369a1}.scene .v7c-aqp rect.in{fill:#bae6fd}
+.scene .v7c-ur{fill:#f6ec9a;transform-box:view-box;transform-origin:380px 406px;transition:transform 1.8s .4s,fill 1.8s .4s}
+.scene[data-state="4"] .v7c-ur{transform:scaleY(.28);fill:#c98a0b}
+.scene text.v7c-st0{fill:#111827}.scene text.v7c-st1{fill:#4c1d95}
+
+/* secretion sites (slide 69): the red circles of the book figure light up */
+.scene .v7c-site{fill:#fecaca;fill-opacity:.55;stroke:#c00000;stroke-width:3.5}
+.scene .v7c-ring{fill:none;stroke:#c00000;stroke-width:4;opacity:0;transform-box:view-box}
+.scene .v7c-ring.cur{opacity:1;animation:v7cring 1.5s ease-out infinite}
+@keyframes v7cring{0%{transform:scale(1);stroke-opacity:1}100%{transform:scale(1.7);stroke-opacity:0}}
+.scene .v7c-ldo{stroke:#9a3412;stroke-width:2.5}
+
+/* journey (slide 70): the summary table of the figure, cropped */
+.v7c-tbl{overflow:hidden;border-radius:10px}
+.v7c-tbl img{display:block}
+
+/* kangaroo rat (slide 93) */
+.scene .v7c-pbg{fill:#fff;stroke:#0f2a5c;stroke-width:3}
+
+section.showorig .v7c-sub,section.showorig .v7c-caps,section.showorig .v7c-jcards,section.showorig .v7c-tbl{visibility:hidden}
+
+/* ---- lab: follow the drop ---- */
+#lab .v7c-side{flex:0 0 440px;font-size:24px;line-height:1.4;display:flex;flex-direction:column;gap:2px}
+#lab .v7c-side .box{font-size:24px;color:#111827}
+#lab .v7c-side .b{font-size:24px;margin:4px 0 4px 6px;color:#0b3f73}
+#lab .v7c-side .v7c-opts .b{display:block;width:100%;text-align:right}
+#lab .v7c-side .b.no{background:#fee2e2;border-color:#dc2626;color:#111827}
+#lab .v7c-side .b.ok{background:#dcfce7;border-color:#16a34a;color:#111827}
+#lab .v7c-side .b.nxt{background:linear-gradient(135deg,#1272c8,#0b3f73);color:#fff;border-color:transparent;font-size:23px}
+#lab .v7c-prog{font-size:24px;color:#334155}
+#lab .v7c-prog b{color:#0f2a5c;font-size:25px}
+#lab .v7c-trail{position:absolute;top:12px;right:14px;left:14px;display:flex;flex-wrap:wrap;gap:8px;direction:rtl}
+#lab .v7c-trail span{font-size:24px;background:#fff;border:1.5px solid #cbd5e1;border-radius:12px;padding:2px 10px;color:#111827}
+#lab .v7c-trail b{font-weight:800}
+#lab .v7c-main{flex:1;position:relative;display:flex;align-items:center;justify-content:center}
+#lab .v7c-main>svg{width:100%;height:100%}
+#lab .v7c-main text.lb{font:700 24px 'Segoe UI',Calibri,Arial,sans-serif;fill:#1f2937;text-anchor:middle;paint-order:stroke;stroke:#fff;stroke-width:6px;stroke-linejoin:round}
+#lab .v7c-main .v7c-chip rect{fill:#fff;stroke:#334155;stroke-width:1.6}
+#lab .v7c-main .v7c-chip text{font:800 26px 'Segoe UI',Calibri,Arial,sans-serif;fill:#111827;text-anchor:middle}
+#lab .v7c-main .v7c-lhl{fill:none;stroke:#fde047;stroke-width:46;stroke-linecap:round;stroke-linejoin:round;opacity:.95}
+#lab .v7c-main .vs path{fill:none;stroke:#d63a3a;stroke-linecap:round;stroke-linejoin:round}
+#lab .v7c-main .vs .vw{stroke:#8f1d1d}
+#lab .v7c-main .vs .tuft{stroke:#c62828}
+#lab .v7c-main .tw{fill:none;stroke:#c99a45;stroke-linecap:round;stroke-linejoin:round}
+#lab .v7c-main .tl{fill:none;stroke:#fff3c4;stroke-linecap:round;stroke-linejoin:round}
+#lab .v7c-main .cap{fill:#fff3c4;stroke:#c99a45;stroke-width:12}
+#lab .v7c-main .v7c-bnd{stroke:#94a3b8;stroke-width:2;stroke-dasharray:8 6}
+.scene[data-scene="v7c-cd"] text{font-size:26px}
+
+/* v7d (10.12.2026): RAAS, EPO, ויטמין D ופינוי על הגוף, וסגירת שני תיקים. כל הכיתות כאן מתחילות ב-v7d. */
+.scene .v7d-pulse{fill:none;stroke-width:3;transform-box:fill-box;transform-origin:center;animation:v7pulse 1.5s infinite}
+.scene .v7d-pulse:not(.son){animation:none}
+.scene .v7d-lung{fill:#f9d0da;stroke:#c2577a;stroke-width:2.5}
+.scene .v7d-liver{fill:#c98262;stroke:#7c3f1d;stroke-width:2.5}
+.scene .v7d-adr{fill:#fcd34d;stroke:#a16207;stroke-width:2}
+.scene .v7d-trach{fill:none;stroke:#cbd5e1;stroke-width:7;stroke-linecap:round}
+.scene .v7d-ins{fill:#fff7f7;stroke:#dc2626;stroke-width:3}
+.scene .v7d-wall{fill:none;stroke:#f0a3a3;stroke-width:70;transition:stroke-width .9s}
+.scene .v7d-lum{fill:none;stroke:#e05252;stroke-width:40;transition:stroke-width .9s}
+.scene[data-scene=v7d-raas]:is([data-state="3"],[data-state="4"],[data-state="5"],[data-state="6"]) .v7d-wall{stroke-width:62}
+.scene[data-scene=v7d-raas]:is([data-state="3"],[data-state="4"],[data-state="5"],[data-state="6"]) .v7d-lum{stroke-width:14}
+.scene .v7d-ndl line{stroke:#1e293b;stroke-width:5;stroke-linecap:round}
+.scene .v7d-ndl{transform-origin:78px 118px;transform-box:view-box;transition:transform .9s cubic-bezier(.3,1.4,.5,1);transform:rotate(-62deg)}
+.scene[data-scene=v7d-raas]:is([data-state="4"],[data-state="5"]) .v7d-ndl{transform:rotate(-14deg)}
+.scene[data-scene=v7d-raas][data-state="6"] .v7d-ndl{transform:rotate(14deg)}
+.scene text.v7d-low{fill:#1e3a8a}.scene text.v7d-up{fill:#166534}
+.scene text.v7d-ace{fill:#9d174d;direction:ltr}.scene text.v7d-ren{fill:#166534}
+.scene text.v7d-epo{fill:#115e59;direction:ltr}
+.scene text.v7d-dact{fill:#9a3412}
+.scene .v7d-arw{stroke:#334155;stroke-width:3.5}
+
+/* פס השרשרת מתחת לטקסט בשקפי סגירת התיק */
+.scene .v7d-strip{fill:#fff;stroke:#cbd5e1;stroke-width:2}
+.scene .v7d-mk79{fill:#0f172a;transition:transform .9s;transform:translateX(52px)}
+.v7d-onphoto{pointer-events:none}
+.scene .v7d-sick{fill:#a8a29e;stroke:#57534e}
+.scene .v7d-x{fill:none;stroke:#dc2626;stroke-width:8;stroke-linecap:round}
+.scene .v7d-brk{stroke:#64748b;stroke-width:3.5;stroke-dasharray:10 8}
+.scene .v7d-bone{fill:none;stroke:#d6cbb0;stroke-width:22;stroke-linecap:round}
+.scene .v7d-mar{fill:none;stroke:#e9b3b3;stroke-width:8;stroke-linecap:round}
+.scene[data-scene=v7d-roles] .v7d-mar,.scene[data-scene=v7d-epo] .v7d-mar{stroke:#dc2626}
+.scene .v7d-bend{fill:#f8f4e8;stroke:#d6cbb0;stroke-width:3}
+.scene .v7d-hole{fill:#94a3b8}
+.scene .v7d-crack{fill:none;stroke:#57534e;stroke-width:2.5}
+.scene .v7d-gut{fill:none;stroke:#e9a58c;stroke-width:11;stroke-linecap:round}
+.scene .v7d-ca{fill:#0ea5e9;stroke:#fff;stroke-width:2}
+.scene .v7d-vd{fill:#fde68a;stroke:#a16207;stroke-width:2.5}
+.scene text.v7d-vdt{font:800 24px 'Segoe UI',Calibri,Arial,sans-serif;fill:#713f12;text-anchor:middle}
+.scene text.v7d-small{font-size:24px}
+
+/* מיכלי הפלזמה (שקף 85) */
+.scene text.v7d-h85{font-size:28px;fill:#0f2a5c}
+.scene .v7d-tank{fill:#fef3c7;stroke:#92400e;stroke-width:4}
+.scene .v7d-sub{stroke:#fff;stroke-width:1.5}
+.scene .v7d-clean{fill:#fff;stroke:#0f2a5c;stroke-width:2.5;stroke-dasharray:8 6}
+.scene text.v7d-cl{fill:#0f2a5c}
+.scene text.v7d-nm{font-size:27px;fill:#0f2a5c}
+.scene text.v7d-val{font-size:26px;fill:#111827}
+
+/* הגוף המלא (שקפים 88 ו-89) */
+.v7d-sub88,.v7d-sub89{font-size:32px}
+.scene .v7d-mk89{fill:#0f172a;transition:transform .9s;transform:translateX(-40px)}
+.scene[data-scene=v7d-epo]:is([data-state="0"],[data-state="6"],[data-state="7"]) .v7d-mk89{transform:translateX(30px)}
+.scene .v7d-fb{fill:none;stroke:#6d28d9;stroke-width:4;stroke-dasharray:9 7}
+.scene text.v7d-fbt{fill:#5b21b6}
+.scene .v7d-sun{fill:#fbbf24;stroke:#d97706;stroke-width:3}
+.scene .v7d-ray{fill:none;stroke:#d97706;stroke-width:4;stroke-linecap:round}
+.scene .v7d-beam{fill:none;stroke:#f59e0b;stroke-width:4;stroke-dasharray:3 9;stroke-linecap:round}
+.scene .v7d-hp{fill:#b91c1c}.scene .v7d-cat{fill:#0369a1}
+.v7d-cards{display:flex;flex-direction:column;gap:8px}
+.v7d-card{display:flex;align-items:center;gap:12px;background:#fff;border:2px solid #cbd5e1;border-radius:14px;padding:5px 12px;box-shadow:0 3px 10px rgba(15,23,42,.08);transition:opacity .45s,box-shadow .45s}
+.v7d-card .v7d-n{flex:0 0 40px;height:40px;border-radius:50%;background:#e0f2f1;color:#0f2a5c;font:800 24px 'Segoe UI',Calibri,Arial,sans-serif;display:flex;align-items:center;justify-content:center}
+.v7d-card .v7d-t{font:600 25px/1.3 'Segoe UI',Calibri,Arial,sans-serif;color:#111827}
+.v7d-cards.v7d-roles .v7d-card{padding:10px 14px}.v7d-cards.v7d-roles .v7d-t{font-size:27px}
+.v7d-cards.v7d-roles .v7d-n{background:#f1f5f9}
+.v7d-cards:has(.cur) .v7d-card.on:not(.cur){opacity:.5}
+.v7d-card.cur{box-shadow:0 0 0 4px #fbbf24,0 6px 16px rgba(15,23,42,.14)}
+.v7d-q88{font:800 30px 'Segoe UI',Calibri,Arial,sans-serif;color:#7f1d1d;text-align:center}
+section.showorig .v7d-cards,section.showorig .v7d-q88{visibility:hidden}
+
+/* המעבדה "ארבעה מצבים, שתי מערכות" */
+#lab .v7d-side{font-size:20px}
+#lab .v7d-side .box{margin:6px 0}
+#lab .v7d-prog{display:flex;gap:6px;margin-bottom:4px}
+#lab .v7d-prog span{flex:1;text-align:center;border-radius:10px;padding:2px 0;background:#e2e8f0;color:#1e293b;font-weight:700;font-size:17px}
+#lab .v7d-prog span.now{background:#0b3f73;color:#fff}#lab .v7d-prog span.done{background:#bbf7d0;color:#14532d}
+#lab .v7d-q{display:flex;align-items:center;flex-wrap:wrap;gap:2px;margin:6px 0 2px}
+#lab .v7d-q>b{flex:0 0 100%;font-size:20px;color:#0f2a5c}
+#lab .v7d-q .b{font-size:19px;padding:6px 12px}
+#lab .v7d-q .b:disabled{cursor:default}
+#lab .v7d-next{display:block;margin:8px auto 0;font-size:21px;padding:8px 22px}
+#lab .v7d-sum{width:100%;border-collapse:separate;border-spacing:0 10px;font-size:23px;direction:rtl}
+#lab .v7d-sum th{background:#e0e7ff;color:#0f2a5c;font-size:20px;text-align:center;padding:6px;border-radius:8px}
+#lab .v7d-sum td{background:#f8fafc;border-top:1px solid #e2e8f0;border-bottom:1px solid #e2e8f0;padding:8px 10px;text-align:center;color:#111827}
+#lab .v7d-sum td:first-child{text-align:right;font-weight:700;border-right:1px solid #e2e8f0;border-radius:0 12px 12px 0}
+#lab .v7d-sum td:last-child{border-left:1px solid #e2e8f0;border-radius:12px 0 0 12px}
+#lab .v7d-up{color:#9a3412;font-weight:800}#lab .v7d-dn{color:#1e3a8a;font-weight:800}#lab .v7d-eq{color:#334155;font-weight:800}
+.scene .v7d-minus{fill:#fff;stroke:#6d28d9;stroke-width:3}.scene .v7d-minusl{stroke:#6d28d9;stroke-width:4;stroke-linecap:round}
+.scene .v7d-bv{fill:none;stroke:#ef9a9a;stroke-width:9;stroke-linecap:round}
+#lab .main.v7d-main{display:flex;flex-direction:column}
+#lab .v7d-main .v7d-art{flex:1 1 auto;min-height:0}
+#lab .v7d-main .v7d-art>svg{width:100%;height:100%;display:block}
+#lab .v7d-res{flex:0 0 auto;display:flex;align-items:center;gap:12px;padding:0 10px 4px}
+#lab .v7d-res .box{flex:1;margin:0;font-size:19px;line-height:1.35}
+#lab .v7d-res .v7d-next{flex:0 0 auto;margin:0}
+
+/* שקף 85, משבצות פלזמה (10.12, גרסה ברורה) */
+.scene .v7d-sq{fill:#fef3c7;stroke:#b45309;stroke-width:2}
+.scene .v7d-clean{fill:#fff;stroke:#0f2a5c;stroke-width:2.5;stroke-dasharray:6 4}
+.scene text.v7d-ok{fill:#0f2a5c;font-size:24px}
+.scene .v7d-brk{fill:none;stroke:#b45309;stroke-width:3}
+.scene .v7d-tub{fill:none;stroke:#b45309;stroke-width:26;stroke-linejoin:round}
+.scene .v7d-tubi{fill:none;stroke:#fde68a;stroke-width:20;stroke-linejoin:round}
+.scene .v7d-cup{fill:#fff;stroke:#334155;stroke-width:3}
+.scene .v7d-cnt{fill:#fff;stroke:#0f2a5c;stroke-width:3}
+.scene text.v7d-val{font-size:30px;fill:#0f2a5c}
+.scene text.v7d-amb{fill:#92400e}.scene text.v7d-grn{fill:#166534}.scene text.v7d-org{fill:#9a3412}
+
+/* v7e: המרפאה, כל המטופלים ברצף או אחד אחד */
+.clinic p{margin-bottom:12px}
+.v7e-mode{display:flex;justify-content:center;align-items:center;gap:22px;margin:0 0 18px;direction:rtl}
+.v7e-seq{font:700 26px 'Segoe UI',Calibri,Arial,sans-serif;color:#fff;background:linear-gradient(135deg,#0f766e,#115e59);border:none;border-radius:999px;padding:10px 28px;cursor:pointer;box-shadow:0 6px 16px rgba(6,40,40,.25)}
+.v7e-or{font:600 26px 'Segoe UI',Calibri,Arial,sans-serif;color:#1f2937}
+#lab .v7e-seqh{font:800 26px 'Segoe UI',Calibri,Arial,sans-serif;color:#0f2a5c;margin:0 0 8px}
+#lab .side > .b.v7e-now{outline:4px solid #f59e0b;outline-offset:2px}
+#lab .v7e-next{display:block;margin-top:12px}
+#lab .v7e-done{margin-top:12px;font-weight:800;color:#14532d}
+/* סמני הקליקר של v7e: לא נראים, ולא נספרים כשלבי סצנה */
+.v7e-mk{width:0!important;height:0!important;overflow:hidden;pointer-events:none;opacity:0!important}
 </style></head><body>
 <div id="viewport"><div id="stage" data-speed="1" data-ratio="169" data-api="">
 <section class="slide" data-src="phone" data-st="1"></section>
@@ -4380,7 +4907,7 @@ let last=stage.querySelector('section.slide.active');new MutationObserver(()=>{c
 window.__tbx={open,close,collect};
 })();
 </script>
-<script>window.LABQR={"url": "https://urony.github.io/labs-for-all-presentations/nephrology-anatomy", "live": "all", "keys": ["closing-s10", "closing-s11", "closing-s12", "closing-s13", "closing-s14", "patient-p0", "patient-p1", "patient-p2", "patient-p3", "suspect-s10", "suspect-s11", "suspect-s12", "suspect-s13", "suspect-s14"]};</script>
+<script>window.LABQR={"url": "https://urony.github.io/labs-for-all-presentations/nephrology-anatomy", "live": "all", "keys": ["closing-s10", "closing-s11", "closing-s12", "closing-s13", "closing-s14", "patient-all", "patient-p0", "patient-p1", "patient-p2", "patient-p3", "suspect-s10", "suspect-s11", "suspect-s12", "suspect-s13", "suspect-s14"], "skip": []};</script>
 <script>/* lab QR for phones (rules 39-40) and the clicker inside a lab (rules 25, 32), for a deck with its own lab shell
    (decks on kit.js have this built in). Needs qrcode.js. Use:
      window.labKey = labShell({lab, bar:'.lbtns', body:'.body', url:()=>'', close:()=>{}, next:()=>{}});
@@ -4413,7 +4940,7 @@ return function(e){if(!lab.classList.contains('show'))return false;const nx=['Ar
 (function(){
 const lab=document.getElementById('lab'),D=window.__deck;
 window.labKey=window.labShell({lab,bar:'.lbtns',body:'.body',
-  url:()=>{const L=window.LABQR||{};if(L.live!=='all'||!L.url)return '';const c=lab.dataset.c||'';return L.url+'/'+lab.dataset.k+(c&&(L.keys||[]).includes(lab.dataset.k+'-'+c)?'-'+c:'')+'.html';},
+  url:()=>{const L=window.LABQR||{};if(L.live!=='all'||!L.url||(L.skip||[]).includes(lab.dataset.k)||(L.skip||[]).includes(lab.dataset.k+'-'+(lab.dataset.c||'')))return '';const c=lab.dataset.c||'';return L.url+'/'+lab.dataset.k+(c&&(L.keys||[]).includes(lab.dataset.k+'-'+c)?'-'+c:'')+'.html';},
   close:()=>window.__nep.closeAll(),next:()=>D.next()});
 })();
 </script>
@@ -4428,6 +4955,450 @@ window.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('
   if(lab.classList.contains('show')){window.labKey({key:b.id==='nextB'?'ArrowLeft':'ArrowRight',target:document.body,preventDefault(){},stopImmediatePropagation(){}});}
   else{window.__nep.closeAll();window.__tbx.close();}
 },true);
+})();
+</script>
+<script>/* נפרולוגיה v7 (10.12.2026): סצנות חיות בתוך שקפים. מבוסס על scenes.js של קרדיולוגיה ואנדוקרינולוגיה, מותאם למנוע הישן.
+   סצנה = <div class="el scene" data-scene="שם" data-init="0">…SVG…</div>.
+   סמני שלב = <i class="el f stm" data-o="k" data-st="מצב"></i>. הקליקר מדליק את הסמן, והסצנה מקבלת data-state = המצב של הסמן
+   האחרון שדלוק. אחורה בקליקר מחזיר את המצב הקודם. CSS מנפיש לפי [data-state].
+   בתוך השקף: [data-from=k] (ואופציונלית data-to) מקבל class son כשהמצב בטווח; [data-cur="k,m"] מקבל class cur כשהמצב אחד מהם.
+   זרימה: <path class="flowp" data-from="0" data-to="5" data-ns="6,3,9" data-durs="3,4,2" data-col="#c00" data-r="6" data-shape="drop" data-fade="1">.
+   n ומשך הסיבוב לפי המצב (הרשימה לפי מספר המצב, האחרון חל על כל מה שאחריו). נע רק בשקף הפעיל. אף חלק לא מקדם שקף. */
+(function(){
+'use strict';
+const stage=document.getElementById('stage');if(!stage)return;
+const NS='http://www.w3.org/2000/svg';
+const REDUCED=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const REG={};window.SCN={def(n,o){REG[n]=o;},REG};
+const DROP='M0,-9 C5,-2 7,3 0,8 C-7,3 -5,-2 0,-9Z';
+
+function stateOf(sec,sc){let st=sc.dataset.init||'0';
+  [...sec.querySelectorAll('i.stm')].sort((a,b)=>(+a.dataset.o)-(+b.dataset.o)).forEach(m=>{if(m.classList.contains('on'))st=m.dataset.st;});return st;}
+function initAll(sec){sec.querySelectorAll('.scene').forEach(sc=>{if(sc._init)return;sc._init=1;const r=REG[sc.dataset.scene];if(r&&r.init)try{r.init(sc);}catch(e){console.error(e);}});}
+function upd(sec){if(!sec)return;initAll(sec);
+  sec.querySelectorAll('.scene').forEach(sc=>{const st=stateOf(sec,sc),prev=sc.dataset.state;if(prev===st)return;sc.dataset.state=st;
+    sec.querySelectorAll('[data-from]').forEach(e=>{const on=+st>=+e.dataset.from&&(e.dataset.to==null||+st<=+e.dataset.to);e.classList.toggle('son',on);});
+    sec.querySelectorAll('[data-cur]').forEach(e=>e.classList.toggle('cur',e.dataset.cur.split(',').includes(st)));
+    const r=REG[sc.dataset.scene];if(r&&r.state)try{r.state(sc,st,prev);}catch(e){console.error(e);}
+    flows(sc);});}
+
+/* ---- particles along paths ---- */
+function pick(p,k,d,st){const v=p.dataset[k];if(!v)return d;const a=v.split(',');return +a[Math.min(st,a.length-1)];}
+function flows(sc){const st=+sc.dataset.state||0;
+  sc.querySelectorAll('path.flowp').forEach(p=>{
+    const on=st>=+(p.dataset.from||0)&&(p.dataset.to==null||st<=+p.dataset.to);
+    const n=on?pick(p,'ns',+p.dataset.n||8,st):0;p._dur=pick(p,'durs',+p.dataset.dur||4,st)*1000;
+    if(p._n===n)return;
+    if(p._g)p._g.remove();p._g=null;p._dots=[];p._n=n;if(!n)return;
+    const g=document.createElementNS(NS,'g');g.setAttribute('class','flowdots');p.parentNode.insertBefore(g,p.nextSibling);
+    for(let i=0;i<n;i++){let c;
+      if(p.dataset.shape==='drop'){c=document.createElementNS(NS,'path');c.setAttribute('d',DROP);c.setAttribute('fill',p.dataset.col||'#2563eb');c.setAttribute('stroke','#fff');c.setAttribute('stroke-width','1.5');}
+      else{c=document.createElementNS(NS,'circle');c.setAttribute('r',p.dataset.r||6);c.setAttribute('fill',p.dataset.col||'#dc2626');c.setAttribute('stroke','#fff');c.setAttribute('stroke-width','2');}
+      g.appendChild(c);p._dots.push(c);}
+    p._len=p.getTotalLength();p._g=g;place(p);});}
+function place(p){const n=p._dots.length;
+  p._dots.forEach((c,i)=>{const t=((p._ph||0)+i/n)%1,q=p.getPointAtLength(t*p._len);c.setAttribute('transform',`translate(${q.x.toFixed(1)},${q.y.toFixed(1)})`);
+    if(p.dataset.fade)c.style.opacity=t<.15?t/.15:t>.8?(1-t)/.2:1;});}
+let last=0;
+function tick(now){requestAnimationFrame(tick);const dt=last?Math.min(now-last,100):0;last=now;
+  const sec=stage.querySelector('section.slide.active');if(!sec)return;
+  sec.querySelectorAll('.scene.live path.flowp').forEach(p=>{if(!p._dots||!p._dots.length)return;p._ph=((p._ph||0)+dt/p._dur)%1;place(p);});}
+if(!REDUCED)requestAnimationFrame(tick);
+
+/* ---- slide changes: the old engine has no event, so watch the 'active' class ---- */
+function activate(sec){stage.querySelectorAll('section.slide .scene.live').forEach(sc=>{if(sc.closest('section')!==sec)sc.classList.remove('live');});
+  if(!sec)return;initAll(sec);sec.querySelectorAll('.scene').forEach(sc=>sc.classList.add('live'));upd(sec);}
+const secObs=new MutationObserver(ms=>{for(const m of ms){if(m.target.classList.contains('active')){activate(m.target);return;}}});
+stage.querySelectorAll('section.slide').forEach(s=>{if(s.querySelector('.scene'))secObs.observe(s,{attributes:true,attributeFilter:['class']});});
+const mObs=new MutationObserver(ms=>{const s=new Set();ms.forEach(m=>{const sec=m.target.closest('section.slide');if(sec)s.add(sec);});s.forEach(upd);});
+stage.querySelectorAll('i.stm').forEach(m=>mObs.observe(m,{attributes:true,attributeFilter:['class']}));
+
+/* ---- "האיור המקורי": מחליף בין הסצנה לאיור המקורי בלי לקדם שקף ---- */
+stage.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('.v7o');if(!b)return;e.stopPropagation();b.blur();
+  const sec=b.closest('section.slide');const on=sec.classList.toggle('showorig');b.classList.toggle('on',on);
+  b.textContent=on?'🎞️ חזרה לסצנה החיה':'🖼️ האיור המקורי';});
+/* כשעוזבים שקף, חוזרים לסצנה */
+const oObs=new MutationObserver(ms=>ms.forEach(m=>{const s=m.target;if(!s.classList.contains('active')&&s.classList.contains('showorig')){s.classList.remove('showorig');const b=s.querySelector('.v7o');if(b){b.classList.remove('on');b.textContent='🖼️ האיור המקורי';}}}));
+stage.querySelectorAll('section.slide').forEach(s=>{if(s.querySelector('.v7o'))oObs.observe(s,{attributes:true,attributeFilter:['class']});});
+
+const first=()=>activate(stage.querySelector('section.slide.active'));
+if(document.readyState==='complete')setTimeout(first,30);else addEventListener('load',()=>setTimeout(first,30));
+})();
+</script>
+<script>/* נפרולוגיה v7a (10.12.2026): תוספות לסצנות של v7scenes.js.
+   1. גלי התכווצות (פריסטלטיקה): <path class="v7a-mvp" data-n data-dur data-from data-to data-s> . על המסלול נעים "גלים":
+      מנת שתן (אליפסה) ומאחוריה טבעת שריר שלוחצת. נע רק בשקף הפעיל, ורק כשמצב הסצנה בטווח.
+   2. מסע טיפת דם (שקף 25): בכל לחיצה הטיפה עוברת את קטע המסלול הבא (path.v7a-seg data-k=מצב, data-j=חלק).
+      בין שני חלקים של אותו קטע (זום מהכליה אל התרשים שלמטה) הטיפה נעלמת ומופיעה. אחורה או קפיצה: הטיפה בסוף הקטע. */
+(function(){
+'use strict';
+const stage=document.getElementById('stage');if(!stage||!window.SCN)return;
+const NS='http://www.w3.org/2000/svg';
+const REDUCED=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ---- peristaltic waves ---- */
+function build(p){const g=document.createElementNS(NS,'g');g.setAttribute('class','v7a-waves');p.parentNode.insertBefore(g,p.nextSibling);
+  const n=+p.dataset.n||1,s=+p.dataset.s||1;p._w=[];
+  for(let i=0;i<n;i++){const w=document.createElementNS(NS,'g');
+    w.innerHTML=`<g transform="scale(${s})"><ellipse class="v7a-bol" cx="0" cy="0" rx="10" ry="6.5"/>`+
+      `<path class="v7a-ring" d="M-22,-11 L-13,-11 L-17.5,-3.5 Z M-22,11 L-13,11 L-17.5,3.5 Z"/></g>`;
+    g.appendChild(w);p._w.push(w);}
+  p._g=g;p._len=p.getTotalLength();}
+function stOn(p){const sc=p.closest('.scene');const st=sc?+(sc.dataset.state||0):0;
+  return st>=+(p.dataset.from||0)&&(p.dataset.to==null||st<=+p.dataset.to);}
+function place(p){const n=p._w.length,L=p._len;
+  p._w.forEach((w,i)=>{const t=((p._ph||0)+i/n)%1,a=p.getPointAtLength(t*L),b=p.getPointAtLength(Math.min(L,t*L+1)),c=t*L+1>L?p.getPointAtLength(t*L-1):null;
+    const ang=c?Math.atan2(a.y-c.y,a.x-c.x):Math.atan2(b.y-a.y,b.x-a.x);
+    w.setAttribute('transform',`translate(${a.x.toFixed(1)},${a.y.toFixed(1)}) rotate(${(ang*180/Math.PI).toFixed(1)})`);
+    w.style.opacity=t<.08?t/.08:t>.9?(1-t)/.1:1;});}
+let last=0;
+function tick(now){requestAnimationFrame(tick);const dt=last?Math.min(now-last,100):0;last=now;
+  const sec=stage.querySelector('section.slide.active');if(!sec)return;
+  sec.querySelectorAll('path.v7a-mvp').forEach(p=>{if(!p._g)build(p);const on=stOn(p);p._g.style.display=on?'':'none';if(!on)return;
+    p._ph=((p._ph||0)+dt/((+p.dataset.dur||4)*1000))%1;place(p);});}
+if(!REDUCED)requestAnimationFrame(tick);
+else addEventListener('load',()=>stage.querySelectorAll('path.v7a-mvp').forEach(p=>{build(p);place(p);}));
+
+/* ---- the journey of a blood drop ---- */
+function put(d,q){d.setAttribute('transform',`translate(${q.x.toFixed(1)},${q.y.toFixed(1)})`);}
+SCN.def('v7a-blood',{state(sc,st,prev){
+  const drop=sc.querySelector('.v7a-drop');if(!drop)return;st=+st;
+  if(sc._raf){cancelAnimationFrame(sc._raf);sc._raf=0;}
+  if(!st){drop.style.opacity=0;return;}
+  drop.querySelector('path').setAttribute('fill',st>=7?'#7e3a8a':'#c62828');
+  const parts=[...sc.querySelectorAll(`path.v7a-seg[data-k="${st}"]`)].sort((a,b)=>a.dataset.j-b.dataset.j);
+  const lastP=parts[parts.length-1];
+  if(REDUCED||prev==null||+prev!==st-1||!sc.classList.contains('live')){put(drop,lastP.getPointAtLength(lastP.getTotalLength()));drop.style.opacity=1;return;}
+  let i=0;
+  const go=()=>{const p=parts[i],L=p.getTotalLength(),D=Math.max(1000,L/.14);let t0=null;
+    const f=now=>{if(t0==null)t0=now;const u=Math.min(1,(now-t0)/D),e=u<.5?2*u*u:1-Math.pow(-2*u+2,2)/2;
+      put(drop,p.getPointAtLength(e*L));
+      drop.style.opacity=(i>0&&u<.18)?u/.18:(i<parts.length-1&&u>.82)?(1-u)/.18:1;
+      if(u<1)sc._raf=requestAnimationFrame(f);else if(++i<parts.length)go();else sc._raf=0;};
+    sc._raf=requestAnimationFrame(f);};
+  go();}});
+})();
+</script>
+<script>/* v7b (10.12.2026): חלקיקים בצורות (גלוקוז, חלבון, תא דם, יונים, אוריאה), סמלי מקרא, ומונה הליטרים של שקף 44.
+   עובד מעל v7scenes.js: הסצנות נרשמות ב-SCN.def, והמצב (data-state) מגיע ממנו.
+   <path class="v7bf" data-shape="hex|prot|rbc|salt|k|urea|drop|c" data-ns data-n data-durs data-dur data-from data-to data-fade data-sz data-ph> */
+(function(){
+'use strict';
+const stage=document.getElementById('stage');if(!stage||!window.SCN)return;
+const NS='http://www.w3.org/2000/svg';
+const REDUCED=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const mk=(t,a)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);return e;};
+const HEX=r=>Array.from({length:6},(_,i)=>{const a=Math.PI/3*i;return (r*Math.cos(a)).toFixed(1)+','+(r*Math.sin(a)).toFixed(1);}).join(' ');
+const SHAPES={
+  drop:c=>[mk('path',{d:'M0,-9 C5,-2 7,3 0,8 C-7,3 -5,-2 0,-9Z',fill:c||'#2563eb',stroke:'#fff','stroke-width':1.5})],
+  c:(c,r)=>[mk('circle',{r:r||6,fill:c||'#dc2626',stroke:'#fff','stroke-width':2})],
+  hex:()=>[mk('polygon',{points:HEX(10),fill:'#84cc16',stroke:'#3f6212','stroke-width':2})],
+  rbc:()=>[mk('ellipse',{rx:13,ry:8,fill:'#dc2626',stroke:'#7f1d1d','stroke-width':1.5}),mk('ellipse',{rx:6,ry:3.2,fill:'#f87171'})],
+  prot:()=>[mk('path',{d:'M-11,-2 C-10,-10 2,-12 7,-8 C12,-3 12,6 5,10 C-2,13 -12,7 -11,-2Z',fill:'#7c3aed',stroke:'#3b0764','stroke-width':1.5}),
+            mk('line',{x1:-4.5,y1:0,x2:4.5,y2:0,stroke:'#fff','stroke-width':2.4,'stroke-linecap':'round'})],
+  salt:()=>[mk('circle',{r:7.5,fill:'#facc15',stroke:'#854d0e','stroke-width':1.8})],
+  k:()=>[mk('circle',{r:6.5,fill:'#c084fc',stroke:'#581c87','stroke-width':1.8})],
+  urea:()=>[mk('path',{d:'M0,-8 L8,0 L0,8 L-8,0Z',fill:'#a8a29e',stroke:'#44403c','stroke-width':1.8})]
+};
+function shape(sh,col,sz,r){const g=mk('g',{});const inner=mk('g',sz&&+sz!==1?{transform:`scale(${sz})`}:{});(SHAPES[sh]||SHAPES.c)(col,r).forEach(e=>inner.appendChild(e));g.appendChild(inner);return g;}
+
+/* legend icons and static particles: <g class="v7b-ico" data-shape="hex" transform="..."> */
+function icons(sc){sc.querySelectorAll('g.v7b-ico').forEach(g=>{if(g.childNodes.length)return;const s=shape(g.dataset.shape,g.dataset.col,g.dataset.sz);g.appendChild(s.firstChild);});}
+
+function pick(p,k,d,st){const v=p.dataset[k];if(!v)return d;const a=v.split(',');return +a[Math.min(st,a.length-1)];}
+function flows(sc){const st=+sc.dataset.state||0;
+  sc.querySelectorAll('path.v7bf').forEach(p=>{
+    const on=st>=+(p.dataset.from||0)&&(p.dataset.to==null||st<=+p.dataset.to);
+    const n=on?pick(p,'ns',+p.dataset.n||6,st):0;p._dur=pick(p,'durs',+p.dataset.dur||4,st)*1000;
+    if(p._n===n)return;
+    if(p._g)p._g.remove();p._g=null;p._dots=[];p._n=n;if(!n)return;
+    if(p._ph==null)p._ph=+(p.dataset.ph||0);
+    const g=mk('g',{class:'flowdots'});p.parentNode.insertBefore(g,p.nextSibling);
+    for(let i=0;i<n;i++){const c=shape(p.dataset.shape,p.dataset.col,p.dataset.sz,p.dataset.r);g.appendChild(c);p._dots.push(c);}
+    p._len=p.getTotalLength();p._g=g;place(p);});}
+function place(p){const n=p._dots.length;
+  p._dots.forEach((c,i)=>{const t=((p._ph||0)+i/n)%1,q=p.getPointAtLength(t*p._len);c.setAttribute('transform',`translate(${q.x.toFixed(1)},${q.y.toFixed(1)})`);
+    if(p.dataset.fade)c.style.opacity=t<.12?t/.12:t>.85?(1-t)/.15:1;});}
+let last=0;
+function tick(now){requestAnimationFrame(tick);const dt=last?Math.min(now-last,100):0;last=now;
+  const sec=stage.querySelector('section.slide.active');if(!sec)return;
+  sec.querySelectorAll('.scene.live path.v7bf').forEach(p=>{if(!p._dots||!p._dots.length)return;p._ph=((p._ph||0)+dt/p._dur)%1;place(p);});}
+if(!REDUCED)requestAnimationFrame(tick);
+
+/* the litre counter of slide 44: 180 litres of filtrate a day, 1.5 litres of urine */
+function litres(sc,st,prev){const t=sc.querySelector('.v7b-num'),lv=sc.querySelector('.v7b-lvl');if(!t||!lv)return;
+  const goal=+st>=2?1.5:+st>=1?180:0;if(sc._goal===goal&&sc._v!=null)return;sc._goal=goal;const from=sc._v==null?0:sc._v;cancelAnimationFrame(sc._raf);
+  const set=v=>{sc._v=v;t.textContent=v>=10?Math.round(v):v.toFixed(1);lv.style.transform=`scaleY(${Math.max(v/180,.012)})`;};
+  const step=prev!=null&&+st===+prev+1&&!REDUCED;if(!step){set(goal);return;}
+  const ms=goal>from?1400:3200,t0=performance.now();
+  const go=now=>{const k=Math.min(1,(now-t0)/ms),e=1-Math.pow(1-k,3);set(from+(goal-from)*e);if(k<1)sc._raf=requestAnimationFrame(go);};
+  sc._raf=requestAnimationFrame(go);}
+
+const base={init(sc){icons(sc);},state(sc,st,prev){icons(sc);flows(sc);}};
+['v7b-sv','v7b-fo','v7b-pr','v7b-ce','v7b-gl'].forEach(n=>SCN.def(n,base));
+SCN.def('v7b-ov',{init:base.init,state(sc,st,prev){base.state(sc,st,prev);litres(sc,st,prev);}});
+})();
+</script>
+<script>/* v7c (10.12.2026): the counter-current multiplier scene (slide 61) and the lab 'עקבו אחרי הטיפה' (button on slide 67).
+   Concentration colour ramp: the same as v7c.py (light = dilute, dark = concentrated). */
+(function(){
+'use strict';
+const STOPS=[[50,[242,248,255]],[100,[230,242,253]],[300,[253,243,220]],[600,[247,212,154]],[900,[234,160,96]],[1200,[200,105,46]],[6000,[110,44,16]]];
+const col=o=>{for(let k=1;k<STOPS.length;k++){const[a,ca]=STOPS[k-1],[b,cb]=STOPS[k];if(o<=b){const t=Math.max(0,(o-a)/(b-a));return 'rgb('+ca.map((x,i)=>Math.round(x+(cb[i]-x)*t)).join(',')+')';}}return 'rgb(110,44,16)';};
+
+/* ---------------- slide 61: the multiplier. d = descending limb, a = ascending limb, i = tissue, per level top to bottom; t = the bend; x = leaving the loop.
+   Numbers as in Guyton's classic figure: a 200 mOsm difference at each level, then the fluid moves one step. */
+const CC=[{d:[300,300,300,300],a:[300,300,300,300],i:[300,300,300,300],t:300,x:300},
+  {d:[300,300,300,300],a:[200,200,200,200],i:[400,400,400,400],t:300,x:200},
+  {d:[400,400,400,400],a:[200,200,200,200],i:[400,400,400,400],t:400,x:200},
+  {d:[300,400,400,400],a:[200,200,200,400],i:[400,400,400,400],t:400,x:200},
+  {d:[350,400,400,500],a:[150,200,200,300],i:[350,400,400,500],t:500,x:150},
+  {d:[400,600,900,1200],a:[200,400,700,1000],i:[400,600,900,1200],t:1200,x:100}];
+if(window.SCN)SCN.def('v7c-cc',{state(sc,st,prev){const v=CC[+st]||CC[0];
+  sc.querySelectorAll('.v7c-n').forEach(g=>{const k=g.dataset.k,val=k==='t'?v.t:k==='x'?v.x:v[k[0]][+k[1]],tx=g.querySelector('text');
+    const old=tx.textContent;tx.textContent=val;g.classList.remove('chg');if(prev!=null&&old!==String(val)){void g.getBBox();g.classList.add('chg');}});
+  sc.querySelectorAll('.v7c-band').forEach(r=>r.setAttribute('fill',col(v.i[+r.dataset.k])));
+  sc.querySelectorAll('.v7c-dl').forEach(r=>r.setAttribute('fill',col(v.d[+r.dataset.k])));
+  sc.querySelectorAll('.v7c-al').forEach(r=>r.setAttribute('fill',col(v.a[+r.dataset.k])));
+  sc.querySelectorAll('.v7c-ax').forEach(r=>r.setAttribute('fill',col(v.x)));
+  sc.querySelectorAll('.v7c-tipl').forEach(p=>p.style.stroke=col(v.t));}});
+
+/* ---------------- lab: follow the drop ---------------- */
+if(typeof LABS==='undefined'||typeof LAB==='undefined')return;
+const NS='http://www.w3.org/2000/svg';
+const P={P:'M306,192 C330,215 345,170 368,195 C392,222 400,168 425,192 C450,216 455,170 478,195 L500,215',
+  D:'M500,215 L500,400 C500,419 515,433 530,433',A:'M530,433 C545,433 560,419 560,400 L560,255',
+  T:'M560,255 C575,225 600,270 620,240 C640,210 660,262 682,235 C700,214 712,230 722,232',C:'M722,232 L722,456'};
+const TUB='M306,192 C330,215 345,170 368,195 C392,222 400,168 425,192 C450,216 455,170 478,195 L500,215 L500,400 C500,438 560,438 560,400 L560,255 C575,225 600,270 620,240 C640,210 660,262 682,235 C700,214 712,230 722,232';
+const OPT3=[['up','↑ הריכוז יעלה'],['down','↓ הריכוז ירד'],['same','הריכוז יישאר בערך אותו דבר']];
+const SEG=[
+  {k:'G',name:'קופסית באומן',short:'קופסית'},
+  {k:'P',name:'הצינורית המקורבת',short:'מקורבת',v:[300,300],vol:[1,.35],ans:'same',
+    why:'מים ומומסים נספגים כאן יחד, כמעט באותו יחס. הנפח קטן מאוד (כשני שלישים נספגים), אבל הריכוז נשאר כ-300.',
+    fx:[['r','M368,214 L373,288'],['r','M430,212 L433,292'],['w','M400,208 L403,284']]},
+  {k:'D',name:'הזרוע היורדת',short:'יורדת',v:[300,1200],vol:[.35,.2],ans:'up',
+    why:'הזרוע היורדת חדירה למים, והליבה סביבה מלוחה יותר ככל שיורדים. מים יוצאים באוסמוזה, והטיפה מתרכזת עד כ-1200 בקצה הלולאה.',
+    fx:[['w','M489,290 L452,290'],['w','M489,345 L452,345'],['w','M489,395 L452,395']]},
+  {k:'A',name:'הזרוע העולה',short:'עולה',v:[1200,100],vol:[.2,.2],ans:'down',
+    why:'הזרוע העולה אטומה למים, ומשאבות מוציאות ממנה נתרן וכלוריד. מומסים יוצאים בלי מים, והטיפה נעשית דלילה.',
+    fx:[['r','M572,300 L606,300'],['r','M572,350 L606,350'],['r','M572,400 L606,400']]},
+  {k:'X',name:'היציאה מהלולאה',short:'',q:'הטיפה יוצאת עכשיו מהלולאה. בהשוואה לפלזמה (300), היא:',
+    opts:[['dil','דלילה יותר מהפלזמה'],['con','מרוכזת יותר מהפלזמה'],['eq','באותו ריכוז כמו הפלזמה']],ans:'dil',
+    why:'הטיפה יוצאת מהלולאה דלילה, כ-100, כשליש מהפלזמה. הלולאה לא מרכזת את השתן. היא משאירה את המלח בליבה, וכך מכינה אותה לשלב הבא.'},
+  {k:'T',name:'תחילת הצינורית המרוחקת',short:'מרוחקת',v:[100,90],vol:[.2,.2],ans:'down',
+    why:'תחילת הצינורית המרוחקת כמעט אטומה למים, וממשיכה להוציא מלח. הטיפה מתדללת עוד קצת, אל מתחת ל-100.',
+    fx:[['r','M648,236 L650,282']]},
+  {k:'C',name:'הצינורית המאספת',short:'מאספת'}];
+const URINE=[['con','מעט שתן, מרוכז (עד 1200)'],['dil','הרבה שתן, דליל (מתחת ל-100)'],['eq','שתן בריכוז של הפלזמה (300)']];
+const COND={adh:{t:'💧 עם ADH: הגוף צריך לחסוך מים',n:'עם ADH',ans:'con',v:[90,1200],vol:[.2,.04],
+    why:'עם ADH נכנסות לדופן הצינורית המאספת תעלות מים. היא עוברת בליבה המלוחה, ומים יוצאים ממנה עד שהשתן מגיע לריכוז של עומק הליבה, עד כ-1200. מעט שתן, מרוכז וכהה.',
+    fx:[['w','M738,300 L772,300'],['w','M738,360 L772,360'],['w','M738,418 L772,418']]},
+  no:{t:'🚰 בלי ADH: שתינו הרבה מים',n:'בלי ADH',ans:'dil',v:[90,50],vol:[.2,.19],
+    why:'בלי ADH דופן הצינורית המאספת כמעט אטומה למים. המים נשארים בפנים, ועוד מעט מלח נספג. הרבה שתן, דליל מאוד (עד כ-50).',fx:[]}};
+const shuffle=a=>{const b=a.slice();for(let i=b.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[b[i],b[j]]=[b[j],b[i]];}
+  if(b.length>1&&b.every((x,k)=>x===a[k]))b.push(b.shift());return b;};
+const DROP='M0,-17 C9,-4 13,6 0,15 C-13,6 -9,-4 0,-17Z';
+const svgOf=()=>{const g=(id,y1,y2,os)=>`<linearGradient id="${id}" gradientUnits="userSpaceOnUse" x1="0" y1="${y1}" x2="0" y2="${y2}">${os.map((o,k)=>`<stop offset="${k/(os.length-1)}" stop-color="${col(o)}"/>`).join('')}</linearGradient>`;
+  const chip=(x,y,t)=>`<g class="v7c-chip"><rect x="${x-36}" y="${y-19}" width="72" height="38" rx="10"/><text x="${x}" y="${y+9}">${t}</text></g>`;
+  return `<svg viewBox="0 0 860 480"><defs>${g('v7cLm',255,470,[300,600,900,1200])}</defs>
+  <rect width="860" height="255" fill="#fbf8f1"/><rect y="255" width="860" height="225" fill="url(#v7cLm)"/><line x1="0" y1="255" x2="860" y2="255" class="v7c-bnd"/>
+  <path class="v7c-lhl" d=""/><circle class="v7c-lhlc" cx="255" cy="140" r="84" fill="none" stroke="#fde047" stroke-width="24" opacity="0"/>
+  <g class="vs"><path d="M0,52 L118,52" class="vw" style="stroke-width:24"/><path d="M0,52 L118,52" style="stroke-width:18"/></g>
+  <path d="M722,12 L722,462" class="tw" style="stroke-width:30"/><path d="M722,12 L722,462" class="tl" style="stroke-width:18"/>
+  <path d="${TUB}" class="tw" style="stroke-width:24"/><path d="${TUB}" class="tl" style="stroke-width:13"/>
+  <circle class="cap" cx="255" cy="140" r="72"/>
+  <g class="vs"><path d="M118,52 C160,52 185,80 208,110" style="stroke-width:15"/><path d="M208,110 C230,70 290,75 295,110 C300,140 250,150 248,125 C246,100 300,95 305,135 C310,175 250,190 240,165 C232,145 270,140 262,170 C255,195 215,190 212,170" class="tuft" style="stroke-width:10"/><path d="M212,170 C195,195 170,205 150,215" style="stroke-width:10"/></g>
+  <g class="v7c-fx"></g>
+  ${chip(40,282,'300')}${chip(40,452,'1200')}<text class="lb" x="60" y="236">קליפה</text><text class="lb" x="58" y="372">ליבה</text><text class="lb" x="790" y="472">שתן</text>
+  <g class="v7c-drop"><path d="${DROP}" fill="none" stroke="#fff" stroke-width="7"/><path class="dp" d="${DROP}" stroke="#3b2506" stroke-width="2.5"/></g>
+  <g class="v7c-dchip v7c-chip"><rect x="-44" y="-19" width="88" height="38" rx="10"/><text x="0" y="9">300</text></g></svg>`;};
+
+LABS.drop=LAB('עקבו אחרי הטיפה','טיפת תסנין עוברת את הנפרון. לפני כל מקטע נבאו: הריכוז שלה יעלה, ירד או יישאר?',r=>{
+  const s=NL.side(r),m=NL.main(r);s.classList.add('v7c-side');m.classList.add('v7c-main');m.innerHTML=svgOf();
+  const sv=m.querySelector('svg'),hl=sv.querySelector('.v7c-lhl'),hlc=sv.querySelector('.v7c-lhlc'),fxg=sv.querySelector('.v7c-fx'),dg=sv.querySelector('.v7c-drop'),dp=dg.querySelector('.dp'),
+    dc=sv.querySelector('.v7c-dchip'),dct=dc.querySelector('text');
+  const prog=NL.el('div','v7c-prog'),q=NL.box(s,'y'),o=NL.el('div','v7c-opts'),fb=NL.el('div','box'),nx=NL.el('div'),trail=NL.el('div','v7c-trail');
+  s.insertBefore(prog,q);s.append(o,fb,nx);m.appendChild(trail);
+  let i=0,val=300,vol=1,cond=null,done=[],tr=[['קופסית',300]],anim=0;
+  const place=(x,y)=>{const k=.5+.5*Math.sqrt(vol);dg.setAttribute('transform',`translate(${x.toFixed(1)},${y.toFixed(1)}) scale(${(1.7*k).toFixed(3)})`);
+    dp.setAttribute('fill',col(val));dc.setAttribute('transform',`translate(${(x-78).toFixed(1)},${(y-40).toFixed(1)})`);dct.textContent=Math.round(val/10)*10;};
+  const at=(d,t)=>{const p=document.createElementNS(NS,'path');p.setAttribute('d',d);const L=p.getTotalLength();return p.getPointAtLength(t*L);};
+  const fx=list=>{fxg.innerHTML=(list||[]).map(([k,d])=>{const c=k==='w'?'#2563eb':'#15803d';return Array.from({length:3},(_,n)=>k==='w'
+      ?`<path d="M0,-12 C7,-3 9,4 0,11 C-9,4 -7,-3 0,-12Z" fill="${c}" stroke="#fff" stroke-width="2"><animateMotion path="${d}" dur="1.6s" begin="-${(n*.53).toFixed(2)}s" repeatCount="indefinite"/></path>`
+      :`<circle r="8" fill="${c}" stroke="#fff" stroke-width="2"><animateMotion path="${d}" dur="1.6s" begin="-${(n*.53).toFixed(2)}s" repeatCount="indefinite"/></circle>`).join('')
+      +`<path d="${d}" stroke="${c}" stroke-width="5" fill="none" opacity=".6" stroke-linecap="round"/>`;}).join('');};
+  const light=k=>{if(k==='G'){hl.setAttribute('d','');hlc.setAttribute('opacity','.95');}else{hlc.setAttribute('opacity','0');hl.setAttribute('d',k==='X'?'M560,300 L560,255':P[k]||'');}};
+  const move=(d,v,vl,cb)=>{const p=document.createElementNS(NS,'path');p.setAttribute('d',d);const L=p.getTotalLength(),T=2600,t0=performance.now(),my=++anim;
+    const step=now=>{if(my!==anim)return;const t=Math.min(1,(now-t0)/T),e=t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;val=v[0]+(v[1]-v[0])*e;vol=vl[0]+(vl[1]-vl[0])*e;const q=p.getPointAtLength(e*L);place(q.x,q.y);
+      if(t<1)requestAnimationFrame(step);else cb();};requestAnimationFrame(step);};
+  const trailDraw=()=>{trail.innerHTML=tr.map(([n,v])=>`<span>${n}: <b>${v}</b></span>`).join('');};
+  const head=()=>{const S=SEG[i];prog.innerHTML=S.k==='G'?'נקודת ההתחלה':S.k==='X'?'עצירה לבדיקה: <b>היציאה מהלולאה</b>':`מקטע ${'PDATC'.indexOf(S.k)+1} מתוך 5: <b>${S.name}</b>`;};
+  const next=(t,fn)=>{nx.innerHTML='';const b=NL.btn(nx,t,fn);b.classList.add('nxt');};
+  const ok=(why)=>{fb.className='box g';fb.innerHTML='<b>נכון.</b> '+why;};
+  const options=(list,ans,onRight)=>{o.innerHTML='';fb.className='box';fb.innerHTML='';fb.style.display='none';let locked=false;
+    shuffle(list).forEach(([k,t])=>{const b=NL.btn(o,t,()=>{if(locked)return;if(k===ans){locked=true;b.classList.add('ok');o.querySelectorAll('.b').forEach(x=>{if(x!==b)x.disabled=true;});onRight();}
+      else{b.classList.add('no');fb.style.display='';fb.className='box r';fb.innerHTML='<b>לא נכון.</b> נסו שוב.';}});});};
+  const go=()=>{const S=SEG[i];head();q.style.display='';light(S.k);fx(null);nx.innerHTML='';o.innerHTML='';fb.style.display='none';
+    if(S.k==='G'){q.innerHTML='טיפת תסנין נוצרה עכשיו בקופסית באומן. הריכוז שלה כ-300, כמו בפלזמה. גודל הטיפה מראה כמה נוזל נשאר, והצבע מראה כמה הוא מרוכז. לפני כל מקטע נבאו מה יקרה לריכוז שלה.';
+      next('יוצאים לדרך ←',()=>{i++;go();});return;}
+    if(S.k==='C'){askCond();return;}
+    q.innerHTML=S.q||`הטיפה נכנסת אל <b>${S.name}</b>. מה יקרה לריכוז שלה?`;
+    options(S.opts||OPT3,S.ans,()=>{fb.style.display='';fb.className='box';fb.innerHTML='צפו בטיפה…';
+      const fin=()=>{ok(S.why);if(S.short)tr.push([S.short,Math.round(val/10)*10]);trailDraw();next(i===SEG.length-2?'אל הצינורית המאספת ←':'המקטע הבא ←',()=>{i++;go();});};
+      if(S.v){fx(S.fx);move(P[S.k],S.v,S.vol,fin);}else fin();});};
+  const askCond=()=>{q.innerHTML='הטיפה מגיעה אל <b>הצינורית המאספת</b>, שעוברת בליבה המלוחה. בחרו מצב:';fb.style.display='none';nx.innerHTML='';o.innerHTML='';
+    ['adh','no'].forEach(c=>{const b=NL.btn(o,COND[c].t,()=>predict(c));if(done.includes(c)){b.disabled=true;}});};
+  const predict=c=>{cond=c;const C=COND[c];val=90;vol=.2;const st=at(P.C,0);place(st.x,st.y);fx(null);light('C');
+    q.innerHTML=`<b>${C.n}</b>. איזה שתן ייצא בסוף הצינורית המאספת?`;nx.innerHTML='';
+    options(URINE,C.ans,()=>{fb.style.display='';fb.className='box';fb.innerHTML='צפו בטיפה…';fx(C.fx);
+      move(P.C,C.v,C.vol,()=>{ok(C.why);done.push(c);tr.push(['מאספת, '+C.n,Math.round(val/10)*10]);trailDraw();
+        const other=c==='adh'?'no':'adh';
+        if(!done.includes(other))next('עכשיו המצב השני ←',()=>predict(other));
+        else{nx.innerHTML='';o.innerHTML='';q.style.display='none';const sm=NL.box(nx,'v','<b>סיכום.</b> בלולאה הטיפה התרכזה ואז התדללה, ויצאה ממנה דלילה (כ-100). השתן מתרכז רק בצינורית המאספת, ורק כש-ADH מכניס לדופן שלה תעלות מים.');sm.style.fontSize='23px';}});});};
+  const st=at(P.P,0);place(st.x,st.y);trailDraw();go();});
+if(window.NEPMETA)NEPMETA.drop={how:['מנבאים לפני כל מקטע','צופים בטיפה','בוחרים עם ADH או בלי'],take:'',min:6,ask:'איפה השתן מתרכז, בלולאה או בצינורית המאספת?'};
+})();
+</script>
+<script>/* v7d (10.12.2026): המעבדה החדשה "ארבעה מצבים, שתי מערכות" (כפתור בשקף 77). ממשיכה את "לוח המחוונים של הרץ":
+   בכל מצב מנבאים ADH, RAAS והשתן. טעות מקבלת "לא נכון" וניסיון נוסף, בלי לגלות. אחרי שלוש תשובות נכונות רואים את התוצאה על הגוף. */
+(function(){
+if(typeof LABS==='undefined'||typeof NL==='undefined')return;
+try{NEPMETA.fourstates={how:['קוראים את המצב','מנבאים ADH, RAAS והשתן','רואים את התוצאה על הגוף']};}catch(e){}
+const DROP='M0,-9 C5,-2 7,3 0,8 C-7,3 -5,-2 0,-9Z';
+/* particles that move along a path (SVG animateMotion), optional fade at both ends */
+const mv=(d,col,n,dur,shape,fade)=>Array.from({length:n},(_,i)=>{const b=`begin="-${(i*dur/n).toFixed(2)}s"`;
+  const an=`<animateMotion path="${d}" dur="${dur}s" ${b} repeatCount="indefinite"/>`+(fade?`<animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.15;.8;1" dur="${dur}s" ${b} repeatCount="indefinite"/>`:'');
+  return shape==='drop'?`<path d="${DROP}" fill="${col}" stroke="#fff" stroke-width="1.5">${an}</path>`:`<circle r="${shape||5}" fill="${col}" stroke="#fff" stroke-width="1.5">${an}</circle>`;}).join('');
+const TX=(x,y,t,s,c,w)=>`<text x="${x}" y="${y}" font-size="${s||22}" fill="${c||'#111827'}" text-anchor="middle" font-weight="${w||700}" direction="rtl" paint-order="stroke" stroke="#fff" stroke-width="5" stroke-linejoin="round">${t}</text>`;
+const OPT={up:'עולה',dn:'יורדת',eq:'כמעט לא משתנה'},UR={big:'רב ודליל',small:'מועט ומרוכז'};
+const C=[
+ {name:'הזעה',ic:'🥵',ev:'sweat',txt:'שעה של ריצה בשמש, בלי לשתות. הזיעה דלילה מהדם: יוצאים בה הרבה מים ומעט מלח.',
+  adh:'up',raas:'up',ur:'small',osm:['up','עולה'],vol:['dn','יורדים'],
+  ex:'ריכוז המומסים עלה, ולכן <b>ADH עולה</b>. הנפח ולחץ הדם ירדו, ולכן <b>RAAS עולה</b>. שתי המערכות שומרות מים ומלח, והשתן <b>מועט ומרוכז</b>.'},
+ {name:'שתיית 2 ליטר מים',ic:'🚰',ev:'water',txt:'שותים <bdi>2</bdi> ליטר מים בזמן קצר.',
+  adh:'dn',raas:'eq',raasOk:['dn'],ur:'big',osm:['dn','יורד'],vol:['up','עולים מעט'],
+  ex:'ריכוז המומסים ירד, ולכן <b>ADH יורד</b>, והצינורית המאספת כמעט לא סופגת מים. רוב המים נכנסים לתאים, והנפח עולה רק מעט, ולכן <b>RAAS כמעט לא משתנה</b> (אם בכלל, מעט יורדת). השתן <b>רב ודליל</b>.'},
+ {name:'דימום',ic:'🩸',ev:'bleed',txt:'תאונה, ואיבוד של כליטר דם.',
+  adh:'up',raas:'up',ur:'small',osm:['eq','כמעט לא משתנה'],vol:['dn','יורדים'],
+  ex:'הדם שאבד הוא דם שלם, ולכן הריכוז כמעט לא השתנה. הנפח ולחץ הדם ירדו, ולכן <b>RAAS עולה</b>. גם <b>ADH עולה</b>: ירידה גדולה בנפח ובלחץ מגרה את שחרורו גם בלי עלייה בריכוז, ואנגיוטנסין II מגביר אותו. השתן <b>מועט ומרוכז</b>.'},
+ {name:'ארוחה מלוחה',ic:'🧂',ev:'salt',txt:'פיצה, חמוצים וחטיפים מלוחים.',
+  adh:'up',raas:'dn',ur:'small',osm:['up','עולה'],vol:['up','עולים'],
+  ex:'ריכוז המומסים עלה, ולכן <b>ADH עולה</b> (וגם הצמא). המים שנשמרים מגדילים את נפח הדם, ולכן <b>RAAS יורדת</b>: פחות אלדוסטרון, ועודף הנתרן יוצא בשתן. השתן <b>מועט ומרוכז</b>, ועשיר בנתרן.'}];
+const HINT={adh:'רמז: מה קרה לריכוז המומסים בדם?',raas:'רמז: מה קרה לנפח הדם וללחץ הדם?',ur:'רמז: מה ADH עושה לספיגת המים בצינורית המאספת?'};
+const HINT2={2:{adh:'רמז: ריכוז המומסים אינו הגירוי היחיד ל-ADH. מה קורה בירידה גדולה בלחץ הדם?'}};
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+
+/* the body (same drawing as the ADH body of slide 72), the case event, and after the answers the result */
+function svg(c,res){const ev=c.ev;let s='<svg viewBox="0 10 820 500"><g transform="translate(14,0)">';
+  s+='<path d="M100,175 Q100,146 132,146 L218,146 Q250,146 250,175 L242,470 Q242,492 220,492 L130,492 Q108,492 108,470 Z" fill="#f7e8da" stroke="#c9a283" stroke-width="3"/>'+
+     '<rect x="158" y="112" width="34" height="40" fill="#f7e8da" stroke="#c9a283" stroke-width="3"/><circle cx="175" cy="70" r="50" fill="#f7e8da" stroke="#c9a283" stroke-width="3"/>'+
+     '<ellipse cx="175" cy="58" rx="38" ry="24" fill="#f6cad5" stroke="#c2577a" stroke-width="2"/>'+
+     '<g fill="none" stroke="#ef9a9a" stroke-width="8" stroke-linecap="round"><path d="M186,108 C198,126 190,150 176,172 L176,300"/><path d="M176,300 C176,312 168,320 156,320"/><path d="M176,300 C176,312 184,320 194,320"/></g>'+
+     '<g fill="none" stroke="#d6b55a" stroke-width="4" stroke-linecap="round"><path d="M135,350 C140,400 158,430 166,440"/><path d="M215,350 C210,400 192,430 184,440"/></g>'+
+     '<g fill="#b9553f" stroke="#7f2f22" stroke-width="2"><ellipse cx="135" cy="320" rx="21" ry="32"/><ellipse cx="215" cy="320" rx="21" ry="32"/></g>'+
+     '<g fill="#fcd34d" stroke="#a16207" stroke-width="2"><path d="M120,294 Q135,272 150,294 Z"/><path d="M200,294 Q215,272 230,294 Z"/></g>'+
+     '<ellipse cx="175" cy="452" rx="26" ry="18" fill="#fde68a" stroke="#b08900" stroke-width="2"/>'+
+     '<circle cx="170" cy="82" r="8" fill="#e11d48"/><line x1="172" y1="90" x2="180" y2="99" stroke="#7c3aed" stroke-width="3"/>';
+  const pit=res&&c.adh==='up';
+  s+=(pit?'<circle cx="182" cy="104" r="13" fill="#a78bfa" fill-opacity=".55"><animate attributeName="r" values="10;16;10" dur="1.4s" repeatCount="indefinite"/></circle>':'')+`<circle cx="182" cy="104" r="7" fill="${res&&c.adh==='dn'?'#c4b5fd':'#7c3aed'}"/>`;
+  /* the event of the case */
+  if(ev==='sweat'){s+='<circle cx="318" cy="40" r="22" fill="#fbbf24" stroke="#d97706" stroke-width="3"/><path d="M318,8 v-8 M318,72 v8 M286,40 h-8 M350,40 h8 M296,18 l-6,-6 M340,62 l6,6 M340,18 l6,-6 M296,62 l-6,6" stroke="#d97706" stroke-width="4" stroke-linecap="round"/>';
+    ['M102,200 L92,262','M248,214 L258,276','M132,62 L118,118','M220,64 L236,118','M110,330 L98,390','M244,340 L256,400'].forEach(d=>s+=mv(d,'#2563eb',2,1.8,'drop',1));}
+  if(ev==='water'){s+='<path d="M252,92 L300,92 L294,150 L258,150 Z" fill="#dbeafe" stroke="#475569" stroke-width="3"/><path d="M256,112 L296,112 L294,150 L258,150 Z" fill="#60a5fa"/>'+
+    mv('M254,104 C230,96 200,96 182,104 L172,150 L172,250','#2563eb',4,2.4,'drop',1);}
+  if(ev==='bleed'){s+='<path d="M236,392 l14,-8 l8,12 l-14,8 z" fill="#b91c1c"/>'+mv('M246,402 L262,468','#b91c1c',3,1.6,8,1)+mv('M246,402 L240,470','#b91c1c',2,1.9,7,1);}
+  if(ev==='salt'){s+='<path d="M270,70 L300,70 L306,130 L264,130 Z" fill="#f8fafc" stroke="#475569" stroke-width="3"/><rect x="272" y="56" width="26" height="16" rx="5" fill="#94a3b8"/>'+
+    mv('M276,62 C246,50 210,70 186,98','#64748b',6,1.8,3.5,1)+'<text x="285" y="112" font-size="22" text-anchor="middle" font-weight="800" fill="#334155">NaCl</text>';}
+  /* the result: ADH to the kidneys, renin from the kidneys, water drops back, urine cup */
+  if(res){if(c.adh==='up'){s+=mv('M184,108 C196,126 190,150 176,172 L176,300 C176,312 166,320 156,320','#7c3aed',5,3,5)+mv('M184,108 C196,126 190,150 176,172 L176,300 C176,312 186,320 194,320','#7c3aed',5,3,5);
+      s+=mv('M140,338 C150,350 166,345 176,330','#2563eb',2,1.4,'drop',1)+mv('M210,338 C200,350 186,345 176,330','#2563eb',2,1.4,'drop',1);}
+    if(c.raas==='up'){s+='<g fill="none" stroke="#16a34a" stroke-width="3"><circle cx="135" cy="320" r="24"><animate attributeName="r" values="22;36" dur="1.4s" repeatCount="indefinite"/><animate attributeName="stroke-opacity" values="1;0" dur="1.4s" repeatCount="indefinite"/></circle><circle cx="215" cy="320" r="24"><animate attributeName="r" values="22;36" dur="1.4s" repeatCount="indefinite"/><animate attributeName="stroke-opacity" values="1;0" dur="1.4s" repeatCount="indefinite"/></circle></g>'+
+      mv('M152,312 L172,300 L172,200','#16a34a',3,2.2,5)+mv('M198,312 L180,300 L180,200','#16a34a',3,2.2,5)+
+      '<g fill="#fb923c" fill-opacity=".55"><circle cx="135" cy="286" r="12"><animate attributeName="r" values="9;15;9" dur="1.4s" repeatCount="indefinite"/></circle><circle cx="215" cy="286" r="12"><animate attributeName="r" values="9;15;9" dur="1.4s" repeatCount="indefinite"/></circle></g>';}
+    const big=c.ur==='big';s+=`<path d="M290,${big?386:424} L346,${big?386:424} L340,448 L296,448 Z" fill="${big?'#fdf6c4':'#c98a0b'}"/>`;}
+  s+='<path d="M288,372 L348,372 L340,450 L296,450 Z" fill="none" stroke="#475569" stroke-width="3"/>'+TX(318,480,'שתן',24);
+  s+=TX(56,330,'כליות',22)+'<line x1="88" y1="322" x2="112" y2="320" stroke="#334155" stroke-width="2"/>';
+  s+='</g>';
+  /* the dashboard: what changed in the blood, and the answer of each system */
+  const tile=(x,y,t,v,k)=>{const col=!v?'#94a3b8':k==='up'?'#9a3412':k==='dn'?'#1e3a8a':'#334155',ar=!v?'':k==='up'?' ↑':k==='dn'?' ↓':' ≈';
+    return `<rect x="${x}" y="${y}" width="190" height="96" rx="16" fill="#fff" stroke="${v?col:'#cbd5e1'}" stroke-width="3"/>`+TX(x+95,y+34,t,21,'#0f2a5c')+TX(x+95,y+76,v?v+ar:'?',v&&v.length>9?24:30,col,800);};
+  const rv=k=>({up:'עולה',dn:'יורדת',eq:'כמעט לא משתנה'})[k];
+  s+=TX(605,36,'מה השתנה בדם?',24,'#0f2a5c',800)+tile(410,52,'ריכוז המומסים',res&&c.osm[1],c.osm[0])+tile(612,52,'נפח ולחץ הדם',res&&c.vol[1],c.vol[0]);
+  s+=TX(605,196,'התגובה',24,'#0f2a5c',800)+tile(410,212,'הפרשת ADH',res&&rv(c.adh),c.adh)+tile(612,212,'פעילות RAAS',res&&rv(c.raas),c.raas);
+  s+=TX(605,356,'השתן',24,'#0f2a5c',800)+`<rect x="460" y="372" width="290" height="96" rx="16" fill="#fff" stroke="${res?'#92400e':'#cbd5e1'}" stroke-width="3"/>`+TX(605,432,res?UR[c.ur]:'?',30,res?'#78350f':'#94a3b8',800);
+  return s+'</svg>';}
+
+function summary(m){m.innerHTML='<div style="padding:18px 22px;height:100%;box-sizing:border-box;overflow:auto"><h3 style="margin:0 0 6px;font-size:26px;color:#0f2a5c">ארבעה מצבים, שתי מערכות</h3><table class="v7d-sum"><tr><th>מצב</th><th>ריכוז המומסים</th><th>נפח ולחץ הדם</th><th>ADH</th><th>RAAS</th><th>שתן</th></tr>'+
+  C.map(c=>{const a=k=>`<span class="v7d-${k}">${k==='up'?'↑':k==='dn'?'↓':'≈'}</span>`;return `<tr><td>${c.ic} ${c.name}</td><td>${a(c.osm[0])}</td><td>${a(c.vol[0])}</td><td>${a(c.adh)}</td><td>${a(c.raas)}</td><td>${UR[c.ur]}</td></tr>`;}).join('')+'</table></div>';}
+
+LABS.fourstates=LAB('ארבעה מצבים, שתי מערכות','ADH מול RAAS: מנבאים, ואז רואים על הגוף',r=>{const s=NL.side(r),m=NL.main(r);s.classList.add('v7d-side');m.classList.add('v7d-main');let i=0;
+  const go=k=>{i=k;s.innerHTML='';
+    if(i>=C.length){const p=NL.el('div','v7d-prog');p.innerHTML=C.map(c=>`<span class="done">${c.ic}</span>`).join('');s.appendChild(p);
+      NL.box(s,'g','<b>מה רואים בטבלה?</b> ADH עוקב בעיקר אחרי ריכוז המומסים, ו-RAAS אחרי הנפח ולחץ הדם. לכן בארוחה מלוחה הן זזות בכיוונים הפוכים, ובדימום גדול שתיהן עולות.');
+      NL.box(s,'','סיימתם את ארבעת המצבים. לחיצה על החץ סוגרת את המעבדה וממשיכה במצגת.');summary(m);return;}
+    const c=C[i],done={};const p=NL.el('div','v7d-prog');p.innerHTML=C.map((x,j)=>`<span class="${j<i?'done':j===i?'now':''}">${j+1}. ${x.ic}</span>`).join('');s.appendChild(p);
+    NL.box(s,'y',`<b>${c.ic} מצב ${i+1} מתוך ${C.length}: ${c.name}</b><br>${c.txt}<br><b>נבאו:</b> מה יקרה ל-ADH, ל-RAAS ולשתן?`);
+    const f=NL.el('div','box');const nx=NL.el('button','b on v7d-next',i<C.length-1?'המצב הבא ←':'לסיכום ←');nx.style.display='none';nx.onclick=()=>go(i+1);
+    const q=(key,title,opts,ok,part)=>{const w=NL.el('div','v7d-q');w.innerHTML=`<b>${title}</b>`;s.appendChild(w);
+      const bs=shuffle(opts).map(([k,t])=>NL.btn(w,t,b=>{if(done[key])return;
+        if(k===ok||(part||[]).includes(k)){b.classList.remove('no');b.classList.add('ok');bs.forEach(x=>{if(x!==b){x.disabled=true;x.classList.remove('no');}});done[key]=1;
+          const all=done.adh&&done.raas&&done.ur;
+          if(all){f.className='box g';f.innerHTML='נכון. התוצאה מוצגת על הגוף.';draw(c,true);nx.style.display='';}
+          else{f.className='box g';f.innerHTML=k===ok?'נכון.':'נכון בכיוון, אבל השינוי קטן: רוב המים נכנסים לתאים.';}}
+        else{b.classList.add('no');f.className='box r';f.innerHTML='<b>לא נכון.</b> נסו שוב. '+((HINT2[i]||{})[key]||HINT[key]);}}));};
+    q('adh','הפרשת ADH:',Object.entries(OPT),c.adh);
+    q('raas','פעילות RAAS:',Object.entries(OPT),c.raas,c.raasOk);
+    q('ur','השתן:',Object.entries(UR),c.ur);
+    f.innerHTML='בחרו תשובה בכל אחת משלוש השורות.';s.appendChild(f);draw(c,false);
+    function draw(c,res){m.innerHTML=`<div class="v7d-art">${svg(c,res)}</div>`+(res?`<div class="v7d-res"><div class="box g"><b>התוצאה:</b> ${c.ex}</div></div>`:'');if(res)m.querySelector('.v7d-res').appendChild(nx);}};
+  go(0);});
+})();
+</script>
+<script>/* v7e (10.12.2026): קליקר במקום לחיצות על המסך, איור מקורי קודם, 🔤 בפס העליון, מרפאה ברצף. עכבר ממשיך לעבוד. */
+(function(){
+'use strict';
+const stage=document.getElementById('stage');if(!stage)return;
+const on=m=>m.classList.contains('on');
+
+/* ---- איור מקורי קודם: שלב 0 כבוי = האיור המקורי, דלוק = הסצנה ---- */
+function setOrig(sec,show){sec.classList.toggle('showorig',show);const b=sec.querySelector('.v7o');if(b){b.classList.toggle('on',show);b.textContent=show?'🎞️ להמחשה החיה':'🖼️ האיור המקורי';}}
+function syncOrig(sec){const m=sec.querySelector('i.v7e-om');if(m)setOrig(sec,!on(m));}
+/* ---- כרטיסי שליפה: כל כרטיס נפתח בלחיצת קליקר ---- */
+function syncFlip(m){const sec=m.closest('section.slide');const f=sec.querySelectorAll('.flip')[+m.dataset.flip];if(f)f.classList.toggle('open',on(m));}
+/* ---- חמשת המקרים: "לחשוף את הקשר" בלחיצת קליקר, אחורה מסתיר ---- */
+function syncCm(m){const sec=m.closest('section.slide'),root=sec.querySelector('.casemap'),b=sec.querySelector('[data-cmall]');if(root&&b&&root.classList.contains('linked')!==on(m))b.click();}
+
+const mObs=new MutationObserver(ms=>ms.forEach(x=>{const m=x.target;
+  if(m.classList.contains('v7e-om'))syncOrig(m.closest('section.slide'));
+  else if(m.classList.contains('v7e-fm'))syncFlip(m);
+  else if(m.classList.contains('v7e-cm'))syncCm(m);}));
+stage.querySelectorAll('i.v7e-om,i.v7e-fm,i.v7e-cm').forEach(m=>mObs.observe(m,{attributes:true,attributeFilter:['class']}));
+/* כשנכנסים לשקף: האיור המקורי או הסצנה לפי השלב (v7scenes מנקה כשעוזבים) */
+const sObs=new MutationObserver(ms=>ms.forEach(x=>{const s=x.target;if(s.classList.contains('active'))syncOrig(s);}));
+stage.querySelectorAll('section.slide[data-v7e-orig]').forEach(s=>{sObs.observe(s,{attributes:true,attributeFilter:['class']});if(s.classList.contains('active'))syncOrig(s);});
+/* הכפתור עצמו: v7scenes מחליף את המחלקה, וכאן רק מעדכנים את הכיתוב */
+stage.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('.v7o');if(!b)return;const sec=b.closest('section.slide');
+  setTimeout(()=>setOrig(sec,sec.classList.contains('showorig')),0);});
+
+/* ---- 🔤 בפס העליון, רק בשקפים שיש להם רשימת מונחים ---- */
+const nav=document.getElementById('nepnav');
+if(nav&&typeof NEPTR!=='undefined'){const b=document.createElement('button');b.id='bTrn';b.title='עברית/English';b.textContent='🔤';b.dataset.trn='1';b.style.display='none';
+  const box=document.getElementById('bBox');nav.insertBefore(b,box||null);
+  const upd=()=>{const s=stage.querySelector('section.slide.active');b.style.display=s&&NEPTR[s.dataset.src]?'':'none';};
+  new MutationObserver(upd).observe(stage,{subtree:true,attributes:true,attributeFilter:['class']});upd();}
+
+/* ---- המרפאה: כל ארבעת המטופלים ברצף ---- */
+if(typeof LABS!=='undefined'&&LABS.patient){const P=LABS.patient,build=P.build;
+  P.build=r=>{build(r);if(NL.cur!=='all')return;
+    const bs=[...r.querySelectorAll('.side > .b')];let i=0;
+    const head=NL.el('div','v7e-seqh');r.querySelector('.side').insertBefore(head,r.querySelector('.side').firstChild);
+    const show=()=>{head.textContent=`🏥 מטופל ${i+1} מתוך ${bs.length}`;bs.forEach((b,k)=>b.classList.toggle('v7e-now',k===i));};
+    bs.forEach((b,k)=>b.addEventListener('click',()=>{i=k;show();}));show();
+    new MutationObserver(()=>{const ok=r.querySelector('.dx .ok');const f=[...r.querySelectorAll('.side .box,.box')].find(x=>x.textContent.includes('נכון.'));
+      if(!ok||!f||f.querySelector('.v7e-next,.v7e-done'))return;
+      if(i<bs.length-1){const n=document.createElement('button');n.className='nx v7e-next';n.textContent='המטופל הבא ←';n.onclick=e=>{e.stopPropagation();bs[i+1].click();};f.appendChild(n);}
+      else{const d=document.createElement('div');d.className='v7e-done';d.textContent='סיימתם את כל ארבעת המטופלים.';f.appendChild(d);}
+    }).observe(r,{subtree:true,childList:true,attributes:true,attributeFilter:['class']});};}
 })();
 </script>
 <style>/* phone page made from a deck with its own lab shell (labphone.export_deck): only the open lab is shown */
