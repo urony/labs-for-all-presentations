@@ -5433,4 +5433,9 @@ body.labphone #lab .b{min-height:44px;font-size:17px}
 /* inline grids of 3+ columns become two on a phone; an embedded page gets a tall plain frame */
 body.labphone #lab .body [style*="repeat("]{grid-template-columns:repeat(2,minmax(0,1fr))!important}
 body.labphone #lab .body iframe{position:static!important;width:100%!important;height:88vh!important;transform:none!important}
-</style><script>(function(){var q=new URLSearchParams(location.search);document.body.classList.add('labphone');setTimeout(function(){(function(k,c){window.__nep.openLab(k,c)})(q.get('k'),q.get('c')||'')},300)})();</script></body></html>
+</style><script>(function(){var q=new URLSearchParams(location.search);document.body.classList.add('labphone');setTimeout(function(){(function(k,c){window.__nep.openLab(k,c)})(q.get('k'),q.get('c')||'')},300)})();</script><style>/* two-column labs (text + image) stack in one column on the phone pages (12.12.2026) */
+body.labphone #lab .zbody{flex-direction:column!important}
+body.labphone #lab .zimg{height:auto!important}
+body.labphone #lab .zimg svg{width:100%;height:auto;max-height:70vh}
+</style>
+</body></html>
