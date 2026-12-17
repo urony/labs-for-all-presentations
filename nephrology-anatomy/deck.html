@@ -1750,14 +1750,20 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     if(pos){p.style.left=pos.x+'px';p.style.top=pos.y+'px';}else placePanel();}
   /* מנוע חדש: steps(מספר שקף) מחזיר מספר. תבנית ישנה (נפרולוגיה): steps(שקף) מחזיר מערך קבוצות. */
   function nSteps(d,i,s){try{if(typeof d.count==='function')return d.steps(i);var r=d.steps(s);return r&&r.length!=null?r.length:+r||0;}catch(e){return 0;}}
+  /* מעבדה, סיפור, ארגז סרטונים או חלון אחר מכסים את השקף: הכפתור מוסתר, כדי לא להסגיר תשובות ולא להסתיר את החלון */
+  function covered(){var el=document.elementFromPoint(innerWidth/2,innerHeight/2);
+    if(!el||el===b||b.contains(el)||p.contains(el))return false;
+    return !el.closest('section.slide.active');}
   function tick(){
     var d=window.__deck;if(!d||!b)return;
     var st=document.getElementById('stage');
     var i=d.cur,it=EX[String(i+1)],ok=false;
     if(it&&!(st&&st.classList.contains('edit'))){
       var s=d.S()[i];var quiz=s&&s.dataset&&s.dataset.kind==='quiz';
-      if(it.a||quiz){ok=(d.step>=nSteps(d,i,s))||(s&&s.classList.contains('revealed'));}else ok=true;
+      /* בכל שקף הכפתור מופיע רק אחרי הלחיצה האחרונה: כך ההסבר לא מקדים תוכן שעוד לא נחשף ולא מסגיר תשובה */
+      ok=(d.step>=nSteps(d,i,s))||(s&&s.classList.contains('revealed'));
     }
+    if(ok&&covered())ok=false;
     var key=i+':'+ok;
     if(key!==lastKey){lastKey=key;close();}
     b.classList.toggle('show',ok);
